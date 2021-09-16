@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="12px" height="15px" viewBox="0 0 12 15" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>Icon/Acrobat</title>
+    <g id="X.X---ICONS-+-STYLEGUIDE" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="1280w-X.X-STYLEGUIDE" transform="translate(-180.000000, -2153.000000)">
+            <g id="Links" transform="translate(180.000000, 1738.000000)">
+                <g id="Downloads" transform="translate(0.000000, 274.000000)">
+                    <g id="Download-IMG-Copy" transform="translate(0.000000, 139.000000)">
+                        <g id="Icon/Acrobat" transform="translate(0.000000, 2.000000)">
+                            <g id="adobe-acrobat-icon">
+                                <polygon id="Rectangle" fill="#FF5800" points="0 0 8 0 12 3.75 12 15 0 15"></polygon>
+                                <polygon id="Rectangle" fill="#BC4302" transform="translate(10.000000, 1.886792) scale(1, -1) translate(-10.000000, -1.886792) " points="8 0 12 0 8 3.77358491"></polygon>
+                            </g>
+                            <polygon id="Fill-1-Copy" fill="#BC4302" points="4.841238 4.81132075 4.841238 10.0994798 2.68087231 8.01249319 2.1 8.56035967 5.24972767 11.6037736 8.4 8.56035967 7.81858304 8.01249319 5.65848967 10.0994798 5.65848967 4.81132075"></polygon>
+                            <polygon id="Fill-1" fill="#FFFFFF" points="5.441238 4.52830189 5.441238 9.81646097 3.28087231 7.72947432 2.7 8.2773408 5.84972767 11.3207547 9 8.2773408 8.41858304 7.72947432 6.25848967 9.81646097 6.25848967 4.52830189"></polygon>
+                        </g>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

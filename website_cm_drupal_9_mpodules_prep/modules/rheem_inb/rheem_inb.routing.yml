@@ -1,0 +1,50 @@
+# API endpoints
+
+rheem_inb.get:
+  path: 'rheem-inb/is-online'
+  defaults: { _controller: '\Drupal\rheem_inb\Controller\APIController::is_online' }
+  methods:  [GET]
+  requirements:
+    _access: 'TRUE'
+
+rheem_inb.get_rheem_profile_areas_of_svc:
+  path: 'rheem-inb/get-rheem-profile-areas-of-svc'
+  defaults: { _controller: '\Drupal\rheem_inb\Controller\APIController::get_rheem_profile_areas_of_svc' }
+  methods:  [POST]
+  requirements:
+    _access: 'TRUE'
+
+rheem_inb.get_rheem_profile_areas_of_svc_two:
+  path: 'rheem-inb/get-rheem-profile-areas-of-svc-two'
+  defaults: { _controller: '\Drupal\rheem_inb\Controller\APIController::get_rheem_profile_areas_of_svc_two' }
+  methods:  [GET]
+  requirements:
+    _access: 'TRUE'
+
+rheem_inb.get_areas_of_svcs:
+  path: 'rheem-inb/get-areas-of-svcs'
+  defaults: { _controller: '\Drupal\rheem_inb\Controller\APIController::get_areas_of_svcs' }
+  methods:  [POST]
+  requirements:
+    _access: 'TRUE'
+
+rheem_inb.get_auth:
+  path: 'rheem-inb/get-auth'
+  defaults: { _controller: '\Drupal\rheem_inb\Controller\APIController::get_auth' }
+  methods:  [POST]
+  requirements:
+    _access: 'TRUE'
+
+rheem_inb.get_auth_get:
+  path: 'rheem-inb/get-auth-get'
+  defaults: { _controller: '\Drupal\rheem_inb\Controller\APIController::get_auth' }
+  methods:  [GET]
+  requirements:
+    _access: 'TRUE'
+
+rheem_inb.get_document_types:
+  path: 'rheem-inb/get-document-types'
+  defaults: { _controller: '\Drupal\rheem_inb\Controller\APIController::get_document_types' }
+  methods:  [POST]
+  requirements:
+    _access: 'TRUE'

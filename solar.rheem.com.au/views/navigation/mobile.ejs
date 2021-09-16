@@ -1,0 +1,123 @@
+<div class="d-lg-none">
+
+  <div class="header_mobile mbheader">
+
+    <div class="logo">
+      <a href="/"><img src="/images/mobile_logo.svg" /></a>
+    </div>
+
+    <div class="icons">
+      <!--
+      <div class="phone">
+        <a href="#" id="number_nav_toggler"><img src="/images/phone.svg" /></a>
+      </div>
+      <div class="search">
+        <a href="/search"><img src="/images/search-circle.svg" /></a>
+      </div>
+      -->
+      <div class="mobile_phone">
+        <a class="phone_link number dynamic-rheem.number" href="#"></a>
+      </div>
+
+      <div class="menu-icon">
+        <a id="main_nav_toggler">
+          <img class="rheem_open" src="/images/burger.svg" />
+        </a>
+        <a href="#" class="phone_close">
+          <img class="rheem_close" src="/images/close.svg">
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <hr class="row">
+
+  <!-- <nav id="mobile_intro" class="nav">
+    <button class="navbar-toggler" id="main_nav_toggler" type="button">
+      &#9776;
+    </button>
+
+    <a class="nav-link" href="/products">Products</a>
+    <a class="nav-link" href="/help">Help</a>
+  </nav> -->
+
+  <div id="mobile_nav_container" class="row collapse">
+
+    <nav class="mobile_main">
+
+      <div class="mobile_search">
+        <form action="/search" method="get">
+          <input type="text" name="q" placeholder="Search" />
+          <img src="/images/search.svg" />
+        </form>
+      </div>
+
+      <div>
+        <hr class="mob-nav-row">
+
+        <% _common.menus.solar.forEach(link => { %>
+         <p class="mob-nav-p">
+           <a class="mob-nav-link" href="<%=link.path.replace('/index.php', '')%>">
+             <%=link.label%>
+           </a>
+           <% if(link.children.length > 0) { %>
+           <a class="mob-nav-plus" data-toggle="collapse" href="#mobile_menu_<%=link.entity_id%>" role="button" aria-expanded="false" aria-controls="mobile_menu_<%=link.entity_id%>">
+             <img src="/images/plus.svg" />
+           </a>
+           <% } %>
+         </p>
+
+         <% if(link.children) { %>
+         <div class="collapse" id="mobile_menu_<%=link.entity_id%>">
+           <% link.children.forEach(group => { %>
+
+             <% group.forEach(sub_item => { %>
+               <p class="mob-nav-sub-p">
+                 <a class="mob-nav-sub-link" href="<%=sub_item.path%>">
+                   <%=sub_item.label%>
+                 </a>
+               </p>
+             <% }) %>
+
+           <% }) %>
+         </div>
+
+         <hr class="mob-nav-row">
+
+         <% }}) %>
+
+      </div>
+
+      <div class="mobile_top_links">
+        <p class="mob-nav-p"><a class="nav-link-top" href="/about">About us</a></p>
+        <p class="mob-nav-p"><a class="nav-link-top" href="/news">News</a></p>
+        <p class="mob-nav-p"><a class="nav-link-top" href="/about/contact-us">Contact us</a></p>
+        <p class="mob-nav-p"><a class="nav-link-top" href="https://admin.rheem.com.au/solar-specialist">Solar Specialists Login</a></p>
+      </div>
+
+    </nav>
+
+    <!-- <div class="phone_close">
+      <a href="tel:<%=_common.tel_phone%>">
+        <img class="d-block mx-auto phone" src="/images/phone.svg">
+      </a>
+      <img class="d-block mx-auto rheem_close" src="/images/close.png">
+    </div> -->
+
+  </div>
+
+  <!--
+  <div id="number_nav_container" class="row collapse">
+    <div class="col inside_number">
+
+      <div class="icon">
+        <img src="/images/phone.svg" width="30" height="30">
+        <a class="phone_link number dynamic-rheem.number" href="#"></a>
+      </div>
+
+    </div>
+  </div>
+  -->
+
+</div>

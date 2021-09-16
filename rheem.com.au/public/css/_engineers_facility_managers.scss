@@ -1,0 +1,302 @@
+.case_studies_item {
+  position: relative;
+  max-width: 500px;
+  margin-top: 10px;
+  padding: 0;
+
+  h4 {
+    font-size: 1.45rem !important;
+  }
+
+  .black_wash {
+    opacity: 0 !important;
+  }
+}
+
+.case_studies_title_section {
+  margin-top: 20px;
+}
+
+.case_studies_background_image {
+  width: 100%;
+}
+
+.case_studies_items {
+  width: 90%;
+  margin-left: 50%;
+  transform: translateX(-50%);
+
+  .header_container {
+    min-height: 178px;
+
+    .responsive_src {
+      margin-bottom: 15px;
+      height: 178px !important;
+    }
+  }
+}
+
+.hot_water_section {
+  .login_link {
+    margin-bottom: 20px;
+  }
+  .blocks_link_red i {
+    margin-bottom: -3px;
+  }
+}
+
+.engineers_section {
+  margin-bottom: 25px;
+}
+
+#hydraulic_consultants_section{
+  position: relative;
+}
+
+.for_plumbers_background_image{
+  width: 100%;
+}
+
+.text_image{
+  color: #fff;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+    margin-right: -50%;
+  transform: translate(-50%, -50%)
+}
+
+#pool_heating_section {
+  padding: 25px 0;
+}
+
+#technical_advise_section {
+  padding: 25px 0;
+}
+
+#autodesk_section {
+  background: #b1e5e6;
+  padding: 25px 0;
+}
+
+#case_studies_section {
+  padding: 25px 0;
+}
+
+#pool_heating_section {
+  background: #f7f7f7;
+  padding: 25px 0;
+}
+
+#aquaculture_section {
+  padding: 25px 0;
+}
+
+#innovation_section {
+  padding: 25px 0;
+}
+
+.case_studies_filter {
+  width: 100%;
+  padding-left: 25px;
+  padding-right: 25px;
+  margin: 0 auto;
+  position: relative;
+  max-width: 540px;
+  margin-top: 50px;
+  padding: 0;
+
+  h3 {
+    text-align: center;
+  }
+}
+
+.case_studies_items {
+  width: 100%;
+  padding-left: 25px;
+  padding-right: 25px;
+  margin-left: 50%;
+  transform: translateX(-50%);
+
+  .header_container {
+    padding-bottom: 20px;
+
+    h4 {
+      font-size: 2rem !important;
+      padding-top: 20px;
+    }
+    h5 {
+      color: #868e96;
+      padding-bottom: 8px;
+      line-height: 20px;
+    }
+    .category {
+      display: none;
+    }
+    .description {
+      padding-top: 20px;
+      font-size: 1.1rem;
+
+      p {
+        font-size: 1.1rem;
+      }
+    }
+    a {
+      font-size: 18px;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+    .responsive_src {
+      margin-bottom: 25px;
+      height: 176px !important;
+    }
+  }
+
+  hr:last-child {
+    display: none;
+  }
+}
+
+@media (min-width: 767px) {
+  .case_studies_page {
+    width: 80%;
+    margin: 0 auto;
+    margin-bottom: 25px;
+  }
+
+  .case_studies_filter {
+    width: 70%;
+    margin: 0 auto;
+    position: relative;
+    max-width: 540px;
+    margin-top: 50px;
+    padding: 0;
+
+    h3 {
+      text-align: center;
+    }
+  }
+
+  .case_studies_items {
+    width: 70%;
+    margin-left: 50%;
+    transform: translateX(-50%);
+
+    .header_container {
+      padding-bottom: 20px;
+
+      h4 {
+        font-size: 2rem !important;
+        padding-top: 20px;
+      }
+      h5 {
+        color: #868e96;
+        padding-bottom: 8px;
+        line-height: 20px;
+      }
+      .category {
+        display: none;
+      }
+      .description {
+        padding-top: 20px;
+        font-size: 1.1rem;
+
+        p {
+          font-size: 1.1rem;
+        }
+      }
+      a {
+        font-size: 18px;
+        text-decoration: underline;
+        cursor: pointer;
+      }
+      .responsive_src {
+        margin-bottom: 25px;
+        height: 176px !important;
+      }
+    }
+  }
+
+  #technical_advise_section {
+    position: relative;
+    padding: 45px 0px;
+
+    .technical_advise_image_box {
+      margin-left: 16.666667%;
+    }
+    .technical_advise_description {
+      margin-right: 16.666667%;
+      position: absolute;
+      top: 50%;
+      transform: translate(0, -50%);
+      right: 0%;
+    }
+    .technical_advise_image{
+      width: 200px;
+      padding: 0px 0px;
+      margin-top: -10px;
+    }
+  }
+
+  #case_studies_section {
+    position: relative;
+    padding: 45px 0px;
+
+    .case_studies_image_box {
+      margin-right: 16.666667%;
+    }
+    .case_studies_description {
+      margin-left: 16.666667%;
+      position: absolute;
+      top: 50%;
+      transform: translate(0, -50%);
+      left: 0%;
+    }
+    .case_studies_image{
+      width: 200px;
+      padding: 10px 0px;
+    }
+  }
+
+  #innovation_section {
+    position: relative;
+    padding: 0px 0px;
+    height: 380px;
+
+    .innovation_image_box {
+      margin-left: 16.666667%;
+      margin-top: 190px;
+      transform: translateY(-50%);
+
+      .handbook_image {
+        padding: 0px 0px;
+      }
+    }
+    .innovation_description {
+      position: absolute;
+      top: 50%;
+      transform: translate(0, -50%);
+      right: 0%;
+      background: white;
+      height: 380px;
+
+      .innovation_description_text {
+        margin-top: 190px;
+        transform: translateY(-50%);
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+    }
+    .innovation_image{
+      width: auto;
+    }
+  }
+
+  #pool_heating_section {
+    padding: 50px 0;
+  }
+  #autodesk_section {
+    padding: 50px 0;
+  }
+
+}

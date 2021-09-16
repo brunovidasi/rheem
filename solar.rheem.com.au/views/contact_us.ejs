@@ -1,0 +1,50 @@
+<script>
+  var form_success = '<%=_common.form_success%>'
+</script>
+
+<div id="about_main_section" class="home_section">
+  <div class="row for_plumbers_image no-gutters header_container">
+    <%- include('snippets/responsive_image', {
+      css_class: 'about_image',
+      mobile_src: rs_contact_image_mobile.url,
+      desktop_src: rs_contact_image.url
+    }); %>
+
+    <h1 class="col text-center text_image"><%=_('title')%></h1>
+  </div>
+</div>
+
+<div class="contact_us_container generic_page">
+
+  <div class="row">
+
+    <div class="success_section col-12 col-sm-8">
+      <h4 class="success_title"><%=_('rs_contact_thank_you_title')%></h4>
+      <div class="success_subtitle"><%-rs_contact_thank_you_text%></div>
+    </div>
+
+    <div class="form_section col-12 col-sm-8">
+
+      <h1><%=_('rs_contact_title')%></h1>
+      <div class="contact_description text-left"><%-rs_contact_description%></div>
+
+      <p class="instructions">Fields marked with * are mandatory.</p>
+
+      <!-- form -->
+      <script>
+      var contact_us_forms_definitions = '<%-JSON.stringify(forms)%>';
+      </script>
+
+      <%- include('snippets/contact_form'); %>
+
+    </div>
+
+    <div class="address_section col-12 col-sm-4">
+
+      <%- include('snippets/contact_address'); %>
+
+    </div>
+
+  </div>
+
+</div>

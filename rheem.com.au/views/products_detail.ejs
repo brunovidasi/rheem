@@ -1,0 +1,646 @@
+<%- include('snippets/product_search'); %>
+
+<div class="row back_container products_back_container">
+  <div class="col">
+    <a href="<%=_('products_button_back_url')%>" class="d-block back">
+      <i class="ri ri-arrow-back-black"></i> Back to results
+    </a>
+  </div>
+</div>
+
+<div class="row product_section">
+
+  <div class="col product_box">
+
+    <div class="model col-12 col-sm-8 text-center text-sm-left">
+      <% if(typeof model !== 'undefined') { %>
+      <p>MODEL NO: <%=model%><% if(typeof similar_model !== 'undefined') { %>, <%=similar_model%><% } %>
+
+      </p>
+
+      <% } %>
+
+    </div>
+    <div class="title col-12 col-sm-8 text-center text-sm-left">
+      <% if(typeof title !== 'undefined') { %>
+      <h2><%=title%></h2>
+      <% } %>
+    </div>
+    <div class="picture col-12 col-sm-4 text-center float-sm-right">
+      <img src="<%=photo.file.url%>" />
+      <% if(sub_category.id != '5eMBnkxxXaCuAa4OwuAuI0') { %>
+        <% if(typeof warranty_years !== 'undefined') { %>
+        <div class="badge badge-primary product_badge">
+            <p class="number"><%=warranty_years%></p>
+            <p class="text">YEAR <br />WTY</p>
+        </div>
+        <% } %>
+      <% } %>
+    </div>
+    <div class="description col-12 col-sm-8 text-center text-sm-left">
+      <% if(typeof description !== 'undefined') { %>
+        <%-description%>
+      <% } %>
+    </div>
+
+  </div>
+
+</div>
+
+<% if(market.slug === 'residential') { %>
+<% if(sub_category.id != '5eMBnkxxXaCuAa4OwuAuI0' && sub_category.id != 'EnCyEMAhJQSyKoeUisCWw') { %>
+
+<div class="row features_section">
+  <div class="col">
+    <h3 class="title text-center">Features at a Glance</h3>
+
+    <div class="row features_box">
+
+        <!-- Adding logic for Pool Heating products only -->
+    <% if(category == 'pool-heating' || category == 'commercial-pool-heating') { %>
+           <div class="col-4 capacity">
+              <div class="icon">
+                <img src="/images/slice-capacity.png" />
+              </div>
+            <div class="description col-sm-6">
+              <h5 xlass="text-center">Capacity (KW)</h5>
+              <div class="value">
+                <% if(typeof maximum_capacity !== 'undefined') { %>
+                  <%=maximum_capacity%>
+                <% } %>
+                <% if(typeof maximum_capacity_alphanumeric !== 'undefined') { %>
+                  <%=maximum_capacity_alphanumeric%>
+                <% } %>
+              </div>
+            </div>
+        </div>
+
+        <% }else{ %>
+        <div class="col-4 capacity">
+              <div class="icon">
+                <img src="/images/droplet.svg" />
+              </div>
+            <div class="description col-sm-6">
+              <h5 xlass="text-center">Capacity (L)</h5>
+              <div class="value">
+                <% if(typeof maximum_capacity !== 'undefined') { %>
+                  <%=maximum_capacity%>
+                <% } %>
+                <% if(typeof maximum_capacity_alphanumeric !== 'undefined') { %>
+                  <%=maximum_capacity_alphanumeric%>
+                <% } %>
+              </div>
+            </div>
+        </div>
+
+    <% } %>
+
+      <!-- Adding logic for Pool Heating products only -->
+
+    <% if(category == 'pool-heating' || category == 'commercial-pool-heating') { %>
+        <div class="col-4 people">
+            <div class="icon">
+              <img src="/images/slice-power-supply.png" />
+            </div>
+            <div class="description col-sm-6">
+              <h5 xlass="text-center text-sm-lef">Power Supply</h5>
+              <div class="value">
+                <% if(typeof powerSupply !== 'undefined') { %>
+                  <%= powerSupply %>
+                <% } %>
+              </div>
+            </div>
+        </div>
+
+        <% }else{ %>
+
+      <div class="col-4 people">
+        <div class="icon">
+          <img src="/images/people.svg" />
+        </div>
+        <div class="description col-sm-6">
+          <h5 xlass="text-center text-sm-lef">No. of People</h5>
+          <div class="value">
+            <% if(typeof number_people !== 'undefined') { %>
+              <%=number_people%>
+            <% } %>
+            <% if(typeof number_people_text !== 'undefined') { %>
+              &nbsp;<%=number_people_text%>
+            <% } %>
+          </div>
+        </div>
+      </div>
+
+    <%} %>
+
+      <!-- Adding logic for Solar products only to display Frost protected value instead of displaying the energy rating -->
+      <% if(category == 'solar' || category == 'commercial-solar') { %>
+          <div class="col-4 energy-rating">
+              <div class="icon">
+                <img src="/images/Products_Frost.svg" />
+              </div>
+            <div class="description col-sm-6">
+              <h5 xlass="text-center">Frost protected</h5>
+              <div class="value">
+                <% if(typeof frost_protected !== 'undefined') { %>
+                  <%= frost_protected %>
+                <% } %>
+              </div>
+            </div>
+          </div>
+
+     <!-- Adding logic for Pool Heating products only -->
+        <% }else if(category == 'pool-heating' || category == 'commercial-pool-heating') { %>
+            <div class="col-4 energy-rating">
+                  <div class="icon">
+                    <img src="/images/slice-effeciency.png" />
+                  </div>
+                <div class="description col-sm-6">
+                  <h5 xlass="text-center">Efficiency (%)</h5>
+                  <div class="value">
+                    <% if(typeof efficiency !== 'undefined') { %>
+                      <%= efficiency %>
+                    <% } %>
+                  </div>
+                </div>
+            </div>
+
+        <% }else{ %>
+
+          <div class="col-4 energy-rating">
+              <div class="icon">
+                <img src="/images/star.svg" />
+              </div>
+            <div class="description col-sm-6">
+              <h5 xlass="text-center">Energy Rating</h5>
+              <div class="value">
+                <% if(typeof energy_rating_number !== 'undefined') { %>
+                  <%=energy_rating_number%>
+                  <input type="hidden" name="energy_rating" value="<%=energy_rating_number%>">
+                <% } else { %>
+                  <% if(typeof energy_rating !== 'undefined') { %>
+                    <%=energy_rating%><!--<% if(typeof _common.disclaimer !== 'undefined') { %>*<% } %>-->
+                    <input type="hidden" name="energy_rating" value="<%=energy_rating%>">
+                  <% } %>
+                <% } %>
+              </div>
+            </div>
+          </div>
+      <%} %>
+    <!--  <div class="col-4 energy-rating">
+          <div class="icon">
+            <img src="/images/star.svg" />
+          </div>
+        <div class="description col-sm-6">
+          <h5 xlass="text-center">Energy Rating</h5>
+          <div class="value">
+            <%=energy_rating%>
+            <input type="hidden" name="energy_rating" value="<%=energy_rating%>">
+          </div>
+        </div>
+      </div> -->
+
+    </div>
+    <!--<% if(typeof energy_rating_number === 'undefined') { %>
+      <% if(typeof _common.disclaimer !== 'undefined') { %>
+        <div class="disclaimer">
+          <%=_common.disclaimer%>
+        </div>
+      <% } %>
+    <% } %>-->
+
+  </div>
+</div>
+
+<% } %>
+<% } %>
+
+<% if(market.slug === 'residential') { %>
+  <%- include('blocks/b1'); %>
+<% } else { %>
+<% } %>
+
+<div class="collapse_section">
+
+  <div id="accordion" class="accordion_rheem" role="tablist">
+
+    <% if(typeof features !== 'undefined') { %>
+    <div class="card">
+      <div class="card-header" role="tab" id="heading-1">
+        <h5 class="mb-0">
+          <a data-toggle="collapse" href="#collapse-1" aria-expanded="false" aria-controls="collapse-1">
+            Features <span class="float-right"><i class="ri ri-plus-red"></i></span>
+          </a>
+        </h5>
+      </div>
+
+      <div id="collapse-1" class="collapse" role="tabpanel" aria-labelledby="heading-1" data-parent="#accordion">
+        <div class="card-body features">
+          <%-features%>
+        </div>
+      </div>
+    </div>
+    <% } %>
+
+    <% if(typeof warranty_description !== 'undefined') { %>
+    <div class="card">
+      <div class="card-header" role="tab" id="heading-11">
+        <h5 class="mb-0">
+          <a data-toggle="collapse" href="#collapse-11" aria-expanded="false" aria-controls="collapse-11">
+            Warranty <span class="float-right"><i class="ri ri-plus-red"></i></span>
+          </a>
+        </h5>
+      </div>
+
+      <div id="collapse-11" class="collapse" role="tabpanel" aria-labelledby="heading-11" data-parent="#accordion">
+        <div class="card-body features">
+            <%- warranty_description %>
+        </div>
+      </div>
+    </div>
+    <% } %>
+
+    <div class="card">
+      <div class="card-header" role="tab" id="heading-2">
+        <h5 class="mb-0">
+          <a data-toggle="collapse" href="#collapse-2" aria-expanded="false" aria-controls="collapse-2">
+            Request a Quote <span class="float-right"><i class="ri ri-plus-red"></i></span>
+          </a>
+        </h5>
+      </div>
+
+      <div id="collapse-2" class="collapse" role="tabpanel" aria-labelledby="heading-2" data-parent="#accordion">
+        <div class="card-body request_a_quote">
+          <% if(category == 'pool-heating' || category == 'commercial-pool-heating') { %>
+            <%- include('blocks/b21'); %>
+          <% } else { %>
+            <%- include('blocks/b17'); %>
+          <% } %>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header" role="tab" id="heading-3">
+        <h5 class="mb-0">
+          <a data-toggle="collapse" href="#collapse-3" aria-expanded="false" aria-controls="collapse-3">
+            Where to buy <span class="float-right"><i class="ri ri-plus-red"></i></span>
+          </a>
+        </h5>
+      </div>
+
+      <div id="collapse-3" class="collapse" role="tabpanel" aria-labelledby="heading-3" data-parent="#accordion">
+        <div class="card-body where_to_buy">
+          <%- include('blocks/b2'); %>
+        </div>
+      </div>
+    </div>
+
+    <% if(typeof guide !== 'undefined') { %>
+    <div class="card">
+      <div class="card-header" role="tab" id="heading-4">
+        <h5 class="mb-0">
+          <a data-toggle="collapse" href="#collapse-4" aria-expanded="false" aria-controls="collapse-4">
+            Owners and Installation Guide <span class="float-right"><i class="ri ri-plus-red"></i></span>
+          </a>
+        </h5>
+      </div>
+
+      <div id="collapse-4" class="collapse" role="tabpanel" aria-labelledby="heading-4" data-parent="#accordion">
+        <div class="card-body mx-auto specification">
+
+          <div class="col row">
+            <div class="pdf_link">
+              <i class="ri-mini ri-pdf"></i>
+              <a class="link" href="<%=guide.file.url%>" target="_blank"><%=guide.title%></a>
+            </div>
+          </div>
+
+          <% if(typeof guide2 !== 'undefined') { %>
+            <div class="col row">
+              <div class="pdf_link">
+                <i class="ri-mini ri-pdf"></i>
+                <a class="link" href="<%=guide2.file.url%>" target="_blank"><%=guide2.title%></a>
+              </div>
+            </div>
+          <% } %>
+
+          <% if(typeof guide3 !== 'undefined') { %>
+            <div class="col row">
+              <div class="pdf_link">
+                <i class="ri-mini ri-pdf"></i>
+                <a class="link" href="<%=guide3.file.url%>" target="_blank"><%=guide3.title%></a>
+              </div>
+            </div>
+          <% } %>
+
+        </div>
+      </div>
+    </div>
+    <% } %>
+
+    <div class="card">
+      <div class="card-header" role="tab" id="heading-5">
+        <h5 class="mb-0">
+          <a data-toggle="collapse" href="#collapse-5" aria-expanded="false" aria-controls="collapse-5">
+            Specification <span class="float-right"><i class="ri ri-plus-red"></i></span>
+          </a>
+        </h5>
+      </div>
+
+      <div id="collapse-5" class="collapse" role="tabpanel" aria-labelledby="heading-5" data-parent="#accordion">
+        <div class="card-body mx-auto specification">
+          <% if(typeof specifications !== 'undefined') { %>
+            <%- specifications %>
+          <% } %>
+
+          <% if(typeof diagram !== 'undefined') { %>
+          <div class="specification_image">
+            <img src="<%=diagram.file.url%>"/>
+          </div>
+          <% } %>
+
+          <% if(typeof specification_document !== 'undefined') { %>
+          <div class="col row">
+            <div class="mx-auto pdf_link">
+              <i class="ri-mini ri-pdf"></i>
+              <a class="link" href="<%=specification_document.file.url%>" target="_blank">DOWNLOAD FULL SPECIFICATIONS</a>
+            </div>
+          </div>
+          <% } %>
+        </div>
+      </div>
+    </div>
+
+    <% if(market.slug === 'residential') { %>
+      <% if(category != 'pool-heating' && category != 'commercial-pool-heating') { %>
+    <div class="card">
+      <div class="card-header" role="tab" id="heading-6">
+        <h5 class="mb-0">
+          <a data-toggle="collapse" href="#collapse-6" aria-expanded="false" aria-controls="collapse-6">
+            Troubleshooting <span class="float-right"><i class="ri ri-plus-red"></i></span>
+          </a>
+        </h5>
+      </div>
+
+      <div id="collapse-6" class="collapse" role="tabpanel" aria-labelledby="heading-6" data-parent="#accordion">
+        <div class="card-body">
+          <h4 class="text-center">Top Five Troubleshooting Topics</h4>
+
+          <br>
+
+          <%- include('snippets/qa_list', {
+            list_name: 'product_troubleshooting',
+            list: troubleshooting
+          }); %>
+
+          <br>
+
+          <div class="text-center">
+            <a href="/help/troubleshooting" class="btn btn-primary">SEE ALL TROUBLESHOOTING</a>
+          </div>
+        </div>
+      </div>
+    </div>
+      <% } %>
+    <% } %>
+
+    <!-- calculator based on market (residential or commercial) -->
+
+    <% if(market.slug === 'residential') { %>
+      <% if(category != 'pool-heating' && category != 'commercial-pool-heating') { %>
+    <div class="card" style="position: relative; z-index: 1;">
+      <div class="card-header" role="tab" id="heading-7">
+        <h5 class="mb-0">
+          <a data-toggle="collapse" href="#collapse-7" aria-expanded="false" aria-controls="collapse-7">
+            Running Costs Estimator <span class="float-right"><i class="ri ri-plus-red"></i></span>
+          </a>
+        </h5>
+      </div>
+
+      <div id="collapse-7" class="collapse" role="tabpanel" aria-labelledby="heading-7" data-parent="#accordion">
+        <div class="card-body">
+          <!-- embadding running cost calculator file -->
+          <%- include running_cost_calculator %>
+        </div>
+      </div>
+    </div>
+      <% } %>
+    <% } else if (market.slug === 'commercial') { %>
+
+      <% if (sub_category.id === '6z4U7GnYas84QAC2wG2MEu' ||
+             sub_category.id === '1JxosSjZQAKQgwSAigcCyk' ||
+             sub_category.id === '3D97NdDx3WysqC8824AAqU' ||
+             sub_category.id === 'RY9VYrwmOsU8YMWa0S6Q8'  ||
+             sub_category.id === '22OwngQHSoImEIqgcEgqmm' ||
+             sub_category.id === '11ptokPA7aRBHY1YoTul6J' ||
+             sub_category.id === '6E2OKNo3hKGV73PZJwB9d1' ||
+             sub_category.id === '1LlEchnBk8kgse6cOCUI4q' ||
+             sub_category.id === '65UK3m0dtSuu6SOsMiEQOu'
+      ) { %>
+
+    <div class="card" style="z-index: 1;">
+      <div class="card-header" role="tab" id="heading-7">
+        <h5 class="mb-0">
+          <a data-toggle="collapse" href="#collapse-7" aria-expanded="false" aria-controls="collapse-7">
+            Performance Calculator <span class="float-right"><i class="ri ri-plus-red"></i></span>
+          </a>
+        </h5>
+      </div>
+
+      <div id="collapse-7" class="collapse" role="tabpanel" aria-labelledby="heading-7" data-parent="#accordion">
+        <div class="card-body">
+          <% if(sub_category.id === '6z4U7GnYas84QAC2wG2MEu') { %>
+            <%- include calculators/raypak_calculator %>
+          <% } else if(sub_category.id === '1JxosSjZQAKQgwSAigcCyk') { %>
+            <%- include calculators/heavy_duty_electric_calculator %>
+          <% } else if(sub_category.id === '3D97NdDx3WysqC8824AAqU') { %>
+            <%- include calculators/heavy_duty_gas_calculator %>
+          <% } else if(sub_category.id === 'RY9VYrwmOsU8YMWa0S6Q8')  { %>
+            <%- include calculators/electric_heating_unit_calculator %>
+          <% } else if(sub_category.id === '22OwngQHSoImEIqgcEgqmm' ||
+                       sub_category.id === '11ptokPA7aRBHY1YoTul6J' ||
+                       sub_category.id === '6E2OKNo3hKGV73PZJwB9d1'
+                    ) { %>
+            <%- include calculators/heat_pump_calculator %>
+          <% } else if(sub_category.id === '1LlEchnBk8kgse6cOCUI4q') { %>
+            <%- include calculators/commpak_calculator %>
+          <% } else if(sub_category.id === '65UK3m0dtSuu6SOsMiEQOu') { %>
+            <%- include calculators/tankpak_calculator %>
+          <% } %>
+        </div>
+      </div>
+    </div>
+
+      <% } %>
+    <% } %>
+
+    <!-- /////////////////////////////////////////////////////////////////// -->
+
+    <% if(typeof drawings !== 'undefined') { %>
+    <div class="card">
+      <div class="card-header" role="tab" id="heading-8">
+        <h5 class="mb-0">
+          <a data-toggle="collapse" href="#collapse-8" aria-expanded="false" aria-controls="collapse-8">
+            Drawings <span class="float-right"><i class="ri ri-plus-red"></i></span>
+          </a>
+        </h5>
+      </div>
+
+      <div id="collapse-8" class="collapse" role="tabpanel" aria-labelledby="heading-8" data-parent="#accordion">
+        <div class="card-body">
+          <% drawings.forEach((drawing, index, array) => { %>
+          <div class="col row">
+            <div class="col-1">
+              <% if(typeof drawing.file !== 'undefined') { %>
+                <% if (drawing.file.contentType == "application/pdf") { %>
+                <i class="ri-mini ri-pdf"></i>
+                <% } else { %>
+                <i class="ri-mini-2 ri-png"></i>
+                <% } %>
+              <% } %>
+            </div>
+
+            <div class="col-10">
+              <% if(typeof drawing.file !== 'undefined') { %>
+              <a class="link" href="<%=drawing.file.url%>" target="_blank"><%=drawing.file.fileName%></a>
+              <% } %>
+            </div>
+          </div>
+          <% }) %>
+        </div>
+      </div>
+    </div>
+    <% } %>
+
+    <div class="card">
+      <div class="card-header" role="tab" id="heading-9">
+        <h5 class="mb-0">
+          <a data-toggle="collapse" href="#collapse-9" aria-expanded="false" aria-controls="collapse-9">
+            Brochure <span class="float-right"><i class="ri ri-plus-red"></i></span>
+          </a>
+        </h5>
+      </div>
+
+      <div id="collapse-9" class="collapse" role="tabpanel" aria-labelledby="heading-9" data-parent="#accordion">
+        <div class="card-body mx-auto text-center brochure">
+
+          <% if(typeof brochures !== 'undefined') { %>
+
+            <% brochures.forEach(brochure => { %>
+              <% if(typeof market.brochure_image !== 'undefined') { %>
+                <!--<img src="<%=market.brochure_image.file.url%>">-->
+              <% } %>
+              <% if(typeof brochure.title !== 'undefined') { %>
+                <p class="brochure_title"><%=brochure.title%></p>
+              <% } %>
+              <% if(typeof brochure.description !== 'undefined') { %>
+                <p class="brochure_description"><%=brochure.description.replace(/(<([^>]+)>)/ig,"") %></p>
+              <% } %>
+              <% if(typeof brochure.file !== 'undefined') { %>
+              <div class="download">
+                <i class="ri-mini ri-pdf"></i> <a class="blocks_link_red_underline" href="<%=brochure.file.url%>" target="_blank">download pdf</a>
+              </div>
+              <% } %>
+
+              <br />
+            <% }) %>
+
+          <% } else { %>
+
+            <% if(typeof market.brochure_image !== 'undefined') { %>
+            <img src="<%=market.brochure_image.file.url%>">
+            <p class="brochure_title"><%=market.brochure_image.title%></p>
+            <p class="brochure_description"><%=market.brochure_image.description%></p>
+            <% } %>
+
+            <% if(typeof market.brochure_file !== 'undefined') { %>
+            <div class="download">
+              <i class="ri-mini ri-pdf"></i> <a class="blocks_link_red_underline" href="<%=market.brochure_file.file.url%>" target="_blank">download pdf</a>
+            </div>
+            <% } %>
+
+          <% } %>
+
+        </div>
+      </div>
+    </div>
+
+    <% if(market.slug === 'residential') { %>
+      <% if(typeof related !== 'undefined') { %>
+    <div class="card">
+      <div class="card-header" role="tab" id="heading-10">
+        <h5 class="mb-0">
+          <a data-toggle="collapse" href="#collapse-10" aria-expanded="false" aria-controls="collapse-10">
+            Related Products <span class="float-right"><i class="ri ri-plus-red"></i></span>
+          </a>
+        </h5>
+      </div>
+
+      <div id="collapse-10" class="collapse" role="tabpanel" aria-labelledby="heading-10" data-parent="#accordion">
+        <div class="card-body">
+
+          <div class="col-12 col-sm-12 products">
+
+            <% related.forEach(product => { product.css_class = 'col-sm-6'; %>
+              <%- include('snippets/product_box', product); %>
+            <% }) %>
+
+            <div class="related_products_links">
+              <% if(sub_category) { %>
+              <a href="./">SEE ALL <%=sub_category.title%> Results <i class="ri ri-arrow-next"></i></a><br>
+              <% } %>
+              <a href="../">SEE ALL <%=category.title%> Results <i class="ri ri-arrow-next"></i></a>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </div>
+      <% } %>
+    <% } %>
+
+      <% if(typeof accessories !== 'undefined' && accessories !== false) { %>
+    <div class="card">
+      <div class="card-header" role="tab" id="heading-10">
+        <h5 class="mb-0">
+          <a data-toggle="collapse" href="#collapse-10" aria-expanded="false" aria-controls="collapse-10">
+            Accessories <span class="float-right"><i class="ri ri-plus-red"></i></span>
+          </a>
+        </h5>
+      </div>
+
+      <div id="collapse-10" class="collapse" role="tabpanel" aria-labelledby="heading-10" data-parent="#accordion">
+        <div class="card-body">
+
+          <div class="col-12 col-sm-12 products">
+
+            <% accessories.forEach(product => { product.css_class = 'col-sm-6'; %>
+              <%- include('snippets/accessories_box', product); %>
+            <% }) %>
+
+          </div>
+
+        </div>
+      </div>
+    </div>
+      <% } %>
+
+  </div>
+
+
+</div>
+
+<% if(market.slug === 'residential') { %>
+  <%- include('blocks/b19'); %>
+  <%- include('blocks/b1'); %>
+<% } else { %>
+  <hr />
+  <%- include('blocks/b10'); %>
+  <hr />
+  <%- include('blocks/b18'); %>
+  <%- include('blocks/b20'); %>
+<% } %>
+
+<%- include('blocks/b2'); %>

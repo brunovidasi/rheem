@@ -1,0 +1,33 @@
+{% set pdf %}{{ content.field_brochure_upload_pdf }}{% endset %}
+
+<div class="row brochure">
+  <div class="col">
+
+    <div class="text-center img-fluid d-block mx-auto brochure_image">
+      {{ content.field_brochures_block_image }}
+    </div>
+
+    <div class="text-center brochure_description">
+      {{ content.field_brochures_item_description }}
+    </div>
+
+    <p class="text-center brochure_subtitle"></p>
+
+    {% if pdf %}
+
+    {% set pdf = pdf|striptags|trim|replace({' ' : ''}) %}
+
+    <div class="text-center brochure_link">
+
+      {% if pdf == 'DOWNLOADJPG' %}
+        <i class="ri ri-img"></i>
+      {% else %}
+        <i class="ri-mini ri-pdf"></i>
+      {% endif %}
+
+      {{ content.field_brochure_upload_pdf }}
+    </div>
+    {% endif %}
+
+  </div>
+</div>

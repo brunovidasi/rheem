@@ -1,0 +1,189 @@
+<div class="row back_container">
+  <div class="col">
+    <a href="/help/offers-and-incentives" class="d-block back">
+      <i class="ri ri-arrow-back-black"></i> Offers and Incentives
+    </a>
+  </div>
+</div>
+
+<% if(typeof offer_banner_image == 'undefined') { %>
+
+<div class="row home_section offer_section article_page">
+  <div class="col">
+    <% if(typeof offer_type !== 'undefined') { %>
+      <h5 class="text-center"><%=offer_type%></h5>
+    <% } %>
+    <% if(typeof offer_title !== 'undefined') { %>
+      <h2 class="text-center"><%=offer_title%></h2>
+    <% } %>
+    <% if(typeof offer_subtitle !== 'undefined') { %>
+      <p class="text-center"><%-offer_subtitle%></p>
+    <% } %>
+    <% if(typeof offer_description !== 'undefined') { %>
+      <p class="text-center"><%-offer_description%></p>
+    <% } %>
+  </div>
+</div>
+
+<% } else { %>
+
+
+  <% if(typeof offer_banner_image !== 'undefined') { %>
+
+    <style>
+    .bg-image_home_offer_veecs {
+      background: url('<%=offer_banner_image.url%>');
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: cover;
+    }
+    </style>
+
+    <% if(typeof offer_banner_image_mob !== 'undefined') { %>
+    <style>
+    @media (max-width: 472px) {
+      .bg-image_home_offer_veecs {
+        background: url('<%=offer_banner_image_mob.url%>');
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: cover;
+      }
+    }
+    </style>
+    <% } %>
+
+  <div id="home_offers" class="carousel slide row home_section" data-ride="carousel" data-interval="false">
+    <div class="carousel-inner">
+
+      <div class="carousel-item-2 active offer bg-image_home_offer_veecs">
+        <div class="row offer_item" style="height: 100%; position: relative;">
+          <div class="col-12 offset-sm-2 col-md-4 offer_save_image">
+            <div class="mx-auto">
+            </div>
+          </div>
+          <div class="col-11 offset-md-1 col-md-5 offer_text" style="color:white; position: absolute; margin-top: 0; top: 50%; right: 20px; transform: translateY(-50%);">
+            <% if(typeof offer_type !== 'undefined') { %>
+              <h5 class="text-center text-sm-left offer_section_title"><%=offer_type%></h5>
+            <% } %>
+            <% if(typeof offer_title !== 'undefined') { %>
+              <h2 class="text-center text-sm-left offer_title"><%=offer_title%></h2>
+            <% } %>
+            <% if(typeof offer_asterisk !== 'undefined') { %>
+              <p class="text-center text-sm-left offer_terms"><%=offer_asterisk%></p>
+            <% } %>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <% } %>
+
+<!--
+<div id="home_offers" class="carousel slide row home_section" data-ride="carousel" data-interval="false">
+  <div class="carousel-inner">
+
+    <div class="carousel-item-2 active offer bg-light-blue" <%= (typeof offer_background_color !== 'undefined') ? 'style=background-color:'+ offer_background_color + ' !important;"' : '' %>>
+      <div class="row offer_item">
+        <div class="col-12 offset-sm-2 col-md-4 offer_save_image">
+          <div class="mx-auto">
+              <% if(typeof offer_save !== 'undefined') { %>
+                <span class="badge badge-primary offer_save <%= offer_save ? '': 'd-none' %>">save<br />$<%-offer_save%></span>
+              <% } %>
+              <% if(typeof offer_image !== 'undefined') { %>
+                <img class="d-block offer_image" src="<%=offer_image.url%>" alt="">
+              <% } %>
+          </div>
+        </div>
+        <div class="col-11 offset-md-1 col-md-5 offer_text">
+          <% if(typeof offer_type !== 'undefined') { %>
+            <h5 class="text-center text-sm-left offer_section_title"><%=offer_type%></h5>
+
+          <% } %>
+          <% if(typeof offer_title !== 'undefined') { %>
+            <h2 class="text-center text-sm-left offer_title"><%=offer_title%></h2>
+          <% } %>
+          <% if(typeof offer_asterisk !== 'undefined') { %>
+            <p class="text-center text-sm-left offer_terms"><%=offer_asterisk%></p>
+          <% } %>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+-->
+
+<% } %>
+
+<div class="row home_section offer_section">
+  <div class="col"> 
+
+    <% if(typeof offer_subtitle !== 'undefined') { %>
+      <p class="text-center"><%-offer_subtitle%></p>
+    <% } %>
+    <% if(typeof offer_description !== 'undefined') { %>
+      <p class="text-center"><%-offer_description%></p>
+    <% } %>
+
+    <% if(typeof offer_request_quote_descri !== 'undefined') { %>
+    <p class="text-center"><%-offer_request_quote_descri%></p>
+    <% } %>
+
+    <div class="text-center">
+      <% if(typeof offer_quote_button_url !== 'undefined') { %>
+      <a class="btn btn-primary" href="<%=offer_quote_button_url%>"><%= (typeof offer_quote_button_text !== 'undefined') ? offer_quote_button_text : ''%></a>
+      <% } %>
+    </div>
+  </div>
+</div>
+
+<div class="collapse_section">
+  <div id="accordion" class="accordion_rheem" role="tablist">
+
+    <div class="card">
+      <% if(typeof offer_faq_title !== 'undefined') { %>
+      <div class="card-header" role="tab" id="heading-1">
+        <h5 class="mb-0">
+          <a data-toggle="collapse" href="#collapse-1" aria-expanded="false" aria-controls="collapse-1">
+            <%=offer_faq_title%> <span class="float-right"><i class="ri ri-plus-red"></i></span>
+          </a>
+        </h5>
+      </div>
+      <% } %>
+      <% if(typeof offer_faq_text !== 'undefined') { %>
+      <div id="collapse-1" class="collapse" role="tabpanel" aria-labelledby="heading-1" data-parent="#accordion">
+        <div class="card-body features text_gray">
+          <%-offer_faq_text%>
+        </div>
+      </div>
+      <% } %>
+    </div>
+
+    <div class="card">
+      <% if(typeof offer_terms_title !== 'undefined') { %>
+      <div class="card-header" role="tab" id="heading-2">
+        <h5 class="mb-0">
+          <a data-toggle="collapse" href="#collapse-2" aria-expanded="false" aria-controls="collapse-2">
+            <%=offer_terms_title%> <span class="float-right"><i class="ri ri-plus-red"></i></span>
+          </a>
+        </h5>
+      </div>
+      <% } %>
+      <% if(typeof offer_terms_text !== 'undefined') { %>
+      <div id="collapse-2" class="collapse" role="tabpanel" aria-labelledby="heading-2" data-parent="#accordion">
+        <div class="card-body features text_gray">
+          <%-offer_terms_text%>
+          <% if(typeof offer_pdf_file !== 'undefined') { %>
+          <a href="<%=offer_pdf_file.url%>" class="link_red text-center" target="_blank">
+            <i class="ri-mini ri-pdf"></i> <%= (typeof offer_terms_link_text !== 'undefined') ? offer_terms_link_text : ''%>
+          </a>
+          <% } %>
+        </div>
+      </div>
+      <% } %>
+    </div>
+
+  </div>
+</div>

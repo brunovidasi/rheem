@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg width="11px" height="16px" viewBox="0 0 11 16" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 47.1 (45422) - http://www.bohemiancoding.com/sketch -->
+    <title>Icon/Arrow/Next Arrow Red</title>
+    <desc>Created with Sketch.</desc>
+    <defs>
+        <polygon id="path-1" points="5.5 6.83701665 11.0840081 12.8505639 12.9159919 11.1494361 5.5 3.16298335 -1.91599186 11.1494361 -0.0840081355 12.8505639"></polygon>
+    </defs>
+    <g id="Symbols" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="Icon/Arrow/Next-Arrow-Red">
+            <mask id="mask-2" fill="white">
+                <use xlink:href="#path-1"></use>
+            </mask>
+            <use id="Path-2" fill="#169CF7" fill-rule="nonzero" transform="translate(5.500000, 8.006774) scale(-1, 1) rotate(-90.000000) translate(-5.500000, -8.006774) " xlink:href="#path-1"></use>
+        </g>
+    </g>
+</svg>

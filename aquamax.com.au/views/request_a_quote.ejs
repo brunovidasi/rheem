@@ -1,0 +1,91 @@
+<script>
+  var form_success = '<%=_common.form_success%>'
+</script>
+
+<div id="about_main_section" class="home_section">
+  <div class="row for_plumbers_image no-gutters header_container">
+    <%- include('snippets/responsive_image', {
+      css_class: 'about_image',
+      mobile_src: quote.rs_request_image_mobile.url,
+      desktop_src: quote.rs_request_image.url
+    }); %>
+
+    <h1 class="col text-center text_image"><%=quote.title%></h1>
+  </div>
+</div>
+
+<div class="contact_us_container generic_page">
+
+  <div class="steps row">
+
+    <div class="step step-1 col-12 col-sm-3">
+      <div class="icon">
+        <img src="<%=quote.rs_request_step_1_icon.url%>" />
+      </div>
+      <div class="text">
+        <h3><%=quote.rs_request_step_1_title%></h3>
+        <p><%=quote.rs_request_step_1_text%></p>
+      </div>
+    </div>
+
+    <div class="step step-2 col-12 col-sm-3">
+      <div class="icon">
+        <img src="<%=quote.rs_request_step_2_image.url%>" />
+      </div>
+      <div class="text">
+        <h3><%=quote.rs_request_step_2_title%></h3>
+        <p><%=quote.rs_request_step_2_text%></p>
+      </div>
+    </div>
+
+    <div class="step step-3 col-12 col-sm-3">
+      <div class="icon">
+        <img src="<%=quote.rs_request_step_3_image.url%>" />
+      </div>
+      <div class="text">
+        <h3><%=quote.rs_request_step_3_title%></h3>
+        <p><%=quote.rs_request_step_3_text%></p>
+      </div>
+    </div>
+
+    <div class="step step-4 col-12 col-sm-3">
+      <div class="icon">
+        <img src="<%=quote.rs_request_step_4_image.url%>" />
+      </div>
+      <div class="text">
+        <h3><%=quote.rs_request_step_4_title%></h3>
+        <p><%=quote.rs_request_step_4_text%></p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="row">
+
+    <div class="success_section col-12 col-sm-8">
+      <h4 class="success_title"><%=_('rs_contact_thank_you_title')%></h4>
+      <p class="success_subtitle"><%-rs_contact_thank_you_text%></p>
+    </div>
+
+    <div class="form_section col-12 col-sm-8">
+
+      <p class="instructions">Fields marked with * are mandatory.</p>
+
+      <!-- form -->
+      <script>
+      var contact_us_forms_definitions = '<%-JSON.stringify(forms)%>';
+      </script>
+
+      <%- include('snippets/contact_form'); %>
+
+    </div>
+
+    <div class="address_section col-12 col-sm-4">
+
+      <%- include('snippets/contact_address'); %>
+
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,100 @@
+<div class="row search_title_section">
+  <div class="col">
+    <h1 class="text-center">Search</h1>
+  </div>
+</div>
+
+<!-- Element where the SDK will be displayed -->
+
+<div class="container">
+		<div id="hallway"></div>
+    <i class="ri ri-search search_icon"></i>
+
+	  <div id="km_results"></div>
+      <div id="stats"></div>
+      <div id="noResults"></div>
+      <div id="fsearch_results"></div>
+      <div id="pagination"></div>
+      <div id="loader"></div>
+</div>
+
+<script src='https://sdk.inbenta.io/km/1/inbenta-km-sdk.js'></script>
+<script src='https://sdk.inbenta.io/search/1/inbenta-search-sdk.js'></script>
+
+<script type="text/javascript">
+
+var kmConfig = {
+	"userType": 0,
+	"environment": "production",
+	"labels": {
+		"SEARCH_BOX_PLACEHOLDER": "Type your search terms here",
+		"RESULTS_TEXT": "FAQ search results for",
+		"RESULTS_BACK_BUTTON": "Back",
+		"RESULTS_NOT_FOUND_TITLE": "No results found",
+		"RESULTS_NOT_FOUND_TEXT": "We're sorry, but we couldn't find any answer for your query",
+		"RESULTS_TITLE": "Results"
+	}
+};
+
+km_sdk = InbentaKmSDK.createFromDomainKey('eyJ0eXBlIjoiSldUIiwiYWxnIjoiUlMyNTYifQ.eyJwcm9qZWN0IjoicmhlZW1fZW4iLCJkb21haW5fa2V5X2lkIjoiQldTUjZFZjcwOGVRX2d6aUI1T1RPdzo6In0.WweUBBB7KY0ozez6ceCm5L9mVt7ddI2h51rFsZXp4WpvcZE_-rB_BgHqjfaltxNSdKlOg235ekaHBfXK3VdRDw','BWSR57FDvb/x7PKHUHiMQxbpUklxdQUeKEULKAbdKlk=',kmConfig);
+search_sdk = InbentaSearchSDK.createFromDomainKey('eyJ0eXBlIjoiSldUIiwiYWxnIjoiUlMyNTYifQ.eyJwcm9qZWN0IjoicmhlZW1fc2VhcmNoX2VuIiwiZG9tYWluX2tleV9pZCI6IkJXUlVMdG1qSmdSUUc0dTc5TXM0eFE6OiJ9.qnqoxvvpFLUS6uT2mX3FhGjBNBjDJcSwrlPMgABrrPYDEPZsbJOtab8Ez81d3eFmM8_DcFwJ864BKarkWK084w', 'BWHkldCAaiLqRw4+gUAYptWQVzz3nyV101JyCy+xk5I=');
+
+var searchBox = search_sdk.component('search-box', '#hallway', {
+	  autofocus: true,
+	  autocompleter: true
+});
+
+var noResults = search_sdk.component('no-results', '#noResults');
+
+var results = search_sdk.component('results', '#fsearch_results', {
+  resultsPerPage: 10
+});
+
+// Creates a stats component with the default options
+var stats = search_sdk.component('stats', '#stats', {
+  "text": "<h2>Showing {{ totalResults }} results for '{{ query }}'</h2>"
+});
+
+// Creates a pagination component with the default options
+var pagination = search_sdk.component('pagination', '#pagination');
+
+// Creates a loader
+var loader = search_sdk.component('loader', '#loader');
+
+
+var query = get_url_parameter('q');
+
+if (query) {
+  console.log(query);
+  results.searchStore.query = query;
+}
+
+results.linkTo(searchBox);
+results.linkTo(stats);
+results.linkTo(pagination);
+results.linkTo(loader);
+
+var kmResults = km_sdk.component('results', '#km_results');
+
+window.onload = function() {
+	document.querySelector(".inbenta-search-box__form").addEventListener("submit", function(e) {
+		// kmResults.setQuery(document.getElementsByClassName("inbenta-search-input")[0].value);
+	});
+}
+
+function get_url_parameter(sParam) {
+    var sPageURL = decodeURIComponent(window.location.search.substring(1)),
+        sURLVariables = sPageURL.split('&'),
+        sParameterName,
+        i;
+
+    for (i = 0; i < sURLVariables.length; i++) {
+        sParameterName = sURLVariables[i].split('=');
+
+        if (sParameterName[0] === sParam) {
+            return sParameterName[1] === undefined ? true : sParameterName[1].replace(/\+/g, " ");
+        }
+    }
+};
+
+</script>

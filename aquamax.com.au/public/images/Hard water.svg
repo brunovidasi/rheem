@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="60px" height="60px" viewBox="0 0 60 60" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>Designs/Icons/Products/Hard water</title>
+    <g id="X.X---ICONS-+-STYLEGUIDE" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="X.X-MISC-SITE-ASSETS" transform="translate(-90.000000, -2937.000000)" stroke-width="2">
+            <g id="PRODUCT-ICONS" transform="translate(80.000000, 2603.000000)">
+                <g id="Group" transform="translate(10.000000, 334.000000)">
+                    <g id="Oval" stroke="#D8D8D8">
+                        <circle cx="30" cy="30" r="29"></circle>
+                    </g>
+                    <g id="Hard-water" transform="translate(11.000000, 18.000000)" stroke="#169CF7" stroke-linecap="round">
+                        <polyline id="Stroke-3" points="37.8051282 4.8001 31.6374359 0.8001 25.4677949 4.8001 19.3020513 0.8001 13.1304615 4.8001 6.95497436 0.8001 0.779487179 4.8001"></polyline>
+                        <polyline id="Stroke-5" points="37.8051282 14.8001 31.6374359 10.8001 25.4677949 14.8001 19.3020513 10.8001 13.1304615 14.8001 6.95497436 10.8001 0.779487179 14.8001"></polyline>
+                        <polyline id="Stroke-7" points="37.8051282 24.8001 31.6374359 20.8001 25.4677949 24.8001 19.3020513 20.8001 13.1304615 24.8001 6.95497436 20.8001 0.779487179 24.8001"></polyline>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

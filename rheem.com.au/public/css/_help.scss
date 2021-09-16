@@ -1,0 +1,489 @@
+.help_page_title {
+  padding: 20px 0;
+}
+
+.hot_water_section {
+  background-color: $rheem_red;
+
+  h2 {
+    color: white;
+  }
+  p {
+    color: white;
+  }
+}
+
+.collapse_section {
+  padding: 25px 0;
+}
+
+.troubleshooting_page {
+  margin-bottom: 20px;
+
+  .troubleshooting_search {
+    position: relative;
+    padding-bottom: 20px;
+
+    input {
+      padding-left: 40px;
+    }
+    i {
+      position: absolute;
+      margin-top: -26px;
+      margin-left: 17px;
+    }
+  }
+
+  .troubleshooting_accordion {
+    padding-top: 20px;
+
+    .card-body {
+      color: #868e96;
+    }
+  }
+}
+
+.faq_page {
+  margin-bottom: 20px;
+
+  .faq_filter_accordion {
+
+    h5 a {
+      color: #868e96;
+    }
+
+    h5 a:hover {
+      color: #868e96;
+    }
+
+    .clear_all {
+      text-align: center;
+      border-top: 1px solid rgba(0,0,0,.125);
+      border-bottom: 1px solid rgba(0,0,0,.125);
+      margin-left: -16px;
+      margin-right: -16px;
+      padding-top: 15px;
+      padding-bottom: 15px;
+
+      a {
+        color: #333;
+      }
+      a:hover {
+        color: #333;
+      }
+    }
+
+    .product_category {
+      padding-top: 10px;
+      color: #868e96;
+
+      label {
+        position: relative;
+        margin-left: 30px;
+        width: 100%;
+        color: #333;
+
+        input {
+          top: 50%;
+          transform: translateY(-50%);
+          position: absolute;
+          margin-left: -25px;
+        }
+      }
+    }
+
+  }
+  .faq_accordion {
+    margin-top: 0px;
+
+    .group_name {
+      margin-top: 20px;
+    }
+    .card-body {
+      color: #868e96
+    }
+  }
+}
+
+.accordion_rheem {
+  padding-top: 20px;
+
+  .card-body {
+    color: #868e96;
+    padding: 1rem;
+
+    .short_description {
+      color: #333;
+    }
+  }
+
+  .box_product_model {
+    color: #333;
+  }
+
+  .box_product_compare {
+    color: #333;
+  }
+}
+
+.help_link {
+  color: $rheem_red;
+  text-decoration: underline;
+  text-transform: uppercase;
+}
+
+.help_link:hover {
+  color: $rheem_red;
+  opacity: 0.8;
+  text-decoration: underline;
+}
+
+.help_link:active {
+  color: $rheem_red_active;
+  opacity: 1;
+  text-decoration: underline;
+}
+
+.installation_guide_box {
+  border: 1px solid rgba(0,0,0,.125);
+  border-radius: 0.15rem;
+  width: 80%;
+  margin-left: 50%;
+  transform: translateX(-50%);
+  padding: 20px;
+
+  .search_by_name {
+    position: relative;
+    margin-bottom: 25px;
+
+    input {
+      padding-left: 30px;
+    }
+    i {
+      position: absolute;
+      margin-left: 12px;
+      margin-top: -25px;
+    }
+  }
+
+}
+
+@media (max-width: 567px) {
+  .installation_guide_box {
+    width: 100%;
+  }
+}
+
+.stcs_section {
+  padding: 20px 0 25px 0;
+}
+
+.veecs_section {
+  padding: 20px 0 25px 0;
+}
+
+.offer_section {
+  padding: 20px 0 25px 0;
+}
+
+#accordion .calculator {
+  position: relative;
+  z-index: 15;
+
+  .hot_water_heater_type_container {
+    z-index: 17;
+  }
+
+  .hot_water_heater_sub_category_container {
+    z-index: 16;
+  }
+}
+
+a.link_red {
+  color: $rheem_red;
+  text-decoration: underline;
+}
+
+a.link_red:hover {
+  opacity: 0.8;
+}
+
+a.link_red:active {
+  color: $rheem_red_active;
+  opacity: 1;
+}
+
+.text_gray, .text_gray p, .text_gray li {
+  color: rgba(0,0,0,0.6) !important;
+}
+
+.text_black, .text_black p, .text_black li {
+  color: #000;
+}
+
+.hot_water_heater_sub_category,
+.hot_water_heater_product {
+  display: none;
+}
+
+.stcs_calculator_box {
+  display: none;
+
+  .stcs_calculator_box_1 {
+    background-color: rgba(0, 0, 0, 0.2);
+    text-align: center;
+    padding: 12px;
+  }
+
+  .stcs_calculator_box_2 {
+    background-color: #f7f7f7;
+    padding: 12px;
+  }
+}
+
+.rcc_results {
+  .result_box {
+    .result_text {
+      padding: 22px !important;
+
+      .result_hot_water_heater {
+        font-size: 22px !important;
+        line-height: 34px !important;
+        color: #333 !important;
+        height: 36px;
+        overflow: hidden;
+      }
+
+      .result_annual_cost p {
+        font-size: 16px !important;
+        line-height: 20px !important;
+        color: #333 !important;
+      }
+
+      .result_annual_cost .result_annual_running_cost {
+        font-size: 22px !important;
+        margin-top: -25px ;
+      }
+
+      .result_tariff {
+        color: #333 !important;
+      }
+
+    }
+  }
+}
+
+.max-width-500 {
+  max-width: 500px;
+  width: 100%;
+  padding-left: 15px;
+  padding-right: 15px;
+}
+
+.rcc_calculator {
+
+  .validation {
+    color: $rheem_red;
+    text-align: center;
+  }
+
+  .collapse_section {
+
+    .card {
+      width: 100%;
+
+      .card-body {
+        font-size: 14px;
+        color: #808080;
+        font-style: italic;
+
+        p {
+          font-size: 14px;
+        }
+      }
+    }
+
+  }
+
+  .result_box {
+    position: relative;
+    min-height: 190px;
+    width: 100%;
+    max-width: 500px;
+    background: #fff;
+    margin-left: 50%;
+    transform: translateX(-50%);
+    margin-bottom: 20px;
+    border: solid 1px rgba(0,0,0,0.2);
+
+    .result_text {
+      padding: 30px;
+
+      .result_hot_water_heater {
+        font-size: 22px;
+        line-height: 5px;
+      }
+
+      .result_tariff {
+        font-size: 15px;
+        line-height: 0;
+      }
+
+      .result_annual_cost {
+        margin-top: 40px;
+
+        p {
+          font-size: 16px;
+          line-height: 10px;
+        }
+
+        .result_annual_running_cost {
+          font-size: 22px;
+          float: right;
+          margin-top: -30px;
+        }
+
+        p:nth-child(3), p:nth-child(4), p:last-child {
+          font-size: 13px !important;
+        }
+      }
+    }
+
+    .result_image {
+      position: relative;
+      overflow: hidden;
+
+      img {
+        position: absolute;
+        width: 100%;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%,-50%);
+      }
+    }
+
+    .result_bg {
+      position: absolute;
+      width: 100%;
+      height: 75px;
+      background: transparent;
+    }
+
+  }
+
+  .rcc_accordion_title {
+    line-height: 1;
+  }
+}
+
+@media (max-width: 567px) {
+
+
+        .result_annual_running_cost {
+          margin-top: 0 !important;
+          float: none !important;
+        }
+}
+
+@media (min-width: 767px) {
+
+  .troubleshooting_page {
+    width: 80%;
+    margin-left: 50%;
+    transform: translateX(-50%);
+    margin-bottom: 50px;
+
+    .troubleshooting_search {
+      input {
+        padding: 15px;
+        padding-left: 40px;
+      }
+      i {
+        margin-top: -26px;
+      }
+    }
+  }
+
+  .faq_page {
+    width: 80%;
+    margin-left: 50%;
+    transform: translateX(-50%);
+    margin-bottom: 50px;
+
+    .faq_accordion {
+      margin-top: 0px;
+    }
+  }
+
+  #collapse-faq-filter {
+    // position: absolute;
+    // width: 100%;
+    // margin-top: 32px;
+    // background: rgb(255, 255, 255) none repeat scroll 0% 0%;
+    // z-index: 1;
+    // border-left: 1px solid rgba(0,0,0,.125);
+    // border-right: 1px solid rgba(0,0,0,.125);
+    // border-bottom: 1px solid rgba(0,0,0,.125);
+  }
+
+  .stcs_section {
+    padding: 48px 0 35px 0;
+
+    p, a, ul {
+      padding-right: 10%;
+      padding-left: 10%;
+    }
+
+    ul li {
+      line-height: 2;
+    }
+  }
+
+  .veecs_section {
+    padding: 48px 0 0px 0;
+
+    p, a, ul {
+      padding-right: 10%;
+      padding-left: 10%;
+    }
+
+    p {
+      a {
+        padding-right: 0;
+        padding-left: 0;
+      }
+    }
+
+    ul li {
+      line-height: 2;
+    }
+  }
+
+  .offer_section {
+    padding: 48px 0 0px 0;
+
+    p, ul {
+      padding-right: 10%;
+      padding-left: 10%;
+    }
+
+    ul li {
+      line-height: 2;
+    }
+  }
+
+  .offer_item {
+    .offer_text {
+      max-width: 38% !important;
+    }
+  }
+
+  .stcs_calculator {
+    margin-left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+  }
+
+
+
+}

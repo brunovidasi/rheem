@@ -1,0 +1,36 @@
+<script>
+var simple_product_tree = '<%-JSON.stringify(simple_product_tree)%>';
+</script>
+
+<div id="guides" class="row blocks installation guide_section">
+  <div class="col">
+    <h2 class="text-center">Find an <%=title%> Guide</h2>
+    <div class="installation_guide_box">
+      <div class="row">
+        <div class="col-sm-12 col-md-6">
+          <p>By Product Category</p>
+          <%- include('dropdown_select', { options: {"": "Please select"}, class_name: 'guide_product_category', placeholder: 'Please select' }) %>
+        </div>
+        <div class="or">or</div>
+        <div class="col-sm-12 col-md-6 search_by_name">
+          <p>By Name or Model</p>
+          <input type="text" class="form-control" placeholder="Search Installation Guides" />
+          <i class="ri ri-search"></i>
+        </div>
+      </div>
+      <div class="text-center">
+        <button class="btn btn-primary find">FIND</buton>
+      </div>
+
+      <!-- ///////////////////////////////////////////////////////////////// -->
+
+      <div class="results">
+        <p>Showing <span class="number"></span> results for</p>
+
+        <div class="list"></div>
+
+        <p>Can't find what you are looking for? Call Rheem Service on 131 031</p>
+      </div>
+    </div>
+  </div>
+</div>

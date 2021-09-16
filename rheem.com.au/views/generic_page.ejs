@@ -1,0 +1,47 @@
+<script>var simple_product_tree = '{}'</script>
+
+<% if(typeof gp_desktop_background !== 'undefined' && typeof gp_mobile_background !== 'undefined') { %>
+<div id="for_plumbers_main_section" class="home_section" style="margin-top: -25px; margin-bottom: 25px;">
+  <div class="row for_plumbers_image no-gutters header_container">
+    <%- include('snippets/responsive_image', {
+      css_class: 'for_plumbers_background_image',
+      mobile_src: gp_mobile_background.url,
+      desktop_src: gp_desktop_background.url
+    }); %>
+    <h2 class="col text-center text_image"><%=title%></h2>
+  </div>
+</div>
+<% } %>
+
+<div class="mx-auto generic_page">
+
+  <% if(typeof gp_desktop_background !== 'undefined' && typeof gp_mobile_background !== 'undefined') { %>
+  <% } else { %>
+  <div class="generic_page_title text-center">
+    <h1><%=title%></h1>
+  </div>
+  <% } %>
+
+  <div class="gp_image">
+    <% if(typeof gp_image !== 'undefined') { %>
+    <p>
+      <img src="<%=gp_image.url%>" class="gp_image_desktop">
+    </p>
+    <% } %>
+
+    <% if(typeof gp_image_mobile !== 'undefined') { %>
+    <p>
+      <img src="<%=gp_image_mobile.url%>" class="gp_image_mobile">
+    </p>
+    <% } %>
+  </div>
+
+  <%- body %>
+
+</div>
+
+<% if(title == "Warranties") { %>
+  <div id="page_container" class="page_help">
+  <%- include('snippets/guides', { title: 'Owner\'s', simple_product_tree: simple_product_tree }); %>
+  </div>
+<% } %>

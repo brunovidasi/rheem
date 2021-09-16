@@ -1,0 +1,65 @@
+<div class="d-md-none">
+
+  <nav id="mobile_intro" class="nav">
+    <button class="navbar-toggler" id="main_nav_toggler" type="button">
+      &#9776;
+    </button>
+
+    <a class="nav-link" href="/products">Products</a>
+    <a class="nav-link" href="/help">Help</a>
+  </nav>
+
+  <div id="mobile_nav_container" class="row">
+    <div class="search text-center">
+      <form action="/help/search">
+        <input type="text" name="q" class="form-control" placeholder="Search">
+        <i class="ri ri-search"></i>
+      </form>
+    </div>
+
+    <div class="back d-none">
+      <i class="ri ri-arrow-back-black"></i>
+      <div class="back-text">
+        Back
+      </div>
+    </div>
+
+    <div class="active_title d-none"></div>
+
+    <nav class="mobile_main">
+
+        <ul>
+          <% _common.menus.mobile.forEach(item => { %>
+            <%- include('nested_menu_item', { item: item }) %>
+          <% }) %>
+        </ul>
+
+      <div class="mobile_top_links">
+        <% if(_common.flow === 'commercial') { %>
+        <a class="nav-link" href="/engineers-facility-managers">Engineers & Facilities Managers</a>
+        <% } %>
+        <a class="nav-link" href="<%=_common.admin_url%>/service-agents">Service Agents</a>
+        <a class="nav-link" href="<%=_common.admin_url%>/solar-specialist">Solar Specialists</a>
+        <a class="nav-link" href="/about/contact-us">Contact Us</a>
+      </div>
+
+      <div class="nav-link social">
+        <a href="<%=_common.facebook_url%>" target="_blank">
+          <i class="ri ri-facebook" aria-hidden="true"></i>
+          <span class="sr-only">Facebook</span>
+        </a>
+        <a href="<%=_common.linkedin_url%>" target="_blank">
+          <i class="ri ri-linkedin" aria-hidden="true"></i>
+          <span class="sr-only">Linkedin</span>
+        </a>
+      </div>
+    </nav>
+    <div class="phone_close">
+      <a href="tel:<%=_common.tel_phone%>">
+        <img class="d-block mx-auto phone" src="/images/phone.svg">
+      </a>
+      <img class="d-block mx-auto rheem_close" src="/images/close.png">
+    </div>
+  </div>
+
+</div>

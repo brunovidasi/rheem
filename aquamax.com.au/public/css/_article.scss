@@ -1,0 +1,107 @@
+.article_section_title {
+  padding-top: 20px;
+}
+
+.article_date {
+  color: #575757;
+} 
+
+.article_buttons {
+  padding-bottom: 20px;
+
+  .button_prev {
+    border-right: 1px solid rgba(0, 0, 0, 0.25);
+  }
+
+  a {
+    color: $rheem_red;
+  }
+  a:hover {
+    color: $rheem_red;
+    opacity: 0.8;
+  }
+  i {
+    margin-bottom: -3px;
+  }
+}
+
+.article_download {
+  margin-bottom: 20px;
+
+  a {
+    color: $rheem_red;
+    text-decoration: underline;
+    text-transform: uppercase;
+  }
+
+  a:hover {
+    color: $rheem_red;
+    opacity: 0.8;
+    text-decoration: underline;
+    text-transform: uppercase;
+  }
+}
+
+.article_separator {
+  display: none;
+}
+
+.article_body {
+  img {
+    max-width: 100%;
+  }
+}
+.page_generic_page {
+  img {
+    max-width: 100%;
+  }
+}
+
+.page_discover_solar {
+
+  .header_page_subsection {
+
+      h2 {
+        font-size: 38px;
+      }
+
+      img {
+        max-width: 500px;
+        width: 100%;
+      }
+
+      h3 {
+        text-align: center;
+        font-size: 22px;
+      }
+
+      p {
+        font-size: 16px;
+
+        em {
+          font-size: 14px;
+          color: #808080;
+        }
+      }
+
+  }
+}
+
+@media (min-width: 767px) {
+
+  .article_page {
+    width: 80%;
+    margin-left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .back_container {
+    display: none;
+  }
+
+  .article_separator {
+    display: block;
+    height: 25px;
+  }
+
+}

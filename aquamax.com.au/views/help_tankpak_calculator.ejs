@@ -1,0 +1,63 @@
+<div class="row blocks">
+  <div class="mx-auto max-width-500 select_to_calculate_cost">
+    <div class="col">
+      <h2 class="text-center">Tankpak Calculator</h2>
+      <p class="text-center"></p>
+    </div>
+
+    <hr />
+
+  </div>
+</div>
+
+<div class="row blocks rcc_calculator tan_calculator">
+  <div class="max-width-500 mx-auto rcc_calculator select_to_calculate_cost">
+
+    <div class="running_cost_cal_statedrb">
+      <p>Units in Parallel</p>
+      <%- include('snippets/dropdown_select', { options: units, class_name: 'units', placeholder: 'Please select' }) %>
+        <input type="hidden" name="units" value="">
+    </div>
+
+    <div class="running_cost_cal_statedrb">
+      <p>Temperature Rise</p>
+      <%- include('snippets/dropdown_select', { options: temperature_rise, class_name: 'temperature_rise', placeholder: 'Please select' }) %>
+        <input type="hidden" name="temperature_rise" value="">
+    </div>
+
+    <div class="calculator_result">
+      <table class="table">
+        <tr>
+          <th>Hourly Thermal Input</th>
+          <th>Recovery</th>
+        </tr>
+        <tr>
+          <td><span class="hourly_thermal_input"></span></td>
+          <td><span class="max_hourly_recovery"></span> </td>
+        </tr>
+        <tr>
+          <th>1st Hour Capacity x610340</th>
+          <th>1st Hour Capacity x610430</th>
+        </tr>
+        <tr>
+          <td><span class="first_hour_capacity_610340"></span> </td>
+          <td><span class="first_hour_capacity_610430"></span></td>
+        </tr>
+      </table>
+    </div>
+
+
+    <div class="validation">
+      <p>Please, select all the fields</p>
+    </div>
+
+    <div class="text-center">
+      <button class="btn btn-primary estimate">Calculate</button>
+    </div>
+
+  </div>
+</div>
+
+
+<%- include('blocks/b8'); %>
+<%- include('blocks/b1'); %>

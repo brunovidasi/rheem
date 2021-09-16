@@ -1,0 +1,38 @@
+<div class="generic_page">
+
+  <div class="image d-block d-sm-none">
+    <img src="<%=rs_offers_image.url %>" />
+  </div>
+
+  <div class="html_generic">
+
+    <img src="<%=rs_offers_image.url %>" align="right" class="main_img d-none d-sm-block" />
+
+    <h1><%=title%></h1>
+    <p class="date-timestamp"><%=created%></p>
+
+    <%- body %>
+
+  </div>
+
+</div>
+
+<% if(typeof claim_form_title !== 'undefined') { %>
+
+  <div class="claim_form_box">
+    <div class="generic_page">
+
+      <h3><%=claim_form_title%></h3>
+      <div class="description"><%-claim_form_description%></div>
+
+      <div class="success_section">
+        <h4 class="success_title"><%=_('claim_form_success_title')%></h4>
+        <div class="success_subtitle"><%-claim_form_success_descrip%></div>
+      </div>
+
+      <%- include('snippets/claim_form'); %>
+
+    </div>
+  </div>
+
+<% } %>

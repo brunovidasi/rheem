@@ -1,0 +1,191 @@
+<script>
+var stc_calculator_config = '<%-JSON.stringify(calculator)%>';
+</script>
+
+<div class="row back_container">
+  <div class="col">
+    <a href="<%=_('stcs_button_back_url')%>" class="d-block back">
+      <i class="ri ri-arrow-back-black"></i> <%=_('stcs_button_back_text')%>
+    </a>
+  </div>
+</div>
+
+<div class="row home_section stcs_section">
+  <div class="col">
+    <h5 class="text-center">STCS</h5>
+    <h2 class="text-center"><%=title%></h2>
+    <p class="text-center"><%-intro%></p>
+  </div>
+</div>
+
+<div class="collapse_section">
+  <div id="accordion" class="accordion_rheem" role="tablist">
+    <div class="card">
+      <div class="card-header" role="tab" id="heading-1">
+        <h5 class="mb-0">
+          <a data-toggle="collapse" href="#collapse-1" aria-expanded="false" aria-controls="collapse-1">
+            <%=criteria_title%> <span class="float-right"><i class="ri ri-plus-red"></i></span>
+          </a>
+        </h5>
+      </div>
+      <div id="collapse-1" class="collapse" role="tabpanel" aria-labelledby="heading-1" data-parent="#accordion">
+        <div class="card-body features text_gray">
+          <%-criteria%>
+
+          <a href="<%=claim_form.url%>" class="link_red text-center" target="_blank">
+            <i class="ri-mini ri-pdf"></i> <%=_('claim_form_text')%>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header" role="tab" id="heading-2">
+        <h5 class="mb-0">
+          <a data-toggle="collapse" href="#collapse-2" aria-expanded="false" aria-controls="collapse-2">
+            <%=how_many_title%> <span class="float-right"><i class="ri ri-plus-red"></i></span>
+          </a>
+        </h5>
+      </div>
+      <div id="collapse-2" class="collapse" role="tabpanel" aria-labelledby="heading-1" data-parent="#accordion">
+        <div class="card-body features text_gray">
+          <%-how_many%>
+        </div>
+      </div>
+    </div>
+
+    <div class="card calculator">
+      <div class="card-header" role="tab" id="heading-3">
+        <h5 class="mb-0">
+          <a data-toggle="collapse" href="#collapse-3" aria-expanded="false" aria-controls="collapse-3">
+            STC Calculator <span class="float-right"><i class="ri ri-plus-red"></i></span>
+          </a>
+        </h5>
+      </div>
+      <div id="collapse-3" class="collapse" role="tabpanel" aria-labelledby="heading-3" data-parent="#accordion">
+        <div class="card-body features">
+
+          <div class="stcs_calculator">
+
+            <div class="">
+              <label>Postcode</label>
+              <input type="text" name="postcode" class="form-control" placeholder="*Postcode" maxlength="4"/>
+            </div>
+
+            <br />
+
+            <div class="select_dropdown_box form-group variable hot_water_heater_type_container" data-field="hot_water_heater_type">
+              <label>Hot Water Heater Type</label>
+              <%- include('snippets/dropdown_select', { options: {}, class_name: 'hot_water_heater_type', placeholder: '-- select type --' }) %>
+              <input type="hidden" name="hot_water_heater_type" value="" data-validation="">
+              <div class="invalid-feedback"></div>
+            </div>
+
+            <div class="select_dropdown_box form-group variable hot_water_heater_sub_category_container" data-field="hot_water_heater_sub_category">
+              <%- include('snippets/dropdown_select', { options: {}, class_name: 'hot_water_heater_sub_category', placeholder: '-- select sub category --' }) %>
+              <input type="hidden" name="hot_water_heater_sub_category" value="" data-validation="">
+              <div class="invalid-feedback"></div>
+            </div>
+
+            <div class="select_dropdown_box form-group variable" data-field="hot_water_heater_product">
+              <%- include('snippets/dropdown_select', { options: {}, class_name: 'hot_water_heater_product', placeholder: '-- select product --' }) %>
+              <input type="hidden" name="hot_water_heater_product" value="" data-validation="">
+              <div class="invalid-feedback"></div>
+            </div>
+
+            <input type="hidden" name="zone" value="" data-validation="">
+
+            <div class="form-group" data-field="agree">
+              <input type="checkbox" name="agree" class="" data-validation="agree">  I understand that the Rheem STC Calculator enables me to select and calculate indicative values of known incentives available for nominated water heaters and that this is not a recommendation or endorsement by Rheem that a product selected is suitable for installation in my geographical location.
+              <div class="invalid-feedback"></div>
+            </div>
+
+            <div class="stcs_calculator_box">
+              <div class="stcs_calculator_box_1">
+                <h6>INCENTIVE VALUE</h6>
+                <h3 class="value">$1295.00</h3>
+              </div>
+
+              <div class="stcs_calculator_box_2">
+                <p>Based on <span class="rate"></span> STCs and an STC value of <span class="stc_value"></span>. STC values are nominal and are subject to change due to market fluctuations.</p>
+              </div>
+            </div>
+
+            <div class="stcs_calculator_box_no_postcode">
+              <div class="">
+                <p>Unfortunately your post code could not be found, try the STC calculator at <a href="http://www.rec-registry.gov.au/rec-registry/app/calculators/swh-stc-calculator" target="_blank">www.rec-registry.gov.au/rec-registry/app/calculators/swh-stc-calculator</a>.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header" role="tab" id="heading-4">
+        <h5 class="mb-0">
+          <a data-toggle="collapse" href="#collapse-4" aria-expanded="false" aria-controls="collapse-4">
+            <%=claim_title%> <span class="float-right"><i class="ri ri-plus-red"></i></span>
+          </a>
+        </h5>
+      </div>
+      <div id="collapse-4" class="collapse" role="tabpanel" aria-labelledby="heading-4" data-parent="#accordion">
+        <div class="card-body features text_gray">
+          <%-claim%>
+
+          <br />
+
+          <a href="<%=claim_form.url%>" class="link_red" target="_blank">
+            <i class="ri-mini ri-pdf"></i> <%=_('claim_form_text')%>
+          </a>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header" role="tab" id="heading-5">
+        <h5 class="mb-0">
+          <a data-toggle="collapse" href="#collapse-5" aria-expanded="false" aria-controls="collapse-5">
+            <%=payment_title%> <span class="float-right"><i class="ri ri-plus-red"></i></span>
+          </a>
+        </h5>
+      </div>
+      <div id="collapse-5" class="collapse" role="tabpanel" aria-labelledby="heading-5" data-parent="#accordion">
+        <div class="card-body features text_gray">
+          <%-payment%>
+
+          <hr />
+
+          <div class="row blocks b1_section text_black">
+            <div class="col">
+              <h2 class="text-center"><%=payment_enquiries_title%></h2>
+              <p class="text-center"><%=payment_enquiries_text%></p>
+            </div>
+          </div>
+
+
+
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header" role="tab" id="heading-6">
+        <h5 class="mb-0">
+          <a data-toggle="collapse" href="#collapse-6" aria-expanded="false" aria-controls="collapse-6">
+             <%=terms_title%> <span class="float-right"><i class="ri ri-plus-red"></i></span>
+          </a>
+        </h5>
+      </div>
+      <div id="collapse-6" class="collapse" role="tabpanel" aria-labelledby="heading-6" data-parent="#accordion">
+        <div class="card-body features text_gray">
+          <%-terms_text%>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('blocks/b7'); %>

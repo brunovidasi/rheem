@@ -1,0 +1,19 @@
+
+<div id="contact-main-title" class="row">
+  <div class="col">
+    <h2 class="text-center"><%=title%></h2>
+  </div>
+</div>
+
+<div class="contact-section col-lg-9 cashback-form-wrapper-2">
+    <div class="col">
+        <p class="text-center"><%=article.form_details%></p>
+        <%-article.body%>
+    </div>
+</div>
+
+<% if(typeof article.forms_banner_image !== 'undefined') { %>
+ <div class="row forms_banner_image">
+   <img width="100%" src='<%=article.forms_banner_image.url%>' title="<%=title%>" class="bg_image_product_video" data-mobile-src="<%=article.forms_banner_image_mob.url%>" data-desktop-src="<%=article.forms_banner_image.url%>">
+ </div>
+<% } %>

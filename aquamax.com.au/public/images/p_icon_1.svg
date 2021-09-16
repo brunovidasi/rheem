@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="222px" height="222px" viewBox="0 0 222 222" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>Designs/Icons/Products/Features</title>
+    <g id="1.0.0----PRODUCTS-(T1)-Design" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd" stroke-linecap="round">
+        <g id="1280w-1.0.0-PRODUCTS-T1" transform="translate(-197.000000, -2663.000000)" stroke="#FFFFFF" stroke-width="2">
+            <g id="PROOF-POINTS-3x-COL-100%" transform="translate(0.000000, 2500.000000)">
+                <g id="Content" transform="translate(180.000000, 84.000000)">
+                    <g id="3x-Col" transform="translate(0.000000, 80.000000)">
+                        <g id="Icon" transform="translate(18.000000, 0.000000)">
+                            <g id="Circle-Border">
+                                <path d="M220,110 C220,170.749333 170.749333,220 110,220 C49.2506667,220 0,170.749333 0,110 C0,49.2506667 49.2506667,0 110,0 C170.749333,0 220,49.2506667 220,110 Z" id="Icon/CircleBorderWhite"></path>
+                            </g>
+                            <g id="Group" stroke-linejoin="round">
+                                <g id="Icon" transform="translate(40.000000, 62.000000)">
+                                    <polyline id="Stroke-3" points="66.3333333 35.6822 66.3333333 0.331866667 128.666667 0.331866667 128.666667 88.3318667 66.3333333 88.3318667"></polyline>
+                                    <polygon id="Stroke-5" points="92 88.3333333 103 88.3333333 103 70 92 70"></polygon>
+                                    <polygon id="Stroke-7" points="103 51.6666667 114 51.6666667 114 40.6666667 103 40.6666667"></polygon>
+                                    <polygon id="Stroke-8" points="81 51.6666667 92 51.6666667 92 40.6666667 81 40.6666667"></polygon>
+                                    <polygon id="Stroke-9" points="103 29.6666667 114 29.6666667 114 18.6666667 103 18.6666667"></polygon>
+                                    <polygon id="Stroke-10" points="81 29.6666667 92 29.6666667 92 18.6666667 81 18.6666667"></polygon>
+                                    <polygon id="Stroke-11" points="11.3333333 88.3333333 73.6666667 88.3333333 73.6666667 51.6666667 11.3333333 51.6666667"></polygon>
+                                    <polygon id="Stroke-12" points="42.5 18.6666667 0.333333333 51.6666667 84.6666667 51.6666667"></polygon>
+                                    <polygon id="Stroke-13" points="22.3333333 88.3333333 33.3333333 88.3333333 33.3333333 70 22.3333333 70"></polygon>
+                                    <polygon id="Stroke-14" points="44.3333333 73.6666667 62.6666667 73.6666667 62.6666667 62.6666667 44.3333333 62.6666667"></polygon>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

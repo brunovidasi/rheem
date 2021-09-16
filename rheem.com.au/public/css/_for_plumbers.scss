@@ -1,0 +1,380 @@
+/* Login */
+
+#login-main-title {
+    background-color: #f7f7f7;
+    padding: 10px 0;
+}
+#login-main-title h2 {
+    margin-bottom: 0rem;
+}
+
+form {
+  margin-bottom: 25px;
+
+  .password {
+    label {
+      min-height: 20px;
+
+      a {
+        color: $rheem_red;
+        text-decoration: underline;
+      }
+    }
+    input {
+      margin-top: 2px;
+    }
+  }
+}
+
+.sign-up-section {
+  padding: 25px 0;
+
+  h2 {
+    font-size: 1.5em;
+  }
+}
+
+/****************************************************************************/
+
+.for_plumbers_background_image {
+  width: 100%;
+  max-height: 300px;
+}
+
+.for_plumbers_form_section_success {
+  display: none;
+  margin-bottom: 80px;
+
+  .success_subtitle {
+    color: #777;
+  }
+
+  .success_image {
+    padding: 50px 0;
+  }
+}
+
+.text_image {
+  color: #fff;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+    margin-right: -50%;
+  transform: translate(-50%, -50%)
+  /*transform: translateY(-350%);*/
+}
+
+#for_plumbers_section {
+  padding: 20px 0 25px 0;
+}
+
+#for_plumbers_main_section {
+  position: relative;
+  width: 100%;
+  min-height: 1px;
+  max-height: 300px;
+}
+
+.collapse_minus {
+  color: $rheem_red !important;
+}
+
+.for_pumblers_alerts .card-header {
+  background-color: #f7f7f7;
+  border-bottom: 0px solid rgba(0,0,0,.125);
+}
+
+.for_pumblers_alerts .card-header a {
+  color: black;
+  text-decoration: none;
+}
+
+.for_pumblers_alerts .card {
+  background-color: #f7f7f7;
+  border: 0px solid rgba(0,0,0,.125);
+  border-radius: 0rem;
+}
+
+.for_pumblers_alert_item {
+    padding: 10px 0;
+
+    a {
+      color: $rheem_red;
+      text-transform: uppercase;
+    }
+
+    a:hover {
+      color: $rheem_red;
+      opacity: 0.8;
+      text-transform: uppercase;
+    }
+
+    a:active {
+      color: $rheem_red_active;
+      opacity: 1;
+      text-transform: uppercase;
+    }
+
+    .ri-arrow-next {
+      margin-bottom: -2px;
+    }
+
+    .pdf-item {
+      text-decoration: underline;
+    }
+}
+
+#find_installation_section {
+  padding: 25px 0;
+}
+
+#handbook_section {
+  padding: 25px 0;
+}
+
+#rewards_section {
+  background-color: #b1e5e6;
+  padding: 25px 0;
+}
+
+#order_spares_section {
+  background-color: #f7f7f7;
+  padding: 25px 0;
+}
+
+#plumber_training_section {
+  padding: 25px 0;
+}
+
+#relighting_videos_section {
+  padding: 25px 0;
+}
+
+.order_spares_image {
+  padding: 10px 0px;
+  width: 160px;
+}
+
+.handbook_image {
+  padding: 10px 0px;
+}
+
+.relighting_videos_image {
+  padding: 10px 0px;
+  width: 160px;
+}
+
+.handbook-main-title {
+  background-color: #f7f7f7;
+  padding: 10px 0;
+}
+
+.handbook-main-title h2 {
+  margin-bottom: 0rem;
+}
+
+.handbook_text {
+  padding: 25px 0;
+
+  li {
+    margin-left: -20px;
+  }
+}
+
+.handbook_copy {
+  padding: 25px 0;
+
+  a {
+    color: $rheem_red;
+    text-decoration: underline;
+  }
+
+  a:hover {
+    color: $rheem_red;
+    opacity: 0.8;
+    text-decoration: underline;
+  }
+
+  a:active {
+    color: $rheem_red_active;
+    opacity: 1;
+    text-decoration: underline;
+  }
+}
+
+.handbook_copy_image {
+  padding-left: 0;
+  text-align: center;
+
+  img {
+    max-width: 100%;
+  }
+}
+
+.handbook_form {
+  padding: 25px 0;
+
+  .form-info p {
+    color: #808080;
+    font-size: 1rem !important;
+  }
+}
+
+form {
+  .g-recaptcha > div {
+    margin: 0 auto;
+  }
+}
+
+.page_gas_relighting_videos {
+  .videos_container {
+    max-width: 800px;
+
+    .title_section {
+      margin-bottom: 10px;
+    }
+
+    .select_video {
+      margin-top: -10px;
+    }
+
+    iframe {
+      max-width: 100%;
+      margin-left: 50%;
+      transform: translateX(-50%);
+    }
+  }
+}
+
+.or {
+  position: absolute;
+  margin-left: 50%;
+  transform: translateX(-84%);
+  margin-top: 50px;
+}
+
+@media (min-width: 576px) {
+
+  #for_plumbers_main_section .text_image {
+    font-size: 50px;
+  }
+
+  #for_plumbers_section {
+    padding: 48px 0 35px 0;
+
+    p {
+      padding-right: 10%;
+      padding-left: 10%;
+    }
+  }
+
+  .for_pumblers_alerts {
+    .card-header {
+      padding: 0.75rem 8.25rem;
+    }
+
+    .card-body {
+      padding-top: 0px;
+
+      hr {
+        margin-top: 10px;
+        margin-bottom: 10px;
+        margin-right: 115px;
+        margin-left: 105px;
+      }
+    }
+  }
+
+  .for_pumblers_alert_item {
+    padding: 10px 112px;
+  }
+
+  .page_for_plumbers_handbook {
+    width: 80%;
+    max-width: 800px;
+    margin-left: 50%;
+    transform: translateX(-50%);
+  }
+
+
+  #handbook_section {
+    padding: 45px 0px;
+
+    .handbook_image_box {
+      margin-left: 10%;
+
+      .handbook_image {
+        max-width: 350px !important;
+      }
+    }
+    .handbook_description {
+      margin-right: 16.666667%;
+    }
+
+  }
+
+  .handbook-main-title {
+    background-color: transparent;
+    padding: 10px 0;
+    padding-bottom: 0px;
+  }
+
+  .handbook-main-title h2 {
+    font-size: 2.75rem;
+    margin-bottom: 0rem;
+  }
+
+  #rewards_section {
+    padding: 45px 0px;
+  }
+
+  #order_spares_section {
+    padding: 45px 0px;
+
+    .order_spares_image_box {
+      margin-right: 16.666667%;
+    }
+    .order_spares_description {
+      margin-left: 16.666667%;
+    }
+    .order_spares_image {
+      width: auto;
+    }
+  }
+
+  #plumber_training_section {
+    padding: 45px 0px;
+  }
+
+  #relighting_videos_section {
+    position: relative;
+    padding: 45px 0px;
+
+    .relighting_videos_image_box {
+      margin-left: 16.666667%;
+    }
+    .relighting_videos_description {
+      margin-right: 16.666667%;
+      position: absolute;
+      top: 50%;
+      transform: translate(0, -50%);
+      right: 0%;
+    }
+    .relighting_videos_image{
+      width: auto;
+    }
+  }
+
+}
+
+@media (min-width: 767px) {
+  #handbook_form .form-control {
+    padding: 7px .75rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .or {
+    display:none;
+  }
+}

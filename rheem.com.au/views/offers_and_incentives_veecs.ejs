@@ -1,0 +1,124 @@
+<% if(typeof veecs_button_back_url !== 'undefined') { %>
+  <div class="row back_container">
+  <div class="col">
+    <a href="<%=_('veecs_button_back_url')%>" class="d-block back">
+      <i class="ri ri-arrow-back-black"></i> <% if(typeof veecs_button_back_text !== 'undefined') { %> <%=_('veecs_button_back_text')%> <% } %>
+    </a>
+  </div>
+</div>
+<% } %>
+
+<div class="row home_section veecs_section">
+  <div class="col">
+    <h5 class="text-center">VEECS</h5>
+    <% if(typeof title !== 'undefined') { %>
+      <h2 class="text-center"><%=title%></h2>
+    <% } %>
+    <% if(typeof veecs_intro !== 'undefined') { %>
+      <p class="text-center"><%-veecs_intro%></p>
+    <% } %>
+    <% if(typeof veecs_pdf_file !== 'undefined') { %>
+    <p><a href="<%=veecs_pdf_file.url%>" class="link_red text-center" target="_blank">
+      <i class="ri-mini ri-pdf"></i> <% if(typeof veecs_pdf_text !== 'undefined') { %> <%=veecs_pdf_file.description%> <% } %>
+    </a></p>
+    <% } %>
+      <% if(typeof veecs_pdf_file_2 !== 'undefined') { %>
+    <p><a href="<%=veecs_pdf_file_2.url%>" class="link_red text-center" target="_blank">
+      <i class="ri-mini ri-pdf"></i> <% if(typeof veecs_pdf_text !== 'undefined') { %> <%=veecs_pdf_file_2.description%> <% } %>
+    </a></p>
+    <% } %>
+  </div>
+</div>
+
+<% if(typeof veecs_banner_bg_img !== 'undefined') { %>
+
+  <style>
+  .bg-image_home_offer_veecs {
+    background: url('<%=veecs_banner_bg_img.url%>');
+  }
+  </style>
+
+  <% if(typeof veecs_banner_bg_img_mob !== 'undefined') { %>
+  <style>
+  @media (max-width: 472px) {
+    .bg-image_home_offer_veecs {
+      background: url('<%=veecs_banner_bg_img_mob.url%>');
+      background-position: center;
+    }
+  }
+  </style>
+  <% } %>
+
+<div id="home_offers" class="carousel slide row home_section" data-ride="carousel" data-interval="false">
+  <div class="carousel-inner">
+
+    <div class="carousel-item active offer <%=veecs_banner_text_colour%> bg-image_home_offer_veecs">
+      <div class="row offer_item">
+        <div class="col-12 offset-sm-2 col-md-4 offer_save_image">
+          <div class="mx-auto">
+          </div>
+        </div>
+        <div class="col-11 offset-md-1 col-md-5 offer_text">
+          <% if(typeof veecs_banner_section_title !== 'undefined') { %>
+            <h5 class="text-center text-sm-left offer_section_title"><%=veecs_banner_section_title%></h5>
+          <% } %>
+          <% if(typeof veecs_banner_title !== 'undefined') { %>
+            <h2 class="text-center text-sm-left offer_title"><%=veecs_banner_title%></h2>
+          <% } %>
+          <% if(typeof veecs_banner_subtitle !== 'undefined') { %>
+            <p class="text-center text-sm-left offer_terms"><%=veecs_banner_subtitle%></p>
+          <% } %>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<% } %>
+
+<div class="collapse_section">
+  <div id="accordion" class="accordion_rheem" role="tablist">
+
+    <div class="card">
+      <div class="card-header" role="tab" id="heading-1">
+        <% if(typeof veec_value_title !== 'undefined') { %>
+        <h5 class="mb-0">
+          <a data-toggle="collapse" href="#collapse-1" aria-expanded="false" aria-controls="collapse-1">
+            <%=veec_value_title%> <span class="float-right"><i class="ri ri-plus-red"></i></span>
+          </a>
+        </h5>
+        <% } %>
+      </div>
+      <div id="collapse-1" class="collapse" role="tabpanel" aria-labelledby="heading-1" data-parent="#accordion">
+        <div class="card-body features text_gray">
+          <% if(typeof veec_value_text !== 'undefined') { %>
+            <%-veec_value_text%>
+          <% } %>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header" role="tab" id="heading-2">
+        <% if(typeof veecs_payment_title !== 'undefined') { %>
+        <h5 class="mb-0">
+          <a data-toggle="collapse" href="#collapse-2" aria-expanded="false" aria-controls="collapse-2">
+            <%=veecs_payment_title%> <span class="float-right"><i class="ri ri-plus-red"></i></span>
+          </a>
+        </h5>
+        <% } %>
+      </div>
+      <div id="collapse-2" class="collapse" role="tabpanel" aria-labelledby="heading-2" data-parent="#accordion">
+        <% if(typeof veecs_payment_text !== 'undefined') { %>
+        <div class="card-body features text_gray">
+          <%-veecs_payment_text%>
+        </div>
+        <% } %>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<%- include('blocks/b7'); %>

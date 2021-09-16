@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg width="38px" height="59px" viewBox="0 0 38 59" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 48 (47235) - http://www.bohemiancoding.com/sketch -->
+    <title>Peeps</title>
+    <desc>Created with Sketch.</desc>
+    <defs></defs>
+    <g id="Tile/Desktop/Features-at-a-Glance" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd" transform="translate(-411.000000, -98.000000)">
+        <g id="Features-Copy">
+            <g id="Data-Set-Copy-2" transform="translate(163.000000, 86.000000)">
+                <g id="People" transform="translate(248.000000, 0.000000)">
+                    <g id="Peeps" transform="translate(0.000000, 12.000000)">
+                        <path d="M24.2928571,27.09525 C30.5750571,29.38045 35.1142857,35.80685 35.1142857,43.357 L35.1142857,55.20495 L3.37142857,55.20495 L3.37142857,43.357 C3.37142857,35.92285 7.77214286,29.5762 13.9057286,27.20255 L11.7169143,25 C5.12017143,28.1146 0.485714286,35.18625 0.485714286,43.357 L0.485714286,58.10495 L38,58.10495 L38,43.357 C38,35.18625 33.3655429,28.1146 26.7688,25 L24.2928571,27.09525 Z" id="Fill-11" fill="#128F67"></path>
+                        <ellipse id="Oval-3" stroke="#128F67" stroke-width="2.88" cx="19.2428571" cy="14.5" rx="12.9885714" ry="13.06"></ellipse>
+                        <path d="M32.2285714,13.05 C32.2285714,13.05 19.2428571,13.05 16.3571429,5.8 C16.3571429,5.8 12.0285714,11.6 6.25714286,13.05" id="Stroke-15" stroke="#128F67" stroke-width="2.88" stroke-linejoin="round"></path>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

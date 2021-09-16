@@ -1,0 +1,139 @@
+.map {
+  position: relative;
+}
+
+#map {
+  height: 300px;
+}
+
+.map_box_1 {
+  position: relative;
+  padding: 5px;
+}
+
+.map_box_2 {
+  position: relative;
+  margin-top: 10px;
+  padding: 5px;
+}
+
+.address {
+  position: relative;
+
+  .easy-autocomplete {
+    width: 300px !important;
+  }
+
+  input {
+    padding-left: 30px;
+  }
+
+  i {
+    position: absolute;
+    margin-top: -27px;
+    margin-left: 10px;
+  }
+}
+
+.address_bar {
+  position: absolute;
+  background: #fff;
+  width: 100%;
+  margin-top: -3px;
+  border: 1px solid rgba(0,0,0,.15);
+  border-top: 0px;
+  border-radius: 0px 0px 5px 5px;
+
+  .address_item {
+    list-style: none;
+    margin-left: -40px;
+    padding: 8px;
+    cursor: pointer;
+  }
+
+  .address_item:last-child {
+    margin-bottom: -16px;
+    border-radius: 0px 0px 5px 5px;
+  }
+
+  .address_item:hover {
+    list-style: none;
+    color: #fff;
+    background: $rheem_red;
+  }
+}
+
+.locate {
+  margin-top: 10px;
+
+  a {
+    color: #333;
+  }
+}
+
+.stockists {
+
+  .form-control {
+    padding: 0.4rem .75rem !important;
+  }
+
+  #dropdownMenuLink {
+    color: #868e96;
+  }
+}
+
+.note {
+  margin-top: -8px;
+  font-size: 15px;
+
+  p {
+    font-size: 15px;
+  }
+}
+
+.map_info {
+  padding: 8px;
+
+  p {
+    font-size: 15px;
+
+    img {
+      margin-right: 5px;
+    }
+  }
+
+  a {
+    color: $rheem_red;
+    font-size: 15px;
+  }
+}
+
+@media (min-width: 767px) {
+  .map {
+    position: relative;
+  }
+
+  #map {
+    height: 550px;
+  }
+
+  .map_box_1 {
+    position: absolute;
+    width: 350px;
+    height: 125px;
+    margin-top: 60px;
+    padding: 25px;
+    background-color: #fff;
+    z-index: 2;
+  }
+
+  .map_box_2 {
+    position: absolute;
+    width: 350px;
+    height: 185px;
+    margin-top: -390px;
+    padding: 25px;
+    background-color: #fff;
+    z-index: 1;
+  }
+}

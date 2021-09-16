@@ -1,0 +1,229 @@
+<!-- /////////////////////////////////////////////////////////////////////// -->
+
+<div id="home_banner" class="carousel slide row home_section" data-ride="carousel" data-interval="false">
+  <div class="carousel-inner">
+    <% banner.forEach((banner, index) => { %>
+
+    <% if(typeof banner.aq_home_banner_desktop !== 'undefined') { %>
+      <style>
+      .bg-image_home_offer_<%=index%> {
+        background: url('<%=banner.aq_home_banner_desktop.url%>');
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: cover;
+      }
+      </style>
+
+      <% if(typeof banner.aq_home_banner_mobile !== 'undefined') { %>
+      <style>
+      @media (max-width: 472px) {
+        .bg-image_home_offer_<%=index%> {
+          background: url('<%=banner.aq_home_banner_mobile.url%>');
+          background-position: center;
+          background-repeat: no-repeat;
+          background-size: cover;
+        }
+      }
+      </style>
+      <% } %>
+    <% } %>
+    <div class="carousel-item <%= index === 0 ? 'active': '' %> offer bg-image_home_offer_<%=index%>" >
+      <div class="row">
+
+        <div class="col-12 item">
+          <div class="non_style">
+
+            <% if(typeof banner.title !== 'undefined') { %>
+            <h1 class="text-center offer_section_title"><%=banner.title%></h1>
+            <% } %>
+            <% if(typeof banner.aq_home_banner_description !== 'undefined') { %>
+            <p class="text-center offer_terms"><%=banner.aq_home_banner_description%></p>
+            <% } %>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="black_wash"></div>
+
+    </div>
+    <% }); %>
+  </div>
+
+  <% if(banner.length > 1) { %>
+    <a class="carousel-control-prev" href="#home_banner" role="button" data-slide="prev">
+      <img src="/images/white_left.svg" />
+    </a>
+    <a class="carousel-control-next" href="#home_banner" role="button" data-slide="next">
+      <img src="/images/white_right.svg" />
+    </a>
+  <% } %>
+
+</div>
+
+<!-- INTRO SECTION /////////////////////////////////////////////////////////////////////// -->
+
+
+<div class="products_section intro_section">
+
+  <div class="wrap_intro">
+
+      <div class="title">
+      <h2><%=aq_hp_intro%></h2>
+      </div>
+
+      <div class="items row">
+
+      <div class="item col-lg-3 col-12">
+        <div class="card news_box">
+
+          <img class="card-img-top" src="<%=aq_hp_intro_icon_1.url%>">
+
+          <div class="card-body">
+            <p class="card-text"><%=aq_hp_intro_text_1%></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="item col-lg-3 col-12">
+        <div class="card news_box">
+
+          <img class="card-img-top" src="<%=aq_hp_intro_icon_2.url%>">
+
+          <div class="card-body">
+            <p class="card-text"><%=aq_hp_intro_text_2%></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="item col-lg-3 col-12">
+        <div class="card news_box">
+
+          <img class="card-img-top" src="<%=aq_hp_intro_icon_3.url%>">
+
+          <div class="card-body">
+            <p class="card-text"><%=aq_hp_intro_text_3%></p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+
+  </div>
+
+</div>
+
+
+<!-- PRODUCTS SECTION /////////////////////////////////////////////////////////////////////// -->
+
+<div class="home_section half_section ap_section">
+  <div class="row">
+
+    <div class="wrap_product">
+
+      <div class="col-12 col-md-6 image">
+        <img class="img-fluid d-block mx-auto" src="<%=product_1_image.url%>">
+      </div>
+
+      <div class="col-12 col-md-6 description">
+        <h2 class="text-center text-sm-left title"><%=product_1_title%></h2>
+        <p class="text-center text-sm-left text"><%=product_1_description%></p>
+        <div class="text-center text-sm-left">
+          <a class="btn btn-primary" href="<%=product_1_button_url%>"><%=product_1_button_text%></a>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<div class="home_section half_section ap_section ap_section_2">
+  <div class="row">
+
+    <div class="wrap_product">
+
+      <div class="col-12 col-md-6 image">
+        <img class="img-fluid d-block mx-auto" src="<%=product_2_image.url%>">
+      </div>
+
+      <div class="col-12 col-md-6 description">
+        <h2 class="text-center text-sm-left title"><%=product_2_title%></h2>
+        <p class="text-center text-sm-left text"><%=product_2_description%></p>
+        <div class="text-center text-sm-left">
+          <a class="btn btn-primary" href="<%=product_2_button_url%>"><%=product_2_button_text%></a>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<!-- WHERE TO BUY SECTION /////////////////////////////////////////////////////////////////////// -->
+
+<div class="home_section products_section wtb_home_section">
+  <div class="row">
+  <div class="wrap_wtb">
+
+    <div class="col-12 col-md-12 description">
+      <h2 class="text-center text-sm-center title"><%=aq_wtb_title%></h2>
+      <p class="text-center text-sm-center text"><%=aq_wtb_description%></p>
+    </div>
+
+    <div class="wtb_section_gray">
+      <div class="wtb_section">
+
+      <div class="row map_finder">
+
+        <div class="map_box">
+          <div class="address">
+
+            <div class="search_box">
+              <input type="text" class="form-control" name="address" placeholder="Search by suburb or postcode" />
+              <button class="btn btn-primary d-none" onclick="get_locations">Search</button>
+              <img src="/images/SearchBlue.svg" id="search_button" />
+            </div>
+
+            <div class="">
+              <div href="#" class="use_current_location"><img src="/images/Location.svg" />Use my current location</div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      </div>
+    </div>
+
+  </div>
+  </div>
+</div>
+
+<!-- /////////////////////////////////////////////////////////////////////// -->
+
+<div class="home_section half_section ap_section ap_section_2 promo_section">
+  <div class="row">
+
+    <div class="wrap_product">
+
+      <div class="col-12 col-md-6 image">
+        <img class="img-fluid d-block mx-auto" src="<%=aq_promo_image.url%>">
+      </div>
+
+      <div class="col-12 col-md-6 description">
+        <h2 class="text-center text-sm-left title"><%=aq_promo_title%></h2>
+        <p class="text-center text-sm-left text"><%=aq_promo_description%></p>
+        <div class="text-center text-sm-left">
+          <a class="btn btn-primary" href="<%=aq_promo_button_url%>"><%=aq_promo_button_text%></a>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,613 @@
+.page_about_contact_us, .page_lp_contact_us, .page_contact_us, .page_request_a_quote {
+
+  .hot_water_section {
+    h3 {
+      color: white !important;
+    }
+  }
+
+  .lp_hot_water_red_banner {
+    margin-top: 10px;
+  }
+
+  .contact_us_form_section {
+    min-height: 400px;
+  }
+
+  hr {
+    margin-top: 150px;
+  }
+
+  .state {
+    margin-bottom: 0px;
+  }
+
+  .contact-section {
+    padding: 25px 0;
+  }
+
+  .contact-section p {
+    margin-bottom: 0.5rem;
+  }
+
+  #contact-main-title {
+    background-color: #f7f7f7;
+    padding: 10px 0;
+  }
+
+  #contact-main-title h2 {
+    margin-bottom: 0rem;
+  }
+
+  .contact-table table {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+
+  .contact-table table a {
+    color: #333;
+    text-decoration: underline;
+  }
+
+  .contact-phone a {
+    color: $rheem_red;
+  }
+
+  .contact-phone a:hover {
+    text-decoration: none;
+    color: #333;
+  }
+
+  .contact-link {
+    text-decoration: none;
+    color: #333;
+  }
+
+  .contact-link-red {
+    text-decoration: none;
+    color: $rheem_red;
+  }
+
+  .contact-link:hover {
+    text-decoration: none;
+    color: $rheem_red;
+  }
+
+  .contact-link:active {
+    text-decoration: none;
+    color: $rheem_red_active;
+  }
+
+  .contact-link-red:hover {
+    text-decoration: none;
+    color: $rheem_red_hover;
+  }
+
+  .contact-link-red:active {
+    text-decoration: none;
+    color: $rheem_red_active;
+  }
+
+  .dropdown_select {
+    width: 100%;
+  }
+  .dropdown_select:hover {
+    text-decoration: none;
+    color: #495057;
+  }
+
+  .dropdown_select::after {
+    float: right;
+    margin-top: 10px;
+    color: $rheem_red;
+  }
+
+  .dropdown-menu-select {
+    width: 100%;
+    transform: translate3d(0px, 33px, 0px) !important;
+
+    border-radius: 0px 0px 5px 5px;
+
+    border: 2px solid rgba(0, 0, 0, 0.15);
+    border-radius: 0;
+    border-top: 0px;
+
+
+    .dropdown-item {
+      cursor: pointer;
+      padding: .25rem 1rem;
+    }
+
+    .dropdown-item:hover {
+      background-color: $rheem_red;
+      color: white;
+    }
+
+  }
+
+  form {
+    .variable_container {
+      display: none;
+    }
+
+    .variable {
+      display: none;
+    }
+
+    .g-recaptcha > div {
+      margin: 0 auto;
+    }
+  }
+
+  .contact_us_form_section_success {
+    display: none;
+    margin-bottom: 80px;
+
+    .success_subtitle {
+      color: #777;
+    }
+
+    .success_image {
+      padding: 50px 0;
+    }
+  }
+
+  .corporate_addresses_link {
+    i {
+      margin-bottom: -2px;
+    }
+  }
+
+  .corporate_addresses_mobile {
+
+  }
+
+  .corporate_addresses_desktop {
+    display: none;
+    a {
+      color: #333;
+      line-height: 38px;
+    }
+    p {
+      margin-bottom: -12px;
+    }
+  }
+}
+
+.page_about_contact_us_corporate_addresses {
+
+  h2 {
+    font-size: 1.9em;
+  }
+
+  .corporate_section_title {
+    padding: 20px 0;
+  }
+
+  .corporate_addresses {
+
+    .card {
+      margin-bottom: 10px;
+      border-radius: 0.15rem;
+    }
+
+    .card:last-child {
+      margin-bottom: 30px;
+    }
+
+    .card-header {
+      background-color: white;
+      border-bottom: 0px;
+    }
+
+    .card-header a {
+      color: #333;
+    }
+
+    .card-header a:hover {
+      text-decoration: none;
+      color: #333;
+    }
+
+    .card-body {
+      padding: 1rem;
+      padding-top: 0px;
+    }
+
+    .card-body p {
+      margin-bottom: 0;
+    }
+
+    .card-body .regional_offices_item {
+      padding: 12px 0;
+    }
+
+    .collapse table {
+      width: 100%;
+    }
+
+    #national_addresses table {
+      color: #777;
+      max-width: 300px;
+
+      td {
+        width: 180px;
+      }
+    }
+
+    #regional_addresses p {
+      color: #777;
+    }
+
+    #international_addresses table {
+      color: #777;
+      max-width: 300px;
+
+      td {
+        width: 180px;
+      }
+    }
+
+    #environmental_addresses {
+      color: #777;
+
+      table {
+        color: #777;
+        margin-top: 10px;
+        max-width: 300px;
+
+        td {
+          width: 180px;
+        }
+      }
+    }
+  }
+}
+
+@media (min-width: 767px) {
+
+  .page_about_contact_us, .page_lp_contact_us, .page_contact_us, .page_request_a_quote {
+
+    hr {
+      margin-top: -5px;
+      width: 100%;
+    }
+
+    #contact-main-title {
+      background-color: transparent;
+      padding-bottom: 0px;
+
+      h2 {
+        font-size: 2.75rem;
+      }
+    }
+
+    .contact-section-2 {
+      margin-top: 45px;
+      border-left: 1px solid rgba(0,0,0,.1);
+      padding-left: 30px;
+      padding-right: 30px;
+    }
+
+    .purpose {
+      margin-top: 0;
+    }
+
+    .contact-phone a {
+      font-size: 26px;
+      font-weight: bold;
+    }
+
+    .form-control {
+      // padding: 7px .75rem;
+    }
+
+    .form_subtitle {
+      margin-bottom: -15px;
+    }
+
+    .corporate_addresses_mobile {
+      display: none;
+    }
+
+    .corporate_addresses_desktop {
+      display: block;
+    }
+  }
+}
+
+@media (max-width: 1025px) {
+  .contact_us_hr {
+    display:none;
+  }
+}
+
+@media (max-width: 767px) {
+  .contact_us_hr {
+    display:block;
+    margin-top: 200px;
+  }
+}
+
+.contact_us_container {
+
+  .steps {
+    text-align: center;
+    padding-bottom: 30px;
+    display: inline-flex;
+
+    .step {
+      display: inline-flex;
+      padding-bottom: 15px;
+
+      .icon {
+        padding-bottom: 15px;
+        width: 90px;
+        margin-right: 20px;
+        display: inline-block;
+      }
+
+      .text {
+        display: inline-block;
+        text-align: left;
+        width: calc(100% - 110px);
+      }
+
+      h3 {
+        font-size: 18px;
+      }
+
+      p {
+        font-size: 16px;
+        color: #666;
+      }
+    }
+  }
+
+  .success_section {
+    display: none;
+  }
+
+  .form_section {
+
+    form {
+      margin-bottom: 0;
+    }
+
+    .contact_description {
+      padding-top: 10px;
+      padding-bottom: 10px;
+    }
+
+    .instructions {
+      font-size: 14px;
+      color: #808080;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-control {
+      padding: 23px 0.75rem;
+    }
+
+    .form-button {
+      margin-bottom: 0;
+    }
+
+    .dropdown_select {
+      padding: 12px 0.75rem;
+      height: 50px;
+    }
+
+  }
+
+  .address_section {
+    padding: 0 0px;
+    margin-top: 60px;
+    padding-top: 60px;
+    border-top: 2px solid #d1d1d1;
+    margin-right: 20px;
+    margin-left: 20px;
+    width: 100%;
+    display: block;
+    flex: auto;
+
+    .r_phone_text {
+      text-transform: uppercase;
+      font-size: 16px;
+      line-height: 20px;
+      font-weight: 600;
+    }
+
+    .r_phone_value {
+      .lp_hot_water_icon {
+        img {
+          margin-top: -10px;
+        }
+      }
+
+      .phone_link {
+        margin-left: 6px;
+        font-size: 1.5em;
+      }
+
+      a:hover {
+        text-decoration: none;
+      }
+    }
+
+    .r_address_text {
+      margin-top: 25px;
+      margin-bottom: 5px;
+    }
+
+    .r_address_value {
+      color: #666;
+    }
+
+  }
+}
+
+.dropdown_select::after {
+  display: inline-block;
+  margin-left: 0.255em;
+  vertical-align: 0.255em;
+  content: "";
+  border-top: 5px solid;
+  border-right: 5px solid transparent;
+  border-bottom: 0;
+  border-left: 5px solid transparent;
+  float: right;
+  margin-top: 10px;
+  color: #FF5800;
+}
+
+.show .dropdown_select::after {
+  display: inline-block;
+  margin-left: 0.255em;
+  vertical-align: 0.255em;
+  content: "";
+  border-top: 0;
+  border-right: 5px solid transparent;
+  border-bottom: 5px solid;
+  border-left: 5px solid transparent;
+  float: right;
+  margin-top: 10px;
+  color: $rheem_red;
+}
+
+@media (min-width: 767px) {
+  .contact_us_container {
+
+    .steps {
+      text-align: center;
+      padding-bottom: 80px;
+      display: flex;
+
+      .step {
+        display: block;
+        padding-bottom: 0;
+
+        .icon {
+          padding-bottom: 15px;
+          width: auto;
+          margin-right: 0;
+          display: block;
+        }
+
+        .text {
+          width: auto;
+          display: block;
+          text-align: center;
+          width: auto;
+        }
+
+        h3 {
+          font-size: 20px;
+        }
+
+        p {
+          font-size: 16px;
+          color: #666;
+        }
+      }
+    }
+
+    .success_section {
+      display: none;
+    }
+
+    .form_section {
+
+      .contact_description {
+        padding-top: 10px;
+        padding-bottom: 10px;
+        color: #808080;
+      }
+
+      .instructions {
+        font-size: 14px;
+        color: #808080;
+        margin-bottom: 20px;
+      }
+
+      .form-group {
+        margin-bottom: 30px;
+
+        label {
+            margin-bottom: 5px;
+        }
+      }
+
+      .form-control {
+        padding: 23px 0.75rem;
+      }
+
+      .form-button {
+        margin-bottom: 0;
+      }
+
+      .dropdown_select {
+        padding: 12px 0.75rem;
+        height: 50px;
+      }
+
+    }
+
+    .address_section {
+      padding: 0 10px 0 60px;
+      margin-top: 0;
+      margin-bottom: 0;
+      border-top: 0;
+      margin-left: 0;
+      margin-right: 0;
+      width: auto;
+      display: block;
+      flex: 0 0 33.333333%;
+
+      .r_phone_text {
+        text-transform: unset;
+        font-size: 24px;
+        line-height: 20px;
+        font-weight: 600;
+      }
+
+      .r_phone_value {
+        .lp_hot_water_icon {
+          img {
+            margin-top: -10px;
+          }
+        }
+
+        .phone_link {
+          margin-left: 6px;
+          font-size: 1.5em;
+
+          margin-left: 6px;
+          font-size: 30px;
+          font-weight: 600;
+          color: #333;
+        }
+
+        a:hover {
+          text-decoration: none;
+        }
+      }
+
+      .r_address_text {
+        margin-top: 25px;
+        margin-bottom: 5px;
+        font-size: 18px;
+      }
+
+      .r_address_value {
+        font-size: 18px;
+        color: #808080;
+      }
+
+    }
+  }
+}

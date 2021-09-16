@@ -1,0 +1,5 @@
+<% _common.notifications.forEach(notification => { %>
+<div class="alert alert-<%=notification.type%>" role="alert" style="margin-top: 10px;">
+<%=notification.message%>
+</div>
+<% }) %>

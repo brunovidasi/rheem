@@ -1,0 +1,46 @@
+<%- include('snippets/product_search'); %>
+
+<!----------------------------------------------------------------------------->
+
+<div class="row back_container products_back_container">
+  <div class="col">
+    <a href="/products" class="d-block back">
+      <i class="ri ri-arrow-back-black"></i> All products
+    </a>
+  </div>
+</div>
+
+<div class="subcategory_page_title text-center">
+  <h1><%=market.title%> Products</h1>
+</div>
+
+<%- include('blocks/b8'); %>
+
+<br />
+
+<div class="product_categories">
+  <div class="row category_items">
+    <% market.categories.forEach(category => { %>
+    <div class="col-12 col-sm-6 category_item">
+      <div class="category_image">
+        <a href="/products/<%=market.slug%>/<%=category.slug%>">
+          <img src="<%=category.category_icon.file.url%>" />
+        </a>
+      </div>
+      <div class="category_description">
+        <a href="/products/<%=market.slug%>/<%=category.slug%>">
+          <h4><%=category.title%></h4>
+          <% if(category.short_description) { %>
+          <p><%=category.short_description%></p>
+          <% } %>
+        </a>
+      </div>
+    </div>
+    <% }) %>
+  </div>
+</div>
+
+<!----------------------------------------------------------------------------->
+
+<%- include('blocks/b1'); %>
+<%- include('blocks/b2'); %>

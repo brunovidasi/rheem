@@ -1,0 +1,146 @@
+<script>
+  var form_success = '<%=_common.form_success%>'
+</script>
+
+<% if(typeof title !== 'undefined') { %>
+<div class="row handbook-main-title ">
+  <div class="col">
+    <h2 class="text-center"><%=_('title')%></h2>
+  </div>
+</div>
+<% } %>
+
+<% if(typeof handbook_text !== 'undefined') { %>
+<div class="handbook_text">
+  <p><%-handbook_text%></p>
+</div>
+<% } %>
+
+<hr />
+
+<div class="handbook_copy row">
+
+  <div class="col-8">
+    <% if(typeof handbook_copy_title !== 'undefined') { %>
+    <h3><%=_('handbook_copy_title')%></h3>
+    <% } %>
+    <% if(typeof handbook_copy_description !== 'undefined') { %>
+    <p><%=_('handbook_copy_description')%></p>
+    <% } %>
+    <% if(typeof handbook_file !== 'undefined') { %>
+    <a href="<%=handbook_file.url%>" target="_blank">
+      <i class="ri-mini ri-pdf"></i> <%=_('handbook_copy_link_title')%>
+    </a>
+    <% } %>
+  </div>
+
+  <% if(typeof handbook_copy_image !== 'undefined') { %>
+  <div class="col-4 handbook_copy_image">
+    <img src="<%=handbook_copy_image.url%>" />
+  </div>
+  <% } %>
+
+</div>
+
+<hr />
+
+<div class="handbook_form">
+
+  <div>
+    <% if(typeof handbook_form_title !== 'undefined') { %>
+    <h3><%=_('handbook_form_title')%></h3>
+    <% } %>
+    <% if(typeof handbook_form_description !== 'undefined') { %>
+    <p><%=_('handbook_form_description')%></p>
+    <% } %>
+  </div>
+
+  <div class="for_plumbers_form_section_success" id="success">
+
+    <div class="success_image">
+      <img src="<%=contact_us.success_image.url%>" />
+    </div>
+
+    <h4 class="success_title"><%=_('handbook_success_title')%></h4>
+    <h5 class="success_subtitle"><%=_('handbook_success_subtitle')%></h5>
+
+  </div>
+
+  <form action="" method="post" id="handbook_form" class="for_plumbers_form_section">
+
+    <div class="form-group">
+      <h4>Your Details</h4>
+    </div>
+
+    <div class="form-group" data-field="first_name">
+      <input type="text" name="first_name" class="form-control" placeholder="* First name" value="" data-validation="required">
+      <div class="invalid-feedback"></div>
+    </div>
+
+    <div class="form-group" data-field="last_name">
+      <input type="text" name="last_name" class="form-control" placeholder="* Last name" value="" data-validation="required">
+      <div class="invalid-feedback"></div>
+    </div>
+
+    <div class="form-group" data-field="company_name">
+      <input type="text" name="company_name" class="form-control" placeholder="* Company name" value="" data-validation="required">
+      <div class="invalid-feedback"></div>
+    </div>
+
+    <div class="form-group" data-field="address">
+      <input type="text" name="address" class="form-control" placeholder="* Street Address" value="" data-validation="required">
+      <div class="invalid-feedback"></div>
+    </div>
+
+    <div class="form-group variable" data-field="suburb">
+      <input type="text" name="suburb" class="form-control" placeholder="* Suburb" value="" data-validation="required">
+      <div class="invalid-feedback"></div>
+    </div>
+
+    <div class="form-group variable" data-field="postcode">
+      <input type="text" name="postcode" class="form-control" placeholder="* Post code" value="" data-validation="required">
+      <div class="invalid-feedback"></div>
+    </div>
+
+    <div class="select_dropdown_box form-group variable" data-field="state">
+      <%- include('snippets/dropdown_select', { options: states, class_name: 'state', placeholder: '* State' }) %>
+      <input type="hidden" placeholder="* State" name="state" value="" data-validation="required">
+      <div class="invalid-feedback"></div>
+    </div>
+
+    <div class="form-group" data-field="email">
+      <input type="text" name="email" class="form-control" placeholder="* Email address" value="" data-validation="required email">
+      <div class="invalid-feedback"></div>
+    </div>
+
+    <div class="form-group" data-field="phone">
+      <input type="text" name="phone" class="form-control" placeholder="* Phone number" value="" data-validation="required phone">
+      <div class="invalid-feedback"></div>
+    </div>
+
+    <div class="select_dropdown_box form-group variable" data-field="quantity" style="z-index: 14;">
+      <%- include('snippets/dropdown_select', { options: quantity, class_name: 'quantity', placeholder: '* Quantity' }) %>
+      <input type="hidden" placeholder="* Quantity" name="quantity" value="" data-validation="required">
+      <div class="invalid-feedback"></div>
+    </div>
+
+    <div class="form-group check-agree" data-field="agree">
+      <input type="checkbox" name="agree" class="" data-validation="agree"> Yes, I agree that Rheem may use this information to market products and services to me.
+      <div class="invalid-feedback"></div>
+    </div>
+
+    <div class="form-group form-info" data-field="agree">
+      <p>Any information you provide will be used in accordance with our <a href="/about/privacy" target="_blank">Privacy Policy.</a></p>
+    </div>
+
+    <div class="form-group">
+      <div class="g-recaptcha" data-sitekey="<%=_('recaptcha_site_key')%>" data-callback="enable_button"></div>
+    </div>
+
+    <div class="form-group text-center">
+      <input type="button" class="btn btn-primary" id="form_handbook_submit_button" value="Submit" data-validation="" >
+    </div>
+
+  </form>
+
+</div>

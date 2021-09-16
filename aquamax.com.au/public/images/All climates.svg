@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="60px" height="60px" viewBox="0 0 60 60" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>Designs/Icons/Products/All climates</title>
+    <g id="X.X---ICONS-+-STYLEGUIDE" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="X.X-MISC-SITE-ASSETS" transform="translate(-832.000000, -3073.000000)">
+            <g id="PRODUCT-ICONS" transform="translate(80.000000, 2603.000000)">
+                <g id="Group" transform="translate(752.000000, 470.000000)">
+                    <g id="Oval" stroke="#D8D8D8" stroke-width="2">
+                        <g>
+                            <circle cx="30" cy="30" r="29"></circle>
+                        </g>
+                    </g>
+                    <g id="NEW-Climates-all" transform="translate(13.000000, 13.000000)" stroke="#169CF7" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M16.623,25.54 L8.896,25.54 L8.693,25.54 C5.81,25.475 3.527,23.072 3.593,20.176 C3.658,17.292 6.027,15.003 8.896,15.05 C9.132,15.05 9.366,15.065 9.6,15.097 C10.305,12.283 13.146,10.578 15.944,11.288 C15.958,11.291 15.971,11.294 15.983,11.298 C17.734,7.764 22.004,6.326 25.519,8.086 C27.943,9.299 29.472,11.79 29.461,14.513 C29.461,14.739 29.45,14.966 29.431,15.186 C31.807,15.727 33.495,17.849 33.5,20.298 C33.498,22.017 32.675,23.541 31.403,24.497" id="Stroke-3" stroke-width="2"></path>
+                        <g id="Sun" transform="translate(0.500000, -0.000200)" stroke-width="2">
+                            <path d="M16.9023,8.8859 C15.7073,6.6799 13.1983,5.3919 10.6063,5.8719 C7.3803,6.4699 5.2473,9.5839 5.8413,12.8269 C5.9693,13.5209 6.2113,14.1629 6.5443,14.7399" id="Stroke-5"></path>
+                            <line x1="9.9209" y1="2.135" x2="9.5289" y2="1.10134124e-13" id="Stroke-7"></line>
+                            <line x1="2.124" y1="13.5168" x2="1.71684889e-12" y2="13.9108" id="Stroke-9"></line>
+                            <line x1="17.1982" y1="3.6965" x2="18.4232" y2="1.9085" id="Stroke-11"></line>
+                            <line x1="3.6777" y1="6.2033" x2="1.8987" y2="4.9733" id="Stroke-13"></line>
+                        </g>
+                        <g id="Snowflake" transform="translate(8.186500, 19.690700)">
+                            <line x1="17.835" y1="4.9128" x2="21.345" y2="2.8958" id="Stroke-15" stroke-width="1.5"></line>
+                            <polyline id="Stroke-17" stroke-width="1.5" points="21.2119 4.6941 19.6909 3.8461 19.7139 2.1131"></polyline>
+                            <line x1="17.835" y1="6.6726" x2="21.345" y2="8.6896" id="Stroke-19" stroke-width="1.5"></line>
+                            <polyline id="Stroke-21" stroke-width="1.5" points="19.7139 9.4724 19.6919 7.7394 21.2119 6.8924"></polyline>
+                            <line x1="16.3037" y1="7.5564" x2="16.3037" y2="11.5854" id="Stroke-23" stroke-width="1.5"></line>
+                            <polyline id="Stroke-25" stroke-width="1.5" points="14.8067 10.572 16.3037 9.686 17.8007 10.572"></polyline>
+                            <line x1="14.7686" y1="6.6745" x2="11.2616" y2="8.6895" id="Stroke-27" stroke-width="1.5"></line>
+                            <polyline id="Stroke-29" stroke-width="1.5" points="11.3955 6.8923 12.9155 7.7393 12.8925 9.4723"></polyline>
+                            <line x1="14.7686" y1="4.9109" x2="11.2616" y2="2.8959" id="Stroke-31" stroke-width="1.5"></line>
+                            <polyline id="Stroke-33" stroke-width="1.5" points="12.8926 2.113 12.9146 3.846 11.3956 4.694"></polyline>
+                            <line x1="16.3037" y1="4.03" x2="16.3037" y2="-1.27897692e-13" id="Stroke-35" stroke-width="1.5"></line>
+                            <polyline id="Stroke-37" stroke-width="1.5" points="17.8008 1.0134 16.3038 1.9004 14.8068 1.0134"></polyline>
+                            <polygon id="Stroke-39" stroke-width="1.5" points="17.8379 6.6745 17.8379 4.9105 16.3039 4.0295 14.7699 4.9105 14.7699 6.6745 16.3039 7.5565"></polygon>
+                            <line x1="4.2432" y1="11.2995" x2="4.2432" y2="14.3095" id="Stroke-41" stroke-width="2"></line>
+                            <line x1="7.6836" y1="8.4314" x2="7.6836" y2="11.4414" id="Stroke-43" stroke-width="2"></line>
+                            <line x1="0.5" y1="9.2292" x2="0.5" y2="12.2392" id="Stroke-45" stroke-width="2"></line>
+                        </g>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

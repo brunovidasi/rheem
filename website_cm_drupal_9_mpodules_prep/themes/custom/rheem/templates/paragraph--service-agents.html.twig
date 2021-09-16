@@ -1,0 +1,27 @@
+{% set image_side_2 %}left{% endset %}
+{% set image_side %}{{ image_side_2|striptags|trim }}{% endset %}
+
+{% if image_side == 'left' %}
+  {% set text_side %}
+    right
+  {% endset %}
+{% else %}
+  {% set text_side %}
+    left
+  {% endset %}
+{% endif %}
+<div id="order_spares_section" class="row home_section block_drupal">
+  <div class="col">
+    <div class="col-12 col-md-3 float-{{ image_side|striptags|trim }}" >
+      {{ content.field_service_agent_block_image }}
+    </div>
+    <div class="col-12 col-md-4 float-{{ text_side|striptags|trim }} block_drupal_description">
+      <div class="text-center text-sm-left">
+        {{ content.field_service_agent_block_detail }}
+        <div class="btn btn-primary">
+          {{ content.field_service_agent_block_link }}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

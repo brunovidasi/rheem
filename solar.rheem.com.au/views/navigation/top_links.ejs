@@ -1,0 +1,15 @@
+<div class="row d-none d-md-block top_links">
+  <div class="col">
+    <nav class="nav">
+      <% if(_common.flow === 'commercial') { %>
+      <a class="nav-link" href="/discover-solar">Discover Solar</a>
+      <% } %>
+      <% if(_common.flow === 'residential') { %>
+      <a class="nav-link" href="/engineers-facility-managers">Engineers & Facility Managers</a>
+      <% } %>
+      <a class="nav-link" href="<%=_common.admin_url%>/service-agents">Service Agents</a>
+      <a class="nav-link" href="<%=_common.admin_url%>/solar-specialist">Solar Specialists</a>
+      <a class="nav-link" href="/about/contact-us">Contact Us</a>
+    </nav>
+  </div>
+</div>

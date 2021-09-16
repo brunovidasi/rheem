@@ -1,0 +1,246 @@
+<% if(typeof home_alert_title !== 'undefined') { %>
+  <div class="alert alert-rheem alert-dismissible" role="alert">
+    <div class="alert-title"><%-home_alert_title%></div>
+    <% if(typeof home_alert_text !== 'undefined') { %>
+    <div class="alert-text"><%-home_alert_text%></div>
+    <% } %>
+    <% if(typeof home_alert_button_link !== 'undefined') { %>
+    <div class="alert-button">
+
+      <a class="blocks_link_red" href="<%-home_alert_button_link%>"><%-home_alert_button_text%> <i class="ri ri-arrow-next"></i></a>
+
+    </div>
+    <% } %>
+    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+<% } %>
+
+<!-- hot water animation -->
+<div id="hot_water" class="row home_section">
+  <a class="d-none d-md-none toggle_action ri ri-plus-white">
+    <span class="sr-only">toggle</span>
+  </a>
+
+  <div class="col-12 invisible animated hot_water_title">
+    <h2 id="hot_water_title" class="text-center"><%=hot_water.title%></h2>
+  </div>
+  <div class="col-12 invisible animated hot_water_subtitle">
+    <h3 id="hot_water_subtitle" class="text-center"><%=hot_water.subtitle%></h3>
+  </div>
+  <div class="col-12 invisible animated hot_water_button">
+    <div class="text-center">
+      <a class="btn btn-red" href="<%=hot_water.button_url%>"><%=hot_water.button_text%></a>
+    </div>
+  </div>
+</div>
+
+<!-- /////////////////////////////////////////////////////////////////////// -->
+
+<div id="home_products" class="row home_section">
+  <div class="col text-center">
+    <h1 class="products_title"><%=_('products_title')%></h1>
+    <% if(products_image) { %>
+    <img class="lozad img-fluid d-block mx-auto" data-src="<%=products_image.url%>" alt="">
+    <% } %>
+    <h2 class="products_subtitle"><%=_('products_subtitle')%></h2>
+    <p class="text-center products_description"><%-_('products_description')%></p>
+    <a class="btn btn-primary" href="<%=_('products_button_url')%>"><%=_('products_button_text')%></a>
+  </div>
+</div>
+
+<!-- /////////////////////////////////////////////////////////////////////// -->
+
+<div id="home_offers" class="carousel slide row home_section" data-ride="carousel" data-interval="false">
+  <div class="carousel-inner">
+    <% offers.forEach((offer, index) => { %>
+
+    <% if(typeof offer.background_img !== 'undefined') { %>
+      <style>
+      .bg-image_home_offer_<%=index%> {
+        background: url('<%=offer.background_img.url%>');
+      }
+      </style>
+
+      <% if(typeof offer.background_img_mob !== 'undefined') { %>
+      <style>
+      @media (max-width: 472px) {
+        .bg-image_home_offer_<%=index%> {
+          background: url('<%=offer.background_img_mob.url%>');
+          background-position: center;
+        }
+      }
+      </style>
+      <% } %>
+    <% } %>
+    <div class="carousel-item <%= index === 0 ? 'active': '' %> offer bg-<%=offer.background_color%> bg-image_home_offer_<%=index%>" >
+      <div class="row">
+        <div class="col-12 offset-sm-2 col-md-4 offer_save_image">
+          <div class="mx-auto">
+            <% if(typeof offer.image !== 'undefined') { %>
+            <a href="<%=offer.offer_link%>">
+              <span class="badge badge-primary offer_save <%= offer.hide_red_circle ? 'd-none': '' %>"><%-offer.save%></span>
+              <img class="lozad d-block offer_image" data-src="<%=offer.image.url%>" alt="">
+            </a>
+            <% } %>
+          </div>
+        </div>
+        <div class="col-11 offset-md-1 col-md-5 offer_text">
+          <div href="<%=offer.offer_link%>" class="non_style">
+            <% if(typeof offer.section_title !== 'undefined') { %>
+            <h3 class="text-center text-sm-left offer_section_title"><%=offer.section_title%></h3>
+            <% } %>
+            <% if(typeof offer.title !== 'undefined') { %>
+            <h2 class="text-center text-sm-left offer_title"><%=offer.title%></h2>
+            <% } %>
+            <% if(typeof offer.terms !== 'undefined') { %>
+            <p class="text-center text-sm-left offer_terms"><%=offer.terms%></p>
+            <% } %>
+            <% if(offer.offer_button_text) { %>
+            <span>
+              <a href="<%=offer.offer_link%>" class="btn btn-primary btn-offer-link"><%=offer.offer_button_text%></a>
+            </span>
+            <% } %>
+          </div>
+        </div>
+      </div>
+    </div>
+    <% }); %>
+  </div>
+
+  <a class="carousel-control-prev" href="#home_offers" role="button" data-slide="prev">
+    <div class="arrow">
+      <span class="sr-only">Previous</span>
+    </div>
+  </a>
+  <a class="carousel-control-next" href="#home_offers" role="button" data-slide="next">
+    <div class="arrow">
+      <span class="sr-only">Next</span>
+    </div>
+  </a>
+</div>
+
+<!-- /////////////////////////////////////////////////////////////////////// -->
+
+<div id="home_solar" class="row home_section">
+  <div class="col">
+    <div class="col-12 col-md-3 float-right solar_image">
+      <img class="lozad img-fluid d-block mx-auto" data-src="<%=solar_image.url%>" alt="" width="160">
+    </div>
+    <div class="col-12 offset-md-2 col-md-4 float-left">
+      <h2 class="text-center text-sm-left solar_title"><%=_('solar_title')%></h2>
+      <p class="text-center text-sm-left solar_description"><%=_('solar_description')%></p>
+      <div class="text-center text-sm-left">
+        <a class="btn btn-primary" href="<%=_('solar_button_url')%>"><%=_('solar_button_text')%></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- /////////////////////////////////////////////////////////////////////// -->
+
+<div id="video_carousel" class="carousel slide row home_section" data-ride="carousel" data-interval="false">
+  <div class="carousel-inner">
+    <% product_videos.forEach((video, index) => { %>
+    <div class="carousel-item <%= index === 0 ? 'active': '' %> offer">
+
+      <%
+      var desktop_src = video.video_background_image.url;
+      var mobile_src = video.video_background_image_mob.url;
+      %>
+
+      <img data-src="<%=desktop_src%>" class="lozad bg_image bg_image_product_video" data-background-image="<%=desktop_src%>" id="bg_image_p_v_<%=index%>" />
+
+      <script>
+        if(document.documentElement.clientWidth < 769) {
+          document.getElementById("bg_image_p_v_<%=index%>").setAttribute("data-src", '<%=mobile_src%>');
+          document.getElementById("bg_image_p_v_<%=index%>").setAttribute("data-background-image", '<%=mobile_src%>');
+        }
+      </script>
+
+      <div class="row">
+        <div class="col-12 offset-md-1 col-md-12 offer_text">
+            <h2 class="text-center offer_section_title"><%=video.video_header_title%></h2>
+            <p class="text-center offer_title pv_description"><%=video.video_description%></p>
+
+            <span>
+              <a href="#" data-toggle="modal" data-target="#video_box_<%=index%>" class="btn btn-primary btn-video-link"><%=video.title%></a>
+            </span>
+        </div>
+      </div>
+    </div>
+    <% }); %>
+  </div>
+
+  <a class="carousel-control-prev" href="#video_carousel" role="button" data-slide="prev">
+    <div class="arrow">
+      <span class="sr-only">Previous</span>
+    </div>
+  </a>
+  <a class="carousel-control-next" href="#video_carousel" role="button" data-slide="next">
+    <div class="arrow">
+      <span class="sr-only">Next</span>
+    </div>
+  </a>
+</div>
+
+<% product_videos.forEach((video, index) => { %>
+
+  <div class="modal video_box_modal fade" id="video_box_<%=index%>" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" rel="video-<%-video.nid%>">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+        <div class="modal-body">
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close" rel="video-<%-video.nid%>">
+            <span aria-hidden="true">&times;</span>
+          </button>
+
+          <h4 class="text-center"><%=video.video_header_title%></h4>
+          <p><%=video.video_description%></p>
+
+          <div class="youtube_video">
+
+            <%-video.youtube_embed_code%>
+            <!-- <video controls width="560" class="lozad" preload="none" id="video-<%-video.nid%>">
+                <source src="videos/<%-video.nid%>.mp4" type="video/mp4">
+                Sorry, your browser doesn't support embedded videos.
+            </video> -->
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+<% }); %>
+
+<style>
+.video_box_modal,
+.video_box_modal.fade.in{
+  opacity: 1;
+  filter: alpha(opacity=100);
+  top: 50%;
+  transform: translateY(-50%);
+  height: 600px;
+}
+.video_box_modal .modal-dialog {
+  margin-top: 145px;
+}
+</style>
+
+<!-- /////////////////////////////////////////////////////////////////////// -->
+
+<div id="home_plumbers" class="row home_section">
+  <div class="col-12 offset-md-2 col-md-3">
+    <img class="lozad d-block mx-auto plumbers_image" data-src="<%=plumbers_image.url%>" alt="" width="241">
+  </div>
+  <div class="col-12 offset-md-1 col-md-5 plumbers_text">
+    <h2 class="text-center text-sm-left plumbers_title"><%=_('plumbers_title')%></h2>
+    <p class="text-center text-sm-left plumbers_description"><%=_('plumbers_description')%></p>
+    <div class="text-center text-sm-left">
+      <a class="btn btn-primary" href="<%=_('plumbers_button_url')%>"><%=_('plumbers_button_text')%></a>
+    </div>
+  </div>
+
+  <div class="background"></div>
+</div>

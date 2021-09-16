@@ -1,0 +1,129 @@
+<form action="" method="post" enctype="multipart/form-data" id="contact_us_form">
+
+  <div class="select_dropdown_box select_purpose">
+    <label>How can we help you? *</label>
+    <%- include('dropdown_select', { options: forms, class_name: 'purpose', placeholder: 'Please select enquiry type' }) %>
+    <input type="hidden" placeholder="* Purpose" name="purpose" value="<%=_p('purpose')%>" data-validation="">
+  </div>
+
+  <div class="form_container d-none">
+    <div class="form-group" data-field="first_name">
+      <label>First name *</label>
+      <input type="text" name="first_name" class="form-control" placeholder="" value="<%=_p('first_name')%>" data-validation="required">
+      <div class="invalid-feedback"></div>
+    </div>
+    <div class="form-group" data-field="last_name">
+      <label>Last name *</label>
+      <input type="text" name="last_name" class="form-control" placeholder="" value="<%=_p('last_name')%>" data-validation="required">
+      <div class="invalid-feedback"></div>
+    </div>
+    <div class="form-group variable" data-field="address">
+      <label>Address *</label>
+      <input type="text" name="address" class="form-control" placeholder="" value="<%=_p('address')%>" data-validation="required">
+      <div class="invalid-feedback"></div>
+    </div>
+    <div class="form-group variable" data-field="suburb">
+      <label>Suburb *</label>
+      <input type="text" name="suburb" class="form-control" placeholder="" value="<%=_p('suburb')%>" data-validation="required">
+      <div class="invalid-feedback"></div>
+    </div>
+    <div class="form-group" data-field="postcode">
+      <label>Post code *</label>
+      <input type="text" name="postcode" class="form-control" placeholder="" value="<%=_p('postcode')%>" data-validation="required postcode">
+      <div class="invalid-feedback"></div>
+    </div>
+    <div class="form-group variable" data-field="suburb_or_postcode">
+      <label>Suburb or Post Code *</label>
+      <input type="text" name="suburb_or_postcode" class="form-control" placeholder="" value="<%=_p('suburb_or_postcode')%>" data-validation="required">
+      <div class="invalid-feedback"></div>
+    </div>
+    <div class="select_dropdown_box form-group variable" data-field="state">
+      <label>State *</label>
+      <%- include('dropdown_select', { options: states, class_name: 'state', placeholder: '' }) %>
+      <input type="hidden" placeholder="* State" name="state" value="<%=_p('state')%>" data-validation="required">
+      <div class="invalid-feedback"></div>
+    </div>
+    <div class="form-group" data-field="email">
+      <label>Email address *</label>
+      <input type="text" name="email" class="form-control" placeholder="" value="<%=_p('email')%>" data-validation="required email">
+      <div class="invalid-feedback"></div>
+    </div>
+    <div class="form-group" data-field="phone">
+      <label>Phone number *</label>
+      <input type="text" name="phone" class="form-control" placeholder="" value="<%=_p('phone')%>" data-validation="required phone">
+      <div class="invalid-feedback"></div>
+    </div>
+    <div class="select_dropdown_box form-group" data-field="contact_preference">
+      <label>How do you prefer to be contacted? *</label>
+      <%- include('dropdown_select', { options: contact_preference, class_name: 'contact_preference', placeholder: 'Please select' }) %>
+      <input type="hidden" placeholder="Please select" name="contact_preference" value="<%=_p('contact_preference')%>" data-validation="required">
+      <div class="invalid-feedback"></div>
+    </div>
+    <div class="form-group variable" data-field="time_preference">
+      <label>What is the best time to contact you?</label>
+      <%- include('dropdown_select', { options: time_preference, class_name: 'time_preference', placeholder: 'Please select' }) %>
+      <input type="hidden" placeholder="Please select" name="time_preference" value="<%=_p('time_preference')%>" data-validation="">
+      <div class="invalid-feedback"></div>
+    </div>
+    <div class="select_dropdown_box form-group variable" data-field="type_water">
+      <label>Water Heater Details (if known):</label>
+      <%- include('dropdown_select', { options: type_water, class_name: 'type_water', placeholder: 'Please select' }) %>
+      <input type="hidden"  placeholder="* Water Heater Details" name="type_water" value="<%=_p('type_water')%>" data-validation="">
+      <div class="invalid-feedback"></div>
+    </div>
+    <div class="form-group variable" data-field="problem">
+      <input type="text" name="problem" class="form-control" placeholder="* Problem" value="<%=_p('problem')%>" data-validation="required">
+      <div class="invalid-feedback"></div>
+    </div>
+    <div class="select_dropdown_box form-group variable" data-field="type_of_water">
+      <label>Water Heater type *</label>
+      <%- include('dropdown_select', { options: type_of_water, class_name: 'type_of_water', placeholder: 'Please select' }) %>
+      <input type="hidden"  placeholder="" name="type_of_water" value="<%=_p('type_of_water')%>" data-validation="required">
+      <div class="invalid-feedback"></div>
+    </div>
+    <div class="select_dropdown_box form-group variable" data-field="age_water">
+      <label>Age of Water Heater</label>
+      <%- include('dropdown_select', { options: age_water, class_name: 'age_water', placeholder: 'Please select' }) %>
+      <input type="hidden"  placeholder="* Type of Water Heater" name="age_water" value="<%=_p('age_water')%>" data-validation="required">
+      <div class="invalid-feedback"></div>
+    </div>
+    <div class="form-group variable" data-field="serial_number">
+      <label>Serial Number</label>
+      <input type="text" name="serial_number" class="form-control" placeholder="Serial Number" value="<%=_p('serial_number')%>" data-validation="">
+      <div class="invalid-feedback"></div>
+    </div>
+    <div class="form-group variable" data-field="model_number">
+      <label>Model number (if known)</label>
+      <input type="text" name="model_number" class="form-control" placeholder="" value="<%=_p('model_number')%>" data-validation="">
+      <div class="invalid-feedback"></div>
+    </div>
+    <div class="form-group variable" data-field="spare_parts">
+      <h5>Spare Part(s) Needed:</h5>
+      <label>Please only input one part at time</label>
+    </div>
+    <div class="form-group variable" data-field="spare_parts">
+      <div class="form-group">
+        <input type="text" name="spare_part_name" class="form-control spare_part_name" placeholder="* Spare Part Name" value="<%=_p('spare_part_name')%>" data-validation="required file">
+        <div class="invalid-feedback"></div>
+      </div>
+      <div class="form-group">
+        <input type="file" name="spare_part_file" class="form-control spare_part_file" data-validation="">
+        <div class="invalid-feedback"></div>
+      </div>
+    </div>
+    <div class="form-group variable" data-field="spare_parts">
+      <span class="btn btn-primary" id="spare_parts_button">+</span>
+    </div>
+    <div class="form-group" data-field="comments">
+      <label>Your message *</label>
+      <textarea class="form-control" name="comments" placeholder="Please write your enquiry" data-validation="required"><%=_p('comments')%></textarea>
+      <div class="invalid-feedback"></div>
+    </div>
+    <div class="form-group">
+      <div class="g-recaptcha" data-sitekey="<%=_('recaptcha_site_key')%>" data-callback="enable_button"></div>
+    </div>
+    <div class="form-group form-button">
+      <input type="button" class="btn btn-primary" id="form_submit_button" value="Submit" data-validation="" >
+    </div>
+  </div>
+</form>

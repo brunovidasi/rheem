@@ -1,0 +1,47 @@
+<% if(discover_solar_detail !== null) { %>
+<div class="row back_container">
+  <div class="col">
+    <a href="/discover-solar" class="d-block back">
+      <i class="ri ri-arrow-back-black"></i> Discover Solar
+    </a>
+  </div>
+</div>
+<% } %>
+
+<% if(discover_solar_detail === null) { %>
+<div id="discover_solar_main_section" class="header_image_text_section">
+  <div class="row discover_solar_image no-gutters header_container">
+    <%- include('snippets/responsive_image', {
+      css_class: 'discover_solar_background_image',
+      mobile_src: discover_solar_mobile_bg.url,
+      desktop_src: discover_solar_desktop_bg.url
+    }); %>
+
+    <h2 class="col text-center text_image"><%=title%></h2>
+  </div>
+</div>
+<% } %>
+
+<div class="row mx-auto header_page_subsection">
+  <div class="col">
+    <h2 class="text-center"><%=discover_solar_subtitle%></h2>
+
+    <% if(discover_solar_detail === null) { %>
+    <p class="text-center"><%=discover_solar_intro%></p>
+
+    <div class="text-center">
+      <a class="btn btn-primary" href="<%=more_link%>"><%=more_text%></a>
+    </div>
+    <% } else { %>
+      <%- discover_solar_detail %>
+    <% } %>
+  </div>
+</div>
+
+<hr>
+
+<!-- /////////////////////////////////////////////////////////////////////// -->
+
+<%- include('blocks/b13'); %>
+<%- include('blocks/b14'); %>
+<%- include('blocks/b15'); %>

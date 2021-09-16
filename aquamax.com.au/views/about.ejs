@@ -1,0 +1,76 @@
+
+<div id="about_main_section" class="home_section">
+  <div class="row for_plumbers_image no-gutters header_container">
+    <%- include('snippets/responsive_image', {
+      css_class: 'about_image',
+      mobile_src: about_mobile_image.url,
+      desktop_src: about_image.url
+    }); %>
+
+    <h2 class="col text-center text_image"><%=_('title')%></h2>
+  </div>
+</div>
+
+<div class="row blocks b1_section">
+  <div class="col">
+    <h2 class="text-center"><%=_('about_title')%></h2>
+    <p class="text-center"><%=_('about_description')%></p>
+    <div class="text-center">
+      <a class="btn btn-primary" href="<%=_('about_button_url')%>"><%=_('about_button_text')%></a>
+    </div>
+  </div>
+</div>
+
+<div class="row blocks question_section">
+  <div class="col">
+    <h2 class="text-center"><%=_('question_title')%></h2>
+    <p class="text-center"><%=_('question_description')%></p>
+    <div class="text-center">
+      <a class="btn btn-primary" href="<%=_('question_button_url')%>"><%=_('question_button_text')%></a>
+    </div>
+  </div>
+</div>
+
+
+<div class="row blocks sustainability_section">
+  <div class="col">
+    <div class="col col-12 col-md-3 float-right sustainability_image_box">
+      <img class="img-fluid d-block mx-auto sustainability_image" src="<%=sustainability_image.url%>" alt="" width="160">
+    </div>
+    <div class="col col-12 col-md-5 float-left sustainability_text_section">
+      <h2 class="text-center text-sm-left"><%=_('sustainability_title')%></h2>
+      <p><%=_('sustainability_description')%></p>
+      <div class="text-center text-sm-left">
+        <a class="btn btn-primary" href="<%=_('sustainability_button_url')%>"><%=_('sustainability_button_text')%></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr />
+
+<div class="row blocks b1_section">
+  <div class="col">
+    <h2 class="text-center"><%=_('career_title')%></h2>
+    <p class="text-center"><%=_('career_description')%></p>
+    <div class="text-center">
+      <a class="btn btn-primary" href="<%=_('career_button_url')%>" target="_blank"><%=_('career_button_text')%></a>
+    </div>
+  </div>
+</div>
+
+<hr />
+
+<div id="media_releases_box" class="row home_section">
+  <div class="col-12 offset-md-2 col-md-3 media_releases_image">
+    <img class="d-block mx-auto media_releases_image" src="<%=media_releases_image.url%>" alt="" width="241">
+  </div>
+  <div class="col-12 offset-md-1 col-md-5 media_releases_text">
+    <h2 class="text-center text-sm-left media_releases_title"><%=_('media_releases_title')%></h2>
+    <div class="text-center text-sm-left">
+      <a class="btn btn-primary" href="<%=_('media_releases_button_url')%>"><%=_('media_releases_button_text')%></a>
+    </div>
+  </div>
+
+  <div class="background"></div>
+</div>

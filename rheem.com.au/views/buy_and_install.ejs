@@ -1,0 +1,87 @@
+<script>
+var how_to_buy_map_config = '<%-JSON.stringify(map_config)%>';
+var product_types_json = '<%-JSON.stringify(product_types_json)%>';
+</script>
+
+<div class="row blocks b1_section">
+  <div class="col">
+    <h2 class="text-center"><%=_('map_page_title')%></h2>
+    <p class="text-center"><%=_('map_page_description')%></p>
+    <div class="text-center">
+      <a class="btn btn-primary" href="<%=_('map_page_button_url')%>"><%=_('map_page_button_text')%></a>
+    </div>
+  </div>
+</div>
+
+<hr />
+
+<div class="row blocks b1_section">
+  <div class="col">
+    <h2 class="col text-center"><%=_('map_title')%></h2>
+  </div>
+</div>
+
+<div class="map">
+
+  <div class="map_box_1">
+    <div class="address">
+      <h5>Where are you?</h5>
+      <input type="text" class="form-control" name="address" placeholder="Enter address, suburb or postcode" />
+      <i class="ri ri-search"></i>
+    </div>
+
+    <!--
+    <div class="locate">
+      <a href="#" class="locate_me" onclick="get_my_location()"><i class="ri ri-aim"></i> Locate me</a>
+    </div>
+    -->
+  </div>
+
+  <div id="map" class="row"></div>
+
+  <div class="map_box_2">
+
+    <div class="stockists page_about_contact_us">
+      <h5>Filter stockists by:</h5>
+
+      <div class="select_dropdown_box form-group variable" data-field="filter_stockists">
+        <div class="dropdown show form-group">
+          <a class="dropdown_select form-control dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            Filter (<span class="number_results">0</span> items)
+          </a>
+          <div class="dropdown-menu dropdown-menu-select" aria-labelledby="dropdownMenuLink">
+
+            <!-- <label class="dropdown-item" rel="all">
+              <input type="checkbox" name="" class="check_all" value="all"> All
+            </label> -->
+
+            <label class="dropdown-item" rel="boiling_water">
+              <input type="checkbox" name="filter_stockists" value="0"> Boiling Water
+            </label>
+            <label class="dropdown-item" rel="gas">
+              <input type="checkbox" name="filter_stockists" value="1"> Gas
+            </label>
+            <label class="dropdown-item" rel="electric">
+              <input type="checkbox" name="filter_stockists" value="2"> Electric
+            </label>
+            <label class="dropdown-item" rel="hp">
+              <input type="checkbox" name="filter_stockists" value="3"> HP
+            </label>
+            <label class="dropdown-item" rel="hd_gas">
+              <input type="checkbox" name="filter_stockists" value="4"> HD Gas
+            </label>
+            <label class="dropdown-item" rel="solar">
+              <input type="checkbox" name="filter_stockists" value="5"> Solar
+            </label>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="note">
+      <p>Please note: not all Rheem products are available at all stockists. Please call the individual store to confirm avalability.</p>
+    </div>
+
+  </div>
+</div>

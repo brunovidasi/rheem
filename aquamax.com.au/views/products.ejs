@@ -1,0 +1,99 @@
+<div id="about_main_section" class="home_section">
+  <div class="row for_plumbers_image no-gutters header_container">
+    <%- include('snippets/responsive_image', {
+      css_class: 'about_image',
+      mobile_src: aq_products_background_mob.url,
+      desktop_src: aq_products_background.url
+    }); %>
+
+    <h1 class="col text-center text_image"><%=_('title')%></h1>
+  </div>
+</div>
+
+<div class="products_description padding_150">
+  <h1><%=_('aq_product_title')%></h1>
+  <%-aq_products_description%>
+</div>
+
+<div class="products_category_section">
+
+    <% categories.forEach((category, index) => { %>
+
+      <div class="outside item-outside-<%=index%>">
+        <div class="home_section product_t1_section item-<%=index%>">
+          <div class="row">
+
+            <div class="col-12 col-md-6 image">
+              <img class="img-fluid d-block mx-auto" src="<%=category.icon.file.url%>">
+            </div>
+
+            <div class="col-12 col-md-6 description">
+              <h2 class="text-left text-sm-left title"><%=category.title%></h2>
+              <div class="text-left text-sm-left text"><%-category.description%></div>
+              <div class=" text-sm-left">
+                <a class="btn btn-primary" href="/products/<%=category.slug%>"><%=category.btn_text%></a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    <% }) %>
+
+</div>
+
+<% if(typeof blue_block_title !== 'undefined') { %>
+
+<div class="home_section row blue_block">
+  <div class="for_plumbers_image no-gutters header_container">
+    <div class="col text-center">
+
+      <h2><%=_('blue_block_title')%></h2>
+
+      <div class="row">
+        <div class="col-12 col-md-4">
+          <img src="<%-blue_block_image_1.url%>" />
+          <h3><%=_('blue_block_title_1')%></h3>
+          <% if(typeof blue_block_text_1 !== 'undefined') { %>
+          <p><%=_('blue_block_text_1')%></p>
+          <% } %>
+        </div>
+        <div class="col-12 col-md-4">
+          <img src="<%-blue_block_image_2.url%>" />
+          <h3><%=_('blue_block_title_2')%></h3>
+          <% if(typeof blue_block_text_2 !== 'undefined') { %>
+          <p><%=_('blue_block_text_2')%></p>
+          <% } %>
+        </div>
+        <div class="col-12 col-md-4">
+          <img src="<%-blue_block_image_3.url%>" />
+          <h3><%=_('blue_block_title_3')%></h3>
+          <% if(typeof blue_block_text_3 !== 'undefined') { %>
+          <p><%=_('blue_block_text_3')%></p>
+          <% } %>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<% } %>
+
+<% if(typeof white_block_title !== 'undefined') { %>
+
+<div class="home_section white_block">
+  <div class="row for_plumbers_image no-gutters header_container">
+
+    <div class="col text-center">
+      <h2><%=_('white_block_title')%></h2>
+      <a href="<%=_('white_block_btn_link_1')%>" class="btn btn-primary"><%=_('white_block_btn_text_1')%></a>
+      <a href="<%=_('white_block_btn_link_2')%>" class="btn btn-primary"><%=_('white_block_btn_text_2')%></a>
+      <a href="<%=_('white_block_btn_link_3')%>" class="btn btn-primary"><%=_('white_block_btn_text_3')%></a>
+    </div>
+
+  </div>
+</div>
+
+<% } %>

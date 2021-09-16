@@ -1,0 +1,26 @@
+<div class="row brochure_title_section">
+  <div class="col">
+    <h1 class="text-center"><%=title%></h1>
+  </div>
+</div>
+
+<br><hr /><br>
+
+<h2 class="text-center">Brochures</h2>
+
+<% brochures.forEach(brochure => { %>
+  <%- include('snippets/brochure', brochure); %>
+<% }) %>
+
+<hr /><br>
+
+<h2 class="text-center"><%=price_list_title%></h2>
+
+<p class="text-center">
+  <a href="<%=price_list_file.url%>" target="_blank" class="help_link">
+    <i class="ri-mini ri-pdf"></i> <%=price_list_file_title%>
+  </a>
+</p>
+
+
+<%- include('blocks/b15'); %>

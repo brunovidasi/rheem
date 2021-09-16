@@ -1,0 +1,24 @@
+global-css:
+  css:
+    theme:
+      css/bootstrap.min.css: {}
+      css/bundle.css: {}
+      css/style.css: {}
+      css/rheem-inbenta.css: {}
+      https://use.typekit.net/xaj3mgp.css: { type: external, minified: true }
+global-js:
+    header: true
+    js:
+        
+        js/main.js: {}
+        https://sdk.inbenta.io/km/1/inbenta-km-sdk.js: { type: external,attributes: { async: true } }
+        js/inbenta-km-client.js: {}
+        js/inbenta-rheem.js: {}
+        js/popper.min.js: {}
+        js/bootstrap.min.js: {}
+        js/lodash.min.js: {}
+        
+
+
+    dependencies:
+     - core/jquery

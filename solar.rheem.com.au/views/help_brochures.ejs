@@ -1,0 +1,28 @@
+<div class="row brochure_title_section">
+  <div class="col">
+    <h1 class="text-center"><%=title%></h1>
+  </div>
+</div>
+
+<div class="row main_section">
+  <div class="col">
+    <p class="text-center"><%=brochure_description%></p>
+  </div>
+</div>
+
+<hr />
+<br>
+
+<h2 class="text-center">Residential</h2>
+
+<% residential.forEach(brochure => { %>
+  <%- include('snippets/brochure', brochure); %>
+<% }) %>
+
+<h2 class="text-center">Commercial</h2>
+
+<% commercial.forEach(brochure => { %>
+  <%- include('snippets/brochure', brochure); %>
+<% }) %>
+
+<%- include('blocks/b15'); %>

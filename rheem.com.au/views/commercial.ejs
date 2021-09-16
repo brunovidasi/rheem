@@ -1,0 +1,41 @@
+<div class="row blocks commercial_section">
+  <div class="col">
+    <h1 class="text-center commercial_title"><%=_('commercial_title')%></h1>
+    <p class="text-center"><%=_('commercial_description')%></p>
+    <div class="text-center">
+      <a class="btn btn-primary" href="<%=_('commercial_link_url')%>"><%=_('commercial_link_text')%></a>
+    </div>
+  </div>
+</div>
+
+<div class="row blocks home_section">
+  <div class="col">
+    <div class="">
+      <img class="img-fluid d-block mx-auto commercial_products_image" src="<%=commercial_products_image.url%>" alt="" width="">
+    </div>
+    <h2 class="text-center"><%=_('commercial_products_title')%></h2>
+    <p class="text-center"><%=_('commercial_products_descri')%></p>
+    <div class="text-center">
+      <a class="btn btn-primary" href="<%=_('commercial_products_link_u')%>"><%=_('commercial_products_link_t')%></a>
+    </div>
+  </div>
+</div>
+
+<div id="home_plumbers" class="row home_section">
+  <div class="col-12 offset-md-2 col-md-3 plumbers_image">
+    <img class="d-block mx-auto plumbers_image" src="<%=home.plumbers_image.url%>" alt="" width="241">
+  </div>
+  <div class="col-12 offset-md-1 col-md-5 plumbers_text">
+    <h2 class="text-center text-sm-left plumbers_title"><%=home.plumbers_title%></h2>
+    <p class="text-center text-sm-left plumbers_description"><%=home.plumbers_description%></p>
+    <div class="text-center text-sm-left">
+      <a class="btn btn-primary" href="<%=home.plumbers_button_url%>"><%=home.plumbers_button_text%></a>
+    </div>
+  </div>
+
+  <div class="background"></div>
+</div>
+
+<%- include('blocks/b11'); %>
+
+<%- include('blocks/b18'); %>

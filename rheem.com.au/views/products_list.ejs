@@ -1,0 +1,131 @@
+<!-- HIDDEN on load -->
+<div class="row back_container products_back_container">
+  <div class="col">
+    <% if(!sub_category) { %>
+    <a href="/products/<%=market.slug%>" class="d-block back">
+      <i class="ri ri-arrow-back-black"></i> All <%=market.title.toLowerCase()%>
+    </a>
+    <% } else { %>
+    <a href="/products/<%=market.slug%>/<%=category.slug%>" class="d-block back">
+      <i class="ri ri-arrow-back-black"></i> All <%=category.title.toLowerCase()%>
+    </a>
+    <% } %>
+  </div>
+</div>
+
+<div class="category_header_section">
+  <div class="row category_header_image no-gutters header_container">
+    <%- include('snippets/responsive_image', {
+      css_class: '',
+      mobile_src: header['mobile_background_image'] ? header.mobile_background_image.file.url : '',
+      desktop_src: header['background_image'] ? header.background_image.file.url : ''
+    }); %>
+
+    <div class="col text-center over_image container-fluid animate-in-up">
+      <img class="" src="<%=header.icon.file.url%>" data-slug="<%=header.slug%>">
+      <h4 class="text-center"><%=header.title%></h4>
+      <% if(header.description) { %>
+      <p><%=header.description%></p>
+      <% } %>
+    </div>
+  </div>
+</div>
+
+<!-- VIDEO BOX ---------------------------------------------------------------->
+
+<% product_videos.forEach((video, index) => { %>
+
+  <div id="show-result-screen" class="video_box row">
+    <div class="thumbnail" data-toggle="modal" data-target="#video_box_<%=index%>">
+      <img src="<%=video.video_background_image.url%>" class="img_bg">
+      <img src="/images/play.png" class="img_play">
+    </div>
+    <div class="description">
+      <p><%=video.video_header_title%></p>
+      <a href="#" data-toggle="modal" data-target="#video_box_<%=index%>"><%=video.title%> <img src="/images/arrow_next_red.svg" class="arrow_next_icon"></a>
+    </div>
+  </div>
+
+  <div class="modal video_box_modal fade" id="video_box_<%=index%>" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+        <div class="modal-body">
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+          <h4 class="text-center"><%=video.video_header_title%></h4>
+          <p><%=video.video_description%></p>
+          <div class="youtube_video">
+            <%-video.youtube_embed_code%>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<% }); %>
+
+<!----------------------------------------------------------------------------->
+
+<div class="result_number" id="result_number">
+  <h4>
+      <%=products.length%> result(s)
+  </h4>
+  <% if(products.length == 0) { %>
+      <h5>
+        <a href="/about/contact-us">Contact us</a> for a customised solution
+      </h5>
+  <% } %>
+</div>
+
+<div class="row">
+  <div class="col-12 col-sm-3 filter_section">
+    <%- include('snippets/product_search_filter') %>
+    <%- include('products_filters'); %>
+  </div>
+
+  <div class="col-12 col-sm-9 products">
+    <div class="row d-block">
+    <% products.forEach(product => { product.css_class = 'col-sm-6'; %>
+      <%- include('snippets/product_box', product); %>
+    <% }) %>
+    </div>
+  </div>
+</div>
+
+<!-- /////////////////////////////////////////////////////////////////////// -->
+<div class="block-residential">
+  <%- include('blocks/b8'); %>
+  <%- include('blocks/b1'); %>
+  <%- include('blocks/b2'); %>
+</div>
+
+<div class="block-commercial d-none">
+
+  <div id="autodesk_section" class="row home_section">
+    <div class="col">
+      <h2 class="text-center"><%=_('autodesk_title')%></h2>
+      <p class="text-center"><%=_('autodesk_description')%></p>
+      <div class="text-center">
+        <a class="btn btn-rewards" target="_blank" href="<%=_('autodesk_button_url')%>"><%=_('autodesk_button_title')%></a>
+      </div>
+    </div>
+  </div>
+
+  <div id="case_studies_section" class="row home_section">
+    <div class="col">
+      <div class="col-12 col-md-3 float-right case_studies_image_box">
+        <img class="img-fluid d-block mx-auto case_studies_image" src="<%=case_studies_image.url%>" alt="" width="160">
+      </div>
+      <div class="col-12 col-md-4 float-left case_studies_description">
+        <h2 class="text-center text-sm-left"><%=_('case_studies_title')%></h2>
+        <p class="text-center text-sm-left"><%=_('case_studies_description')%></p>
+        <div class="text-center text-sm-left">
+          <a class="btn btn-primary" href="<%=_('case_studies_button_url')%>"><%=_('case_studies_button_text')%></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <%- include('blocks/b20'); %>
+</div>

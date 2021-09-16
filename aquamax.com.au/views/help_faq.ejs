@@ -1,0 +1,54 @@
+<div class="faq_page">
+
+  <div class="help_page_title text-center">
+    <h1><%=title%></h1>
+  </div>
+
+  <div id="accordion" class="accordion_rheem faq_filter_accordion" role="tablist">
+    <div class="card">
+      <div class="card-header" role="tab" id="heading-1">
+        <h5 class="mb-0">
+          <a data-toggle="collapse" href="#collapse-faq-filter" aria-expanded="false" aria-controls="collapse-1" class="collapsed">
+            Filter (<span id="filter_number" rel="<%=total%>"><%=total%></span> items) <span class="float-right"><i class="ri ri-plus-red"></i></span>
+          </a>
+        </h5>
+      </div>
+      <div id="collapse-faq-filter" class="collapse" role="tabpanel" aria-labelledby="heading-1" data-parent="#accordion" style="">
+        <div class="card-body features">
+
+          <div class="clear_all">
+            <a href="#">Clear All</a>
+          </div>
+
+          <div class="product_category">
+            <h5>Product Category</h5>
+
+            <label class="faq_filter_all">
+              <input type="checkbox" name="product_category" value="all" checked="checked"> All
+            </label>
+
+            <% for(var group_name in qa_groups) { %>
+            <label class="faq_filter_item">
+              <input type="checkbox" name="product_category" value="<%=group_name%>" checked="checked"> <%=group_name%>
+            </label>
+            <% } %>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="accordion2" class="accordion_rheem faq_accordion" role="tablist">
+  <% for(var group_name in qa_groups) { %>
+    <h2 class="group_name group_name_show text-center" rel="<%=group_name%>"><%=group_name%></h2>
+    <%- include('snippets/qa_list', {
+      list_name: group_name,
+      list: qa_groups[group_name]
+    }); %>
+  <% } %>
+  </div>
+
+</div>
+
+<%- include('blocks/b3'); %>

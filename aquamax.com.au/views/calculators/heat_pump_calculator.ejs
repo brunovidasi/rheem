@@ -1,0 +1,46 @@
+<div class="row blocks hp_calculator">
+  <div class="max-width-500 mx-auto rcc_calculator select_to_calculate_cost">
+
+    <input type="hidden" name="model_number" value="<%=model%>">
+
+    <div class="running_cost_cal_statedrb">
+      <p>Units in Parallel</p>
+      <%- include('snippets/dropdown_select_object', { options: calculator.units, class_name: 'units', placeholder: 'Please select' }) %>
+        <input type="hidden" name="units" value="">
+    </div>
+
+    <div class="running_cost_cal_statedrb">
+      <p><%=calculator.ambient_temperature%></p>
+      <%- include('snippets/dropdown_select_object', { options: calculator.temperature, class_name: 'temperature', placeholder: 'Please select' }) %>
+        <input type="hidden" name="temperature" value="">
+    </div>
+
+    <div class="running_cost_cal_statedrb">
+      <p>Required Temperature Rise</p>
+      <%- include('snippets/dropdown_select_object', { options: calculator.temperature_rise, class_name: 'temperature_rise', placeholder: 'Please select' }) %>
+        <input type="hidden" name="temperature_rise" value="">
+    </div>
+
+    <div class="validation">
+      All the fields are required
+    </div>
+
+    <div class="calculator_result">
+      <table class="table">
+        <tr>
+          <th>Output</th>
+          <th>Recovery</th>
+        </tr>
+        <tr>
+          <td><span class="output"></span></td>
+          <td><span class="recovery"></span></td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="text-center">
+      <button class="btn btn-primary estimate">CALCULATE</button>
+    </div>
+
+  </div>
+</div>

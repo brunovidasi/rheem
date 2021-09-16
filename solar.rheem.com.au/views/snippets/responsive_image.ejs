@@ -1,0 +1,11 @@
+<%
+var is_desktop = _common.useragent.isDesktop,
+  is_tablet = _common.useragent.isTablet,
+  src = is_desktop || is_tablet ? desktop_src : mobile_src;
+%>
+
+<div
+  class="<%=css_class%> responsive_src" style="background-image: url(<%=src%>);"
+  data-mobile-src="background-image: url(<%=mobile_src%>);" data-desktop-src="background-image: url(<%=desktop_src%>);"></div>
+
+  <div class="black_wash"></div>

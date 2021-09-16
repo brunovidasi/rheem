@@ -1,0 +1,49 @@
+<div class="row blocks hde_calculator">
+  <div class="max-width-500 mx-auto rcc_calculator select_to_calculate_cost">
+
+    <input type="hidden" name="model" value="<%=model%>">
+
+    <div class="running_cost_cal_statedrb">
+      <p>Units in Parallel</p>
+      <%- include('snippets/dropdown_select_object', { options: calculator.units, class_name: 'units', placeholder: 'Please select' }) %>
+        <input type="hidden" name="units" value="">
+    </div>
+
+    <div class="running_cost_cal_statedrb">
+      <p>Input (kW)</p>
+      <%- include('snippets/dropdown_select_object', { options: calculator.input, class_name: 'input', placeholder: 'Please select' }) %>
+        <input type="hidden" name="input" value="">
+    </div>
+
+    <div class="running_cost_cal_statedrb">
+      <p>Required Temperature Rise</p>
+      <%- include('snippets/dropdown_select_object', { options: calculator.temperature_rise, class_name: 'temperature_rise', placeholder: 'Please select' }) %>
+        <input type="hidden" name="temperature_rise" value="">
+    </div>
+
+    <div class="validation">
+      All the fields are required
+    </div>
+
+    <div class="calculator_result">
+      <table class="table">
+        <tr>
+          <th>Delivery</th>
+          <th>Recovery</th>
+          <th>1st Hour Delivery</th>
+        </tr>
+        <tr>
+          <td><span class="delivery"></span></td>
+          <td><span class="recovery"></span></td>
+          <td><span class="first_hour_delivery"></span></td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="text-center">
+      <button class="btn btn-primary estimate">CALCULATE</button>
+    </div>
+
+
+  </div>
+</div>

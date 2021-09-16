@@ -1,0 +1,38 @@
+<div class="row blocks hot_water_section">
+  <div class="col">
+    <h2 class="text-center"><%=hot_water.title%></h2>
+    <p class="text-center"><%=hot_water.subtitle%></p>
+    <div class="text-center">
+      <a class="btn btn-red" href="<%=hot_water.button_url%>"><%=hot_water.button_text%></a>
+    </div>
+  </div>
+</div>
+
+<%- include('blocks/b1'); %>
+
+<hr />
+
+<div class="row collapse_section">
+  <div class="col accordion_rheem">
+    <h2 class="text-center">Top Five Troubleshooting Topics</h2>
+
+    <br>
+
+    <%- include('snippets/qa_list', {
+      list_name: 'product_troubleshooting',
+      list: troubleshooting
+    }); %>
+
+    <br>
+
+    <div class="text-center">
+      <a href="/help/troubleshooting" class="btn btn-primary">SEE ALL TROUBLESHOOTING</a>
+    </div>
+
+  </div>
+</div>
+
+
+<%- include('blocks/b3'); %>
+
+<%- include('snippets/guides', { title: 'Owner\'s', simple_product_tree: simple_product_tree }); %>

@@ -1,0 +1,23 @@
+<div class="row brochure">
+  <div class="col">
+
+    <% if(typeof brochure_image !== 'undefined') { %>
+    <div class="">
+      <img class="img-fluid d-block mx-auto brochure_image" src="<%=brochure_image.url%>" alt="">
+    </div>
+    <% } %>
+
+    <p class="text-center brochure_description"><%=(typeof title !== 'undefined') ? title : ''%></p>
+
+    <p class="text-center brochure_subtitle"><%=(typeof brochure_revised !== 'undefined') ? brochure_revised : ''%></p>
+
+    <% if(typeof brochure_file !== 'undefined') { %>
+    <p class="text-center">
+      <a href="<%=brochure_file.url%>" target="_blank" class="help_link">
+        <i class="ri-mini ri-pdf"></i> download pdf
+      </a>
+    </p>
+    <% } %>
+
+  </div>
+</div>

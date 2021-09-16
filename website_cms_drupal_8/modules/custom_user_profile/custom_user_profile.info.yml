@@ -1,0 +1,5 @@
+name: Custom user profile
+description: Custom user profile
+package: Custom
+type: module
+core: 8.x

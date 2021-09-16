@@ -1,0 +1,304 @@
+<script>
+var how_to_buy_map_config = '<%-JSON.stringify(map_config)%>';
+// var all_stockists_old = '<%-JSON.stringify(all_stockists)%>';
+</script>
+
+<div id="about_main_section" class="home_section">
+  <div class="row for_plumbers_image no-gutters header_container">
+    <%- include('snippets/responsive_image', {
+      css_class: 'about_image',
+      mobile_src: aq_where_to_buy_image_mobi.url,
+      desktop_src: aq_where_to_buy_image.url
+    }); %>
+
+    <h2 class="col text-center text_image"><%=title%></h2>
+  </div>
+</div>
+
+<div class="wtb_section">
+
+  <div class="row wtb_section_1">
+    <div class="col">
+      <h2 class=""><%=_('aq_where_to_buy_title')%></h2>
+      <%-aq_where_to_buy_descriptio%>
+    </div>
+  </div>
+
+</div>
+
+<div class="wtb_section_gray" id="box_map">
+  <div class="wtb_section">
+
+  <div class="row map_finder">
+
+    <div class="map_box">
+      <div class="address">
+        <h5>Find an AquaMAX stockist near you</h5>
+
+        <div class="search_box">
+          <input type="text" class="form-control" name="address" placeholder="Search by suburb or postcode" />
+          <button class="btn btn-primary d-none" onclick="get_locations">Search</button>
+        </div>
+
+        <div class="">
+          <div href="#" class="use_current_location"><img src="/images/gps.svg" />Use my current location</div>
+        </div>
+      </div>
+
+
+      <!-- <div class="locate">
+        <a href="#" class="locate_me" onclick="get_my_location()"><i class="ri ri-aim"></i> Locate me</a>
+      </div> -->
+    </div>
+
+  </div>
+
+  </div>
+</div>
+
+  <div class="row map_box box_map" >
+
+    <div class="col-12 col-md-6 float-right map collapse show">
+      <div id="map" class="row"></div>
+    </div>
+
+    <div class="col-12 d-block d-md-none hide_map">
+      <p>HIDE MAP</p>
+    </div>
+
+    <div class="col-12 mp_title">
+      <h2>Aquamax stockists</h2>
+      <p>We recommend calling ahead to make sure your preferred store has stock available.</p>
+    </div>
+
+    <div class="col-12 col-md-6 results">
+
+      <% all_stockists.forEach((stockist, index, array) => { %>
+        <% if(stockist.state == "NSW") { %>
+          <div class="stockist_item stockist_item_<%=index%> state_<%=stockist.state%>">
+            <h3><%=stockist.dealer%></h3>
+            <p><%=stockist.address%>, <%=stockist.suburb%> <%=stockist.state%> <%=stockist.postcode%></p>
+            <p><a href="tel:<%=stockist.phone%>"><%=stockist.phone%></a></p>
+          </div>
+        <% } %>
+      <% }) %>
+
+    </div>
+
+  </div>
+
+<button class="hidden_button d-none"></button>
+<div class="wtb_section d-none">
+
+  <div class="all_stockists">
+
+    <h2>All stockists</h2>
+
+    <nav class="d-none d-md-block">
+      <div class="nav nav-tabs" id="nav-tab" role="tablist">
+        <a class="nav-item nav-link" rel="act" id="nav-act-tab" data-toggle="tab" href="#nav-act" role="tab" aria-controls="nav-act" aria-selected="false">ACT</a>
+        <a class="nav-item nav-link active" rel="nsw" id="nav-nsw-tab" data-toggle="tab" href="#nav-nsw" role="tab" aria-controls="nav-nsw" aria-selected="true">NSW</a>
+        <a class="nav-item nav-link" rel="nt" id="nav-nt-tab" data-toggle="tab" href="#nav-nt" role="tab" aria-controls="nav-nt" aria-selected="false">NT</a>
+        <a class="nav-item nav-link" rel="qld" id="nav-qld-tab" data-toggle="tab" href="#nav-qld" role="tab" aria-controls="nav-qld" aria-selected="false">QLD</a>
+        <a class="nav-item nav-link" rel="sa" id="nav-sa-tab" data-toggle="tab" href="#nav-sa" role="tab" aria-controls="nav-sa" aria-selected="false">SA</a>
+        <a class="nav-item nav-link" rel="tas" id="nav-tas-tab" data-toggle="tab" href="#nav-tas" role="tab" aria-controls="nav-tas" aria-selected="false">TAS</a>
+        <a class="nav-item nav-link" rel="vic" id="nav-vic-tab" data-toggle="tab" href="#nav-vic" role="tab" aria-controls="nav-vic" aria-selected="false">VIC</a>
+        <a class="nav-item nav-link" rel="wa" id="nav-wa-tab" data-toggle="tab" href="#nav-wa" role="tab" aria-controls="nav-wa" aria-selected="false">WA</a>
+      </div>
+    </nav>
+
+    <div class="select_dropdown_box form-group variable d-md-none" data-field="state">
+      <div class="dropdown form-group state">
+        <a class="dropdown_select form-control dropdown-toggle" href="#" role="button" id="dropdown_state" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          State
+        </a>
+        <div class="dropdown-menu dropdown-menu-select" aria-labelledby="dropdown_state">
+
+          <a class="dropdown-item" id="nav-act-dp" rel="act">ACT</a>
+          <a class="dropdown-item" id="nav-nsw-dp" rel="nsw" selected="selected">NSW</a>
+          <a class="dropdown-item" id="nav-nt-dp" rel="nt">NT</a>
+          <a class="dropdown-item" id="nav-qld-dp" rel="qld">QLD</a>
+          <a class="dropdown-item" id="nav-sa-dp" rel="sa">SA</a>
+          <a class="dropdown-item" id="nav-tas-dp" rel="tas">TAS</a>
+          <a class="dropdown-item" id="nav-vic-dp" rel="vic">VIC</a>
+          <a class="dropdown-item" id="nav-wa-dp" rel="wa">WA</a>
+
+        </div>
+      </div>
+
+      <input type="hidden" placeholder="* State" name="state" value="nsw" >
+      <div class="invalid-feedback"></div>
+    </div>
+
+
+
+
+    <div class="tab-content" id="nav-tabContent">
+
+      <div class="tab-pane fade" id="nav-act" role="tabpanel" aria-labelledby="nav-act-tab">
+
+        <div class="row">
+          <% all_stockists.forEach((stockist, index, array) => { %>
+            <% if(stockist.state == "ACT") { %>
+              <div class="col-12 col-md-6 stockist_item stockist_item_<%=index%> state_<%=stockist.state%>">
+                <h3><%=stockist.dealer%></h3>
+                <p><%=stockist.address%>, <%=stockist.suburb%> <%=stockist.state%> <%=stockist.postcode%></p>
+                <p><a href="tel:<%=stockist.phone%>"><%=stockist.phone%></a></p>
+                <!--<% stockist.emails.forEach((email) => { %>
+                  <p><a href="mailto:<%=email%>"><%=email%></a></p>
+                <% }) %>
+                <p><a href="tel:<%=stockist.phone%>" class="btn btn-primary">Call now</a></p>-->
+              </div>
+            <% } %>
+          <% }) %>
+        </div>
+
+      </div>
+
+      <div class="tab-pane fade show active" id="nav-nsw" role="tabpanel" aria-labelledby="nav-nsw-tab">
+
+        <div class="row">
+          <% all_stockists.forEach((stockist, index, array) => { %>
+            <% if(stockist.state == "NSW") { %>
+              <div class="col-12 col-md-6 stockist_item stockist_item_<%=index%> state_<%=stockist.state%>">
+                <h3><%=stockist.dealer%></h3>
+                <p><%=stockist.address%>, <%=stockist.suburb%> <%=stockist.state%> <%=stockist.postcode%></p>
+                <p><a href="tel:<%=stockist.phone%>"><%=stockist.phone%></a></p>
+                <!--<% stockist.emails.forEach((email) => { %>
+                  <p><a href="mailto:<%=email%>"><%=email%></a></p>
+                <% }) %>
+                <p><a href="tel:<%=stockist.phone%>" class="btn btn-primary">Call now</a></p>-->
+              </div>
+            <% } %>
+          <% }) %>
+        </div>
+
+      </div>
+
+      <div class="tab-pane fade" id="nav-nt" role="tabpanel" aria-labelledby="nav-nt-tab">
+
+        <div class="row">
+          <% all_stockists.forEach((stockist, index, array) => { %>
+            <% if(stockist.state == "NT") { %>
+              <div class="col-12 col-md-6 stockist_item stockist_item_<%=index%> state_<%=stockist.state%>">
+                <h3><%=stockist.dealer%></h3>
+                <p><%=stockist.address%>, <%=stockist.suburb%> <%=stockist.state%> <%=stockist.postcode%></p>
+                <p><a href="tel:<%=stockist.phone%>"><%=stockist.phone%></a></p>
+                <!--<% stockist.emails.forEach((email) => { %>
+                  <p><a href="mailto:<%=email%>"><%=email%></a></p>
+                <% }) %>
+                <p><a href="tel:<%=stockist.phone%>" class="btn btn-primary">Call now</a></p>-->
+              </div>
+            <% } %>
+          <% }) %>
+        </div>
+
+      </div>
+
+      <div class="tab-pane fade" id="nav-qld" role="tabpanel" aria-labelledby="nav-qld-tab">
+
+        <div class="row">
+          <% all_stockists.forEach((stockist, index, array) => { %>
+            <% if(stockist.state == "QLD") { %>
+              <div class="col-12 col-md-6 stockist_item stockist_item_<%=index%> state_<%=stockist.state%>">
+                <h3><%=stockist.dealer%></h3>
+                <p><%=stockist.address%>, <%=stockist.suburb%> <%=stockist.state%> <%=stockist.postcode%></p>
+                <p><a href="tel:<%=stockist.phone%>"><%=stockist.phone%></a></p>
+                <!--<% stockist.emails.forEach((email) => { %>
+                  <p><a href="mailto:<%=email%>"><%=email%></a></p>
+                <% }) %>
+                <p><a href="tel:<%=stockist.phone%>" class="btn btn-primary">Call now</a></p>-->
+              </div>
+            <% } %>
+          <% }) %>
+        </div>
+
+      </div>
+
+      <div class="tab-pane fade" id="nav-sa" role="tabpanel" aria-labelledby="nav-sa-tab">
+
+        <div class="row">
+          <% all_stockists.forEach((stockist, index, array) => { %>
+            <% if(stockist.state == "SA") { %>
+              <div class="col-12 col-md-6 stockist_item stockist_item_<%=index%> state_<%=stockist.state%>">
+                <h3><%=stockist.dealer%></h3>
+                <p><%=stockist.address%>, <%=stockist.suburb%> <%=stockist.state%> <%=stockist.postcode%></p>
+                <p><a href="tel:<%=stockist.phone%>"><%=stockist.phone%></a></p>
+                <!--<% stockist.emails.forEach((email) => { %>
+                  <p><a href="mailto:<%=email%>"><%=email%></a></p>
+                <% }) %>
+                <p><a href="tel:<%=stockist.phone%>" class="btn btn-primary">Call now</a></p>-->
+              </div>
+            <% } %>
+          <% }) %>
+        </div>
+
+      </div>
+
+      <div class="tab-pane fade" id="nav-tas" role="tabpanel" aria-labelledby="nav-tas-tab">
+
+        <div class="row">
+          <% all_stockists.forEach((stockist, index, array) => { %>
+            <% if(stockist.state == "TAS") { %>
+              <div class="col-12 col-md-6 stockist_item stockist_item_<%=index%> state_<%=stockist.state%>">
+                <h3><%=stockist.dealer%></h3>
+                <p><%=stockist.address%>, <%=stockist.suburb%> <%=stockist.state%> <%=stockist.postcode%></p>
+                <p><a href="tel:<%=stockist.phone%>"><%=stockist.phone%></a></p>
+                <!--<% stockist.emails.forEach((email) => { %>
+                  <p><a href="mailto:<%=email%>"><%=email%></a></p>
+                <% }) %>
+                <p><a href="tel:<%=stockist.phone%>" class="btn btn-primary">Call now</a></p>-->
+              </div>
+            <% } %>
+          <% }) %>
+        </div>
+
+      </div>
+
+      <div class="tab-pane fade" id="nav-vic" role="tabpanel" aria-labelledby="nav-vic-tab">
+
+        <div class="row">
+          <% all_stockists.forEach((stockist, index, array) => { %>
+            <% if(stockist.state == "VIC") { %>
+              <div class="col-12 col-md-6 stockist_item stockist_item_<%=index%> state_<%=stockist.state%>">
+                <h3><%=stockist.dealer%></h3>
+                <p><%=stockist.address%>, <%=stockist.suburb%> <%=stockist.state%> <%=stockist.postcode%></p>
+                <p><a href="tel:<%=stockist.phone%>"><%=stockist.phone%></a></p>
+                <!--<% stockist.emails.forEach((email) => { %>
+                  <p><a href="mailto:<%=email%>"><%=email%></a></p>
+                <% }) %>
+                <p><a href="tel:<%=stockist.phone%>" class="btn btn-primary">Call now</a></p>-->
+              </div>
+            <% } %>
+          <% }) %>
+        </div>
+
+      </div>
+
+      <div class="tab-pane fade" id="nav-wa" role="tabpanel" aria-labelledby="nav-wa-tab">
+
+        <div class="row">
+          <% all_stockists.forEach((stockist, index, array) => { %>
+            <% if(stockist.state == "WA") { %>
+              <div class="col-12 col-md-6 stockist_item stockist_item_<%=index%> state_<%=stockist.state%>">
+                <h3><%=stockist.dealer%></h3>
+                <p><%=stockist.address%>, <%=stockist.suburb%> <%=stockist.state%> <%=stockist.postcode%></p>
+                <p><a href="tel:<%=stockist.phone%>"><%=stockist.phone%></a></p>
+                <!--<% stockist.emails.forEach((email) => { %>
+                  <p><a href="mailto:<%=email%>"><%=email%></a></p>
+                <% }) %>
+                <p><a href="tel:<%=stockist.phone%>" class="btn btn-primary">Call now</a></p>-->
+              </div>
+            <% } %>
+          <% }) %>
+        </div>
+
+      </div>
+
+    </div>
+
+
+
+  </div>
+
+</div>

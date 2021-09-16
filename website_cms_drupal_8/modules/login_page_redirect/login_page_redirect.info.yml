@@ -1,0 +1,6 @@
+name: After Login Redirect
+description: Module to redirect users based on roles to different pages after login (build by Saif)
+package: Custom
+type: module
+version: 1.0
+core: 8.x

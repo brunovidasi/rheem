@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="26px" height="18px" viewBox="0 0 26 18" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>Design/Icons/Nav/Quote</title>
+    <g id="Symbols" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="Designs/Desktop/Nav" transform="translate(-1007.000000, -106.000000)" stroke="#FFFFFF">
+            <g id="QUOTE-BTN" transform="translate(991.000000, 91.000000)">
+                <g id="Quote-Icon-white" transform="translate(17.000000, 16.000000)">
+                    <path d="M20.170566,0 C21.2064151,0 22,0.738 22,1.64858824 L22,12 L2,12 L2,1.64858824 C2,0.706588235 2.62528302,0 3.66150943,0 L20.170566,0 Z" id="Stroke-3" stroke-width="2"></path>
+                    <path d="M24,12 L0,12 L0,12.4955 C0,14.423 1.24091803,16 2.75763934,16 L21.5063607,16 C22.8838033,16 24,14.5815 24,12.831 L24,12 Z" id="Stroke-7" stroke-width="2"></path>
+                    <line x1="14" y1="13.5" x2="10" y2="13.5" id="Line" stroke-linecap="square"></line>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

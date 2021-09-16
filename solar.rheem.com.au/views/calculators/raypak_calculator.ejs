@@ -1,0 +1,50 @@
+<div class="row blocks ray_calculator">
+  <div class="max-width-500 mx-auto rcc_calculator select_to_calculate_cost">
+
+    <input type="hidden" name="model" value="<%=model%>">
+
+    <div class="running_cost_cal_statedrb">
+      <p>Units in Parallel</p>
+      <%- include('snippets/dropdown_select_object', { options: calculator.units, class_name: 'units', placeholder: 'Please select' }) %>
+        <input type="hidden" name="units" value="">
+    </div>
+
+    <div class="running_cost_cal_statedrb">
+      <p>Gas Type</p>
+      <%- include('snippets/dropdown_select', { options: calculator.gas_type, class_name: 'gas_type', placeholder: 'Please select' }) %>
+        <input type="hidden" name="gas_type" value="">
+    </div>
+
+    <div class="running_cost_cal_statedrb">
+      <p>Required Temperature Rise</p>
+      <%- include('snippets/dropdown_select_object', { options: calculator.temperature_rise, class_name: 'temperature_rise', placeholder: 'Please select' }) %>
+        <input type="hidden" name="temperature_rise" value="">
+    </div>
+
+    <div class="validation">
+      All the fields are required
+    </div>
+
+    <div class="calculator_result">
+      <table class="table">
+        <tr>
+          <th>Hourly Thermal Input</th>
+          <th>Output</th>
+          <th>Recovery</th>
+        </tr>
+        <tr>
+          <td><span class="hourly_thermal_input"></span></td>
+          <td><span class="output"></span></td>
+          <td><span class="max_hourly_recovery"></span> </td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="text-center">
+      <button class="btn btn-primary estimate">CALCULATE</button>
+    </div>
+
+
+
+  </div>
+</div>

@@ -1,0 +1,89 @@
+<div class="get_in_touch">
+
+  <div class="title">
+    <h1>Get in touch</h1>
+  </div>
+
+  <div class="items row">
+
+    <div class="item item1 col-md-4 col-12">
+
+      <p class="image"><img src="/images/phone-footer.svg" /></p>
+      <p class="title"><a class="phone_link number dynamic-rheem.number" href="#"></a></p>
+      <p class="info">For a free in-home consultation</p>
+
+    </div>
+
+    <div class="item item2 col-md-4 col-12">
+
+      <p class="image"><img src="/images/quote-footer.svg" /></p>
+      <p class="title"><a href="/request-a-quote">Online quote</a></p>
+      <p class="info">Request an online quote</p>
+
+    </div>
+
+    <div class="item item3 col-md-4 col-12">
+
+      <p class="image"><img src="/images/buy-footer.svg" /></p>
+      <p class="title"><a href="/where-to-buy">Where to buy</a></p>
+      <p class="info">Find your local Rheem stockist</p>
+
+    </div>
+
+  </div>
+
+</div>
+
+<div id="footer" class="clearfix">
+
+  <div class="banner_brand">
+
+    <div class="row1 row">
+      <div class="float-md-left menu_links_copyright">
+        <div class="float-md-left copyright">
+          <div class="col">Visit <a href="https://rheem.com.au/">Rheem.com.au</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row2 row">
+
+      <div class="float-md-left menu_links_copyright">
+
+        <div class="float-md-left menu_links">
+          <nav class="nav flex-row flex-md-row">
+            <span class="nav-link nav_copy"><%=_common.copyright%></span>
+            <% _common.menus.solarfooter.forEach(link => { %>
+             <span class="vertical_bar">|</span> <a class="nav-link" href="<%=link.path.replace('/index.php', '')%>"><%=link.label%></a>
+            <% }); %>
+          </nav>
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="row3">
+
+      <div class="row menu_links_copyright menu_last">
+
+        <div class="float-md-left">
+          <img src="/images/logo.svg" />
+        </div>
+
+        <div class="float-md-right">
+          <p>Rheem Head Office</p>
+          <a class="footer_address" target="_blanket" href="https://www.google.com/maps/place/Rheem+Hot+Water+Systems/@-33.8153112,151.0274177,17z/data=!4m13!1m7!3m6!1s0x6b12a36c2a139eb5:0x13b07a81b077e21a!2s1+Alan+St,+Rydalmere+NSW+2116!3b1!8m2!3d-33.8153112!4d151.0296117!3m4!1s0x6b12a36c299b35d5:0x36ad6fd8ea846129!8m2!3d-33.8155476!4d151.0290487">
+            1 Alan Street, <br />Rydalmere NSW 2116</a>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+  <!-- sitemap (desktop only) -->
+  <!-- <%- include('navigation/sitemap'); %> -->

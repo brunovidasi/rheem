@@ -1,0 +1,32 @@
+<script>var simple_product_tree = '{}'</script>
+
+<% if(typeof aq_gp_background_mobile !== 'undefined' && typeof aq_gp_background_image !== 'undefined') { %>
+<div id="about_main_section" class="home_section">
+  <div class="row for_plumbers_image no-gutters header_container">
+    <%- include('snippets/responsive_image', {
+      css_class: 'about_image',
+      mobile_src: aq_gp_background_mobile.url,
+      desktop_src: aq_gp_background_image.url
+    }); %>
+
+    <h2 class="col text-center text_image"><%=title%></h2>
+  </div>
+</div>
+<% } %>
+
+<div class="generic_page">
+
+  <div class="html_generic">
+
+    <% if(typeof aq_gp_background_mobile !== 'undefined' && typeof aq_gp_background_image !== 'undefined') { %>
+    <% } else { %>
+    <div class="generic_page_title text-center">
+      <h1><%=title%></h1>
+    </div>
+    <% } %>
+
+    <%- body %>
+
+  </div>
+
+</div>

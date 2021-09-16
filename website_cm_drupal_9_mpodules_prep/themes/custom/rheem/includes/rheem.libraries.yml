@@ -1,0 +1,16 @@
+global-css:
+  css:
+    theme:
+      css/bootstrap.min.css: {}
+      css/bundle.css: {}
+      css/style.css: {}
+
+global-js:
+    header: true
+    js:
+        js/xaj3mgp.js: {}
+        js/main.js: {}
+        js/bootstrap.min.js: {}
+
+    dependencies:
+     - core/jquery

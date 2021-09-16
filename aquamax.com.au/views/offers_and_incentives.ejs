@@ -1,0 +1,44 @@
+<div id="about_main_section" class="home_section">
+  <div class="row for_plumbers_image no-gutters header_container">
+    <%- include('snippets/responsive_image', {
+      css_class: 'about_image',
+      mobile_src: rs_offers_background_mobil.url,
+      desktop_src: rs_offers_background_image.url
+    }); %>
+
+    <h2 class="col text-center text_image"><%=title%></h2>
+  </div>
+</div>
+
+<div class="offers_section">
+
+    <% offers.forEach((offer, index) => { %>
+
+      <div class="load-item outside item-outside-<%=index%>">
+        <div class="home_section product_t1_section item item-<%=index%>">
+          <div class="">
+
+            <div class="col-12 col-md-6 image">
+              <a href="/offers-and-incentives/<%=offer.slug%>">
+                <img class="img-fluid d-block mx-auto" src="<%=offer.rs_offers_image.url%>">
+              </a>
+            </div>
+
+            <div class="col-12 col-md-6 description">
+              <a href="/offers-and-incentives/<%=offer.slug%>">
+                <h2 class="text-left text-sm-left title"><%=offer.title%></h2>
+              </a>
+              <p class="text-left text-sm-left date date-timestamp"><%=offer.created%></p>
+              <p class="text-left text-sm-left text"><%-offer.summary%></p>
+              <div class=" text-sm-left">
+                <a class="btn btn-primary" href="/offers-and-incentives/<%=offer.slug%>">Find out more</a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    <% }) %>
+
+</div>

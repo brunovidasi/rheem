@@ -1,0 +1,48 @@
+<div class="box_product col-12 <%=(typeof css_class !== 'undefined') ? css_class : ''%>" id="<%=(typeof id !== 'undefined') ? id : ''%>">
+  <div class="card mb-3">
+    <div class="card-body row">
+
+      <div class="image col-12">
+        <img src="<%=(typeof photo !== 'undefined') ? photo.file.url : ''%>" height="200" />
+      </div>
+
+      <div class="row box_content">
+
+        <!-- <div class="border_top"></div> -->
+
+        <div class="col-12">
+
+          <div class="product_details">
+
+            <h4 class="card-title">
+              <a href="<%=(typeof path !== 'undefined') ? path : ''%>"><%=(typeof title !== 'undefined') ? title : ''%></a>
+            </h4>
+
+            <h5 class="model"><%=(typeof model !== 'undefined') ? model : ''%></h5>
+
+            <div class="short_description">
+            <% if(typeof list_description !== 'undefined') { %>
+              <ul>
+                <% list_description.forEach(description => { %>
+                  <li><%=(typeof description !== 'undefined') ? description : ''%></li>
+                <% }) %>
+              </ul>
+            <% } %>
+            </div>
+
+          </div>
+
+
+          <div class="learn_more">
+            <a class="btn btn-primary" href="<%=(typeof path !== 'undefined') ? path : ''%>">Learn more</a>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+  </div>
+</div>

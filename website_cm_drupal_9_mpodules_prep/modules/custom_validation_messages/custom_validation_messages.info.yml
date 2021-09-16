@@ -1,0 +1,6 @@
+name: Custom Module to change validation messages
+description: Module to alter validation messages
+package: Custom
+type: module
+# core: 8.x
+core_version_requirement: ^8.8 || ^9

@@ -1,0 +1,235 @@
+.ri, .ri-mini, .ri-mini-2 {
+  background-image: url('../images/icons.svg');
+  background-repeat: no-repeat;
+  display: inline-block;
+  text-rendering: auto;
+  -webkit-font-smoothing: antialiased;
+}
+
+.ri {
+  background-size: 94px;
+
+  &.ri-aim {
+      background-position: 0 0;
+      width: 12px;
+      height: 12px;
+  }
+  &.ri-arrow-back-black {
+      background-position: 0 -12px;
+      width: 10px;
+      height: 15px;
+  }
+  &.ri-arrow-back {
+      background-position: 0 -27px;
+      width: 11px;
+      height: 16px;
+  }
+  &.ri-arrow-down {
+      background-position: 0 -43px;
+      width: 14px;
+      height: 9px;
+  }
+  &.ri-arrow-next-white {
+      background-position: 0 -52px;
+      width: 12px;
+      height: 18px;
+  }
+  &.ri-arrow-next {
+      background-position: 0 -70px;
+      width: 11px;
+      height: 15px;
+  }
+  &.ri-arrow-up {
+      background-position: 0 -86px;
+      width: 14px;
+      height: 9px;
+  }
+  &.ri-burger {
+      background-position: 0 -95px;
+      width: 20px;
+      height: 16px;
+  }
+  &.ri-circle-stars-2 {
+      background-position: 0 -111px;
+      width: 49px;
+      height: 50px;
+  }
+  &.ri-circle-stars {
+      background-position: 0 -161px;
+      width: 55px;
+      height: 57px;
+  }
+  &.ri-doc {
+      background-position: 0 -219px;
+      width: 40px;
+      height: 53px;
+  }
+  &.ri-droplets-2 {
+      background-position: 0 -272px;
+      width: 76px;
+      height: 40px;
+  }
+  &.ri-droplets {
+      background-position: 0 -312px;
+      width: 74px;
+      height: 42px;
+  }
+  &.ri-dwg {
+      background-position: 0 -354px;
+      width: 40px;
+      height: 53px;
+  }
+  &.ri-face {
+      background-position: 0 -407px;
+      width: 94px;
+      height: 94px;
+  }
+  &.ri-facebook {
+      background-position: 0 -501px;
+      width: 20px;
+      height: 21px;
+  }
+  &.ri-img {
+      background-position: 0 -522px;
+      width: 40px;
+      height: 53px;
+  }
+  &.ri-information {
+      background-position: 0 -575px;
+      width: 15px;
+      height: 15px;
+  }
+  &.ri-interrogation {
+      background-position: 0 -590px;
+      width: 14px;
+      height: 24px;
+  }
+  &.ri-linkedin {
+      background-position: 0 -614px;
+      width: 20px;
+      height: 20px;
+  }
+  &.ri-lock-black {
+      background-position: 0 -634px;
+      width: 19px;
+      height: 22px;
+  }
+  &.ri-lock-red {
+      background-position: 0 -656px;
+      width: 19px;
+      height: 22px;
+  }
+  &.ri-map-pointer {
+      background-position: 0 -678px;
+      width: 28px;
+      height: 42px;
+  }
+  &.ri-minus-red {
+      background-position: 0 -720px;
+      width: 14px;
+      height: 14px;
+  }
+  &.ri-minus-white {
+      background-position: 0 -728px;
+      width: 14px;
+      height: 2px;
+  }
+  &.ri-pdf {
+      background-position: 0 -736px;
+      width: 40px;
+      height: 53px;
+  }
+  &.ri-peeps-2 {
+      background-position: 0 -789px;
+      width: 34px;
+      height: 47px;
+  }
+  &.ri-peeps {
+      background-position: 0 -836px;
+      width: 70px;
+      height: 40px;
+  }
+  &.ri-phone-white {
+      background-position: 0 -876px;
+      width: 14px;
+      height: 14px;
+  }
+  &.ri-phone {
+      background-position: 0 -890px;
+      width: 16px;
+      height: 16px;
+  }
+  &.ri-plus-red {
+      background-position: 0 -906px;
+      width: 14px;
+      height: 14px;
+  }
+  &.ri-plus-white {
+      background-position: 0 -920px;
+      width: 14px;
+      height: 14px;
+  }
+  &.ri-ppt {
+      background-position: 0 -934px;
+      width: 40px;
+      height: 53px;
+  }
+  &.ri-search {
+      background-position: 0 -987px;
+      width: 15px;
+      height: 15px;
+  }
+  &.ri-tick {
+      background-position: 0 -1002px;
+      width: 9px;
+      height: 8px;
+  }
+  &.ri-x-black {
+      background-position: 0 -1010px;
+      width: 12px;
+      height: 12px;
+  }
+  &.ri-x {
+      background-position: 0 -1022px;
+      width: 12px;
+      height: 12px;
+  }
+  &.ri-xls {
+      background-position: 0 -1034px;
+      width: 40px;
+      height: 53px;
+  }
+}
+
+.ri-mini {
+  background-size: 47px;
+
+  &.ri-pdf {
+      background-size: 30px;
+      background-position: 0 -234px;
+      width: 14px;
+      height: 18px;
+  }
+  &.ri-png {
+      background-size: 47px;
+      background-position: 0 -261px;
+      width: 20px;
+      height: 26.5px;
+  }
+}
+.ri-mini-2 {
+  background-size: 47px;
+
+  &.ri-pdf {
+      background-size: 30px;
+      background-position: 0 -234px;
+      width: 14px;
+      height: 18px;
+  }
+  &.ri-png {
+    background-size: 32px;
+    background-position: 0px -178px;
+    width: 14px;
+    height: 18px;
+  }
+}

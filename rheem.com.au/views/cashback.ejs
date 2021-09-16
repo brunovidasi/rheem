@@ -1,0 +1,221 @@
+<div id="contact-main-title" class="row">
+  <div class="col">
+    <h2 class="text-center"><%=title%></h2>
+  </div>
+</div>
+
+<div class="contact-section col-lg-9 cashback-form-wrapper-2">
+    <div class="col">
+        <p class="text-center"><%=article.form_details%></p>
+    </div>
+</div>
+
+<% if(typeof article.forms_banner_image !== 'undefined') { %>
+ <div class="row forms_banner_image">
+   <img width="100%" src='<%=article.forms_banner_image.url%>' title="<%=title%>">
+ </div>
+<% } %>
+
+<div class="col-md-7 cashback_page cashback-form-wrapper">
+
+    <!-- Cashback form fields -->
+    <form action="" method="post" enctype="multipart/form-data" id="cashback_form">
+
+         <p> Customer details </p>
+         <!-- Title -->
+        <div class="row">
+            <div class="form-group col-sm-12 pull-left" data-field="title">
+                <input type="text" name="title" class="form-control" placeholder=" Title" value="" data-validation="">
+            </div>
+
+            <!-- <div class="form-group col-sm-12 pull-right" data-field="title"></div> -->
+
+            <!-- First name -->
+            <div class="form-group col-sm-12 pull-left" data-field="first_name">
+                <input type="text" name="first_name" class="form-control" placeholder="* First name" value="" data-validation="required">
+                <div class="invalid-feedback"></div>
+            </div>
+
+             <!-- Last name -->
+          <div class="form-group col-sm-12 pull-right" data-field="last_name">
+            <input type="text" name="last_name" class="form-control" placeholder="* Last name" value="" data-validation="required">
+            <div class="invalid-feedback"></div>
+          </div>
+
+        <!-- Email -->
+            <div class="form-group col-sm-12 pull-left" data-field="email">
+                <input type="text" name="email" class="form-control" placeholder="* Email" value="" data-validation="required email">
+                <div class="invalid-feedback"></div>
+            </div>
+
+            <!-- Phone -->
+            <div class="form-group col-sm-12 pull-right" data-field="phone">
+                <input type="text" name="phone" class="form-control" placeholder="* Phone (include area code)" value="" data-validation="required phone">
+                <div class="invalid-feedback"></div>
+            </div>
+
+            <!-- Address -->
+            <div class="form-group col-sm-12 pull-left" data-field="address">
+                <input type="text" name="address" class="form-control address_input" placeholder="Address" value="" data-validation="">
+                <div class="invalid-feedback"></div>
+            </div>
+
+             <!-- Suburb -->
+          <div class="form-group variable col-sm-12 pull-right" data-field="suburb">
+            <input type="text" name="suburb" class="form-control" placeholder="* Suburb" value="" data-validation="required">
+            <div class="invalid-feedback"></div>
+          </div>
+
+            <!-- Postcode -->
+          <div class="form-group variable col-sm-12 pull-left" data-field="postcode">
+            <input type="text" name="postcode" class="form-control" placeholder="* Postcode" value="" data-validation="required postcode">
+            <div class="invalid-feedback"></div>
+          </div>
+
+            <!-- State -->
+          <div class="select_dropdown_box form-group variable col-sm-12 pull-right" data-field="state" style="z-index: 16;">
+            <%- include('snippets/dropdown_select', { options: states, class_name: 'state', placeholder: '* State' }) %>
+            <input type="hidden" placeholder="* State" name="state" value="" data-validation="required">
+            <div class="invalid-feedback"></div>
+          </div>
+
+          <!-- Installation Address -->
+         <div class="form-group col-sm-12 pull-left" data-field="installation_address_checked">
+              <input id="checkBox" name="installation_address_checked" type="checkbox" data-validation=""> Installation address same as mailing address
+              <div class="invalid-feedback"></div>
+         </div>
+
+
+         <!-- Address -->
+         <div class="form-group col-sm-12 pull-left instalation_address" data-field="installation_address">
+             <input type="text" name="installation_address" class="form-control installation_address_input" placeholder="Installation Address" value="" data-validation="">
+             <div class="invalid-feedback"></div>
+         </div>
+
+          <!-- Suburb -->
+       <div class="form-group variable col-sm-12 pull-right instalation_address" data-field="installation_suburb">
+         <input type="text" name="installation_suburb" class="form-control" placeholder=" Suburb" value="" data-validation="">
+         <div class="invalid-feedback"></div>
+       </div>
+
+         <!-- Postcode -->
+       <div class="form-group variable col-sm-12 pull-left instalation_address" data-field="installation_postcode">
+         <input type="text" name="installation_postcode" class="form-control" placeholder=" Postcode" value="" data-validation="">
+         <div class="invalid-feedback"></div>
+       </div>
+
+         <!-- State -->
+       <div class="select_dropdown_box form-group variable col-sm-12 pull-right instalation_address" data-field="installation_state">
+         <%- include('snippets/dropdown_select', { options: states, class_name: 'installation_state', placeholder: ' State' }) %>
+         <input type="hidden" placeholder=" State" name="installation_state" value="" data-validation="">
+         <div class="invalid-feedback"></div>
+       </div>
+
+
+        </div>
+
+
+        <div class="row">
+
+            <!-- Installer/Specialist Details -->
+                <div class="col-sm-12">
+                    <p> Installer / specialist details </p>
+                </div>
+
+
+
+              <!-- Name of Installer / specialist -->
+          <div class="select_dropdown_box variable col-sm-12 pull-left" data-field="state">
+            <%- include('snippets/dropdown_select_label', { options: article.name_of_installer, class_name: 'name_of_installer', placeholder: '* Name of Installer / specialist' }) %>
+            <input type="hidden" placeholder="* Business name" name="nameofinstaller" value="" data-validation="required">
+            <div class="invalid-feedback"></div>
+          </div>
+
+                <!-- Invoice number -->
+            <div class="form-group col-sm-12 pull-right" data-field="invoicenumber">
+                <input type="text" name="invoicenumber" class="form-control" placeholder="* Invoice number" value="" data-validation="required number">
+                <div class="invalid-feedback"></div>
+            </div>
+
+              <!-- Invoice date -->
+            <div class="form-group col-sm-12 pull-left" data-field="invoicedate">
+                <input type="text" name="invoicedate" class="form-control datepicker" placeholder="* Invoice date" value="" data-validation="required">
+                <div class="invalid-feedback"></div>
+            </div>
+
+            <!-- Copy of invoice -->
+           <div class="form-group col-sm-12 pull-left">
+               <p>Please upload to verify your purchase (png,jpg,pdf)</p>
+            <input type="file" name="copyofinvoice" class="form-control spare_part_file" data-validation="required file">
+            <div class="invalid-feedback"></div>
+          </div>
+
+            <div class="col-sm-12">
+                <p> Water heater model information </p>
+            </div>
+
+
+                    <!-- Model type / Solar System -->
+          <div class="select_dropdown_box variable col-sm-12 pull-left" data-field="state">
+            <%- include('snippets/dropdown_select_label', { options: article.promotion_related_products, class_name: 'promotion_related_products', placeholder: '* Model type / solar system' }) %>
+            <input type="hidden" placeholder="* Model type / solar system" name="model_type" value="" data-validation="required">
+            <div class="invalid-feedback"></div>
+          </div>
+
+
+                <!-- Serial number / System Serial Number -->
+            <div class="form-group col-sm-12 pull-right" data-field="serialnumber">
+                <input type="text" name="serialnumber" class="form-control" placeholder="* Serial number / system serial number" value="" data-validation="required number">
+                <div class="invalid-feedback"></div>
+            </div>
+
+
+
+        </div>
+
+        <div class="row">
+
+                <!-- Bank Account Details -->
+                <div class="col-sm-12">
+                    <p> Electronic funds transfer </p>
+                </div>
+
+
+
+            <!-- Bank name -->
+            <div class="form-group col-sm-12 pull-left" data-field="bankname">
+                <input type="text" name="bankname" class="form-control" placeholder="* Bank name" value="" data-validation="required">
+                <div class="invalid-feedback"></div>
+            </div>
+
+            <!-- Account name -->
+            <div class="form-group col-sm-12 pull-right" data-field="accname">
+                <input type="text" name="accname" class="form-control" placeholder="* Account name" value="" data-validation="required">
+                <div class="invalid-feedback"></div>
+            </div>
+
+            <!-- BSB number -->
+            <div class="form-group col-sm-12 pull-left" data-field="bsbnumber">
+                <input type="text" name="bsbnumber" class="form-control" placeholder="* BSB number (6 digits)" value="" data-validation="required bsb">
+                <div class="invalid-feedback"></div>
+            </div>
+
+            <!-- Account number -->
+            <div class="form-group col-sm-12 pull-right" data-field="accnumber">
+                <input type="text" name="accnumber" class="form-control" placeholder="* Account number" value="" data-validation="required number">
+                <div class="invalid-feedback"></div>
+            </div>
+
+            <!-- Captcha -->
+            <div class="form-group col-sm-12">
+                <div class="g-recaptcha" data-sitekey="<%=_('recaptcha_site_key')%>" data-callback="enable_button"></div>
+            </div>
+
+            <!-- Submit -->
+            <div class="form-group text-center col-sm-12">
+            <input type="button" class="btn btn-primary" id="form_cashback_submit_button" value="Submit" data-validation="" disabled>
+          </div>
+    </div>
+
+    </form>
+</div>

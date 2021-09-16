@@ -1,0 +1,58 @@
+<% let img = ""; %>
+<% let icon_description = product_slot; %>
+
+<% if(product_slot == '5 year warranty') { %>
+  <% img = "5YrWarranty.svg" %>
+<% } else if (product_slot == '7 year warranty') { %>
+  <% img = "7YrWarranty.svg" %>
+<% } else if (product_slot == '10 year warranty') { %>
+  <% img = "10YrWarranty.svg" %>
+<% } else if (product_slot == 'Warranty') { %>
+  <% img = "0Warranty.svg" %>
+<% } else if (product_slot == 'Full frost protection') { %>
+  <% img = "Full frost protection.svg" %>
+<% } else if (product_slot == 'Light frost protection') { %>
+  <% img = "Light frost protection.svg" %>
+<% } else if (product_slot == 'No frost protection') { %>
+  <% img = "No frost protection.svg" %>
+<% } else if (product_slot == 'Harsh/hard  water') { %>
+  <% img = "Hard water.svg" %>
+<% } else if (product_slot == 'Good/soft  water') { %>
+  <% img = "Good water.svg" %>
+<% } else if (product_slot == 'Stainless  steel') { %>
+  <% img = "Stainless steel.svg" %>
+<% } else if (product_slot == 'Vitreous enamel') { %>
+  <% img = "Vitreous enamel.svg" %>
+<% } else if (product_slot == '4 Colorbond® colours') { %>
+  <% img = "Four colours.svg" %>
+<% } else if (product_slot == 'people') { %>
+  <% img = "0People.svg" %>
+  <% icon_description = number_people + " people" %>
+<% } else if (product_slot == 'capacity') { %>
+  <% img = "Capacity.svg" %>
+  <% icon_description = capacity + "L people" %>
+<% } else if (product_slot == 'altitude') { %>
+  <% img = "altitude.svg" %>
+  <% icon_description = altitude %>
+<% } else if (product_slot == 'Gas  booster') { %>
+  <% img = "Gas booster.svg" %>
+<% } else if (product_slot == 'Electric booster') { %>
+  <% img = "Electric booster.svg" %>
+<% } else if (product_slot == 'Booster available') { %>
+  <% img = "Booster available.svg" %>
+<% } else if (product_slot == 'Back-up element') { %>
+  <% img = "Backup element.svg" %>
+<% } else if (product_slot == 'Tropical climates') { %>
+  <% img = "Full sin.svg" %>
+<% } else if (product_slot == 'Temperate climates') { %>
+  <% img = "Medium sun.svg" %>
+<% } else if (product_slot == 'Cold  climates') { %>
+  <% img = "Cold climates.svg" %>
+<% } else if (product_slot == 'All  climates') { %>
+  <% img = "All climates.svg" %>
+<% } else { %>
+  <% img = "none" %>
+<% } %>
+
+<img src="/images/<%= img %>" />
+<p><%= icon_description %></p>

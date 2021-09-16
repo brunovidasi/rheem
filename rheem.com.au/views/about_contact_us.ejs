@@ -1,0 +1,252 @@
+<script>
+  var form_success = '<%=_common.form_success%>'
+</script>
+
+<% if(typeof contact_alert_title !== 'undefined') { %>
+  <div class="alert alert-rheem alert-dismissible" role="alert">
+    <div class="alert-title"><%-contact_alert_title%></div>
+    <% if(typeof contact_alert_text !== 'undefined') { %>
+    <div class="alert-text"><%-contact_alert_text%></div>
+    <% } %>
+    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+<% } %>
+
+<div id="" class="contact_form_banner lp_section page_lp_hot_water">
+
+  <div class="row blocks hot_water_section">
+    <div class="col">
+      <h2 class="text-center"><%=hot_water.title%></h2>
+      <p class="text-center"><%=hot_water.subtitle%></p>
+      <h3 class="text-center"><%=hot_water.button_text%></h3>
+    </div>
+  </div>
+
+  <div id="" class="lp_hot_water_red_banner row home_section collapsed ">
+
+    <div class="col-12 hot_water_title col-md-8">
+      <h2 id="" class="text-center" style="font-size: 1.50em;"><%=hot_water.red_banner_text%> <span class="number dynamic-main.number"><%=_common.phone%></span></h2>
+    </div>
+
+    <div class="col-12 hot_water_button col-md-4">
+      <div class="text-center">
+        <a class="btn btn-red lp_call number dynamic-main.number" href="tel:<%=_common.phone%>"><%=hot_water.red_banner_button_text%></a>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<div id="contact-main-title" class="row">
+  <div class="col">
+    <h2 class="text-center"><%=_('title')%></h2>
+  </div>
+</div>
+
+<div class="contact-section">
+  <div class="col">
+    <h2 class="text-center"><%=_('contact_title')%></h2>
+    <p class="text-center"><%=_('contact_description')%></p>
+
+    <div class="contact-section-2 col-12 col-md-4 float-right">
+      <p class="text-center"><%=_('contact_phone_text')%></p>
+      <div class="text-center">
+        <h5 class="contact-phone"><a class="phone_link number dynamic-main.number" href="tel:<%=_('contact_phone')%>"><span class="ri ri-phone"></span><span class="number"><%=_('contact_phone')%></span></a></h5>
+      </div>
+      <div class="contact-table">
+
+        <table class="corporate_addresses_mobile">
+          <tr>
+            <td><%=_('solar_text')%></td>
+            <td class="text-right"><a href="tel:<%=_('solar_phone')%>"><%=_('solar_phone')%></a></td>
+          </tr>
+          <tr>
+            <td><%=_('pool_heating_text')%></td>
+            <td class="text-right"><a href="tel:<%=_('pool_heating_phone')%>"><%=_('pool_heating_phone')%></a></td>
+          </tr>
+          <tr>
+            <td><%- corporate_addresses.international_title %></td>
+            <td class="text-right"><a href="tel:<%- corporate_addresses.international_phone %>"><%- corporate_addresses.international_phone %></a></td>
+          </tr>
+          <tr>
+            <td><%- corporate_addresses.environmental_title %></td>
+            <td class="text-right"><a href="tel:<%- corporate_addresses.environmental_phone %>"><%- corporate_addresses.environmental_phone %></a></td>
+          </tr>
+        </table>
+
+        <div class="corporate_addresses_desktop">
+          <p><%=_('solar_text')%></p>
+          <a href="tel:<%=_('solar_phone')%>"><%=_('solar_phone')%></a>
+
+          <p><%=_('pool_heating_text')%></p>
+          <a href="tel:<%=_('pool_heating_phone')%>"><%=_('pool_heating_phone')%></a>
+
+          <p><%- corporate_addresses.international_title %></p>
+          <a href="tel:<%- corporate_addresses.international_phone %>"><%- corporate_addresses.international_phone %></a>
+
+          <p><%- corporate_addresses.environmental_title %></p>
+          <a href="tel:<%- corporate_addresses.environmental_phone %>"><%- corporate_addresses.environmental_phone %></a>
+        </div>
+
+      </div>
+      <div class="text-center">
+        <h6><a class="contact-link-red corporate_addresses_link" href="<%=_('corporate_link')%>"><%=_('corporate_link_text')%> <i class="ri ri-arrow-next"></i></a></h6>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="contact_us_hr">
+  <hr />
+</div>
+
+<br />
+
+<div class="col-md-7 contact_us_form_section_success">
+
+  <h3 class=""><%=_('form_title')%></h3>
+
+  <div class="success_image">
+    <img src="<%=success_image.url%>" />
+  </div>
+
+  <h4 class="success_title"><%=_('success_title')%></h4>
+  <p class="success_subtitle"><%=_('success_subtitle')%></p>
+
+</div>
+
+<div class="col-md-7 contact_us_form_section">
+  <h3 class=""><%=_('form_title')%></h3>
+  <p class=""><%=_('form_description')%></p>
+  <h4 class="form_subtitle"><%=_('form_subtitle')%></h4>
+
+  <!-- /////////////////////////////////////////////////////////////////////// -->
+
+  <script>
+  var contact_us_forms_definitions = '<%-JSON.stringify(forms)%>';
+  </script>
+
+  <form action="" method="post" enctype="multipart/form-data" id="contact_us_form">
+    <div class="select_dropdown_box select_purpose">
+    <%- include('snippets/dropdown_select', { options: forms, class_name: 'purpose', placeholder: 'Please select enquiry type' }) %>
+    <input type="hidden" placeholder="* Purpose" name="purpose" value="<%=_p('purpose')%>" data-validation="">
+    </div>
+    <!-- variable fields container -->
+    <div class="variable_container">
+      <div class="form-group variable" data-field="text">
+        <label><%=_('form_text')%></label>
+      </div>
+      <div class="form-group">
+        <label>Your Details</label>
+      </div>
+      <div class="form-group" data-field="first_name">
+        <input type="text" name="first_name" class="form-control" placeholder="* First name" value="<%=_p('first_name')%>" data-validation="required">
+        <div class="invalid-feedback"></div>
+      </div>
+      <div class="form-group" data-field="last_name">
+        <input type="text" name="last_name" class="form-control" placeholder="* Last name" value="<%=_p('last_name')%>" data-validation="required">
+        <div class="invalid-feedback"></div>
+      </div>
+      <div class="form-group" data-field="address">
+        <input type="text" name="address" class="form-control" placeholder="Address" value="<%=_p('address')%>" data-validation="">
+        <div class="invalid-feedback"></div>
+      </div>
+      <div class="form-group variable" data-field="suburb">
+        <input type="text" name="suburb" class="form-control" placeholder="* Suburb" value="<%=_p('suburb')%>" data-validation="required">
+        <div class="invalid-feedback"></div>
+      </div>
+      <div class="form-group variable" data-field="postcode">
+        <input type="text" name="postcode" class="form-control" placeholder="* Post Code" value="<%=_p('postcode')%>" data-validation="required postcode">
+        <div class="invalid-feedback"></div>
+      </div>
+      <div class="form-group variable" data-field="suburb_or_postcode">
+        <input type="text" name="suburb_or_postcode" class="form-control" placeholder="* Suburb or Post Code" value="<%=_p('suburb_or_postcode')%>" data-validation="required">
+        <div class="invalid-feedback"></div>
+      </div>
+      <div class="select_dropdown_box form-group variable" data-field="state">
+        <%- include('snippets/dropdown_select', { options: states, class_name: 'state', placeholder: '* State' }) %>
+        <input type="hidden" placeholder="* State" name="state" value="<%=_p('state')%>" data-validation="required">
+        <div class="invalid-feedback"></div>
+      </div>
+      <div class="form-group" data-field="email">
+        <input type="text" name="email" class="form-control" placeholder="* Email" value="<%=_p('email')%>" data-validation="required email">
+        <div class="invalid-feedback"></div>
+      </div>
+      <div class="form-group" data-field="phone">
+        <input type="text" name="phone" class="form-control" placeholder="* Phone" value="<%=_p('phone')%>" data-validation="required phone">
+        <div class="invalid-feedback"></div>
+      </div>
+      <div class="select_dropdown_box form-group variable" data-field="contact_preference">
+        <label>How do you prefer to be contacted</label>
+        <%- include('snippets/dropdown_select', { options: contact_preference, class_name: 'contact_preference', placeholder: 'Please select' }) %>
+        <input type="hidden" placeholder="* Contact Preference" name="contact_preference" value="<%=_p('contact_preference')%>" data-validation="">
+        <div class="invalid-feedback"></div>
+      </div>
+      <div class="form-group variable" data-field="time_preference">
+        <label>What is the best time to contact you?</label>
+        <%- include('snippets/dropdown_select', { options: time_preference, class_name: 'time_preference', placeholder: 'Please select' }) %>
+        <input type="hidden" placeholder="* Time Preference" name="time_preference" value="<%=_p('time_preference')%>" data-validation="">
+        <div class="invalid-feedback"></div>
+      </div>
+      <div class="select_dropdown_box form-group variable" data-field="type_water">
+        <label>Water Heater Details (if known):</label>
+        <%- include('snippets/dropdown_select', { options: type_water, class_name: 'type_water', placeholder: 'Please select' }) %>
+        <input type="hidden"  placeholder="* Water Heater Details" name="type_water" value="<%=_p('type_water')%>" data-validation="">
+        <div class="invalid-feedback"></div>
+      </div>
+      <div class="form-group variable" data-field="problem">
+        <input type="text" name="problem" class="form-control" placeholder="* Problem" value="<%=_p('problem')%>" data-validation="required">
+        <div class="invalid-feedback"></div>
+      </div>
+      <div class="select_dropdown_box form-group variable" data-field="type_of_water">
+        <label>Type of Water Heater:</label>
+        <%- include('snippets/dropdown_select', { options: type_of_water, class_name: 'type_of_water', placeholder: 'Please select' }) %>
+        <input type="hidden"  placeholder="* Type of Water Heater" name="type_of_water" value="<%=_p('type_of_water')%>" data-validation="required">
+        <div class="invalid-feedback"></div>
+      </div>
+      <div class="select_dropdown_box form-group variable" data-field="age_water">
+        <label>Age of Water Heater:</label>
+        <%- include('snippets/dropdown_select', { options: age_water, class_name: 'age_water', placeholder: 'Please select' }) %>
+        <input type="hidden"  placeholder="* Type of Water Heater" name="age_water" value="<%=_p('age_water')%>" data-validation="required">
+        <div class="invalid-feedback"></div>
+      </div>
+      <div class="form-group variable" data-field="serial_number">
+        <input type="text" name="serial_number" class="form-control" placeholder="Serial Number" value="<%=_p('serial_number')%>" data-validation="">
+        <div class="invalid-feedback"></div>
+      </div>
+      <div class="form-group variable" data-field="spare_parts">
+        <h5>Spare Part(s) Needed:</h5>
+        <label>Please only input one part at time</label>
+      </div>
+      <div class="form-group variable" data-field="spare_parts">
+        <div class="form-group">
+          <input type="text" name="spare_part_name" class="form-control spare_part_name" placeholder="* Spare Part Name" value="<%=_p('spare_part_name')%>" data-validation="required file">
+          <div class="invalid-feedback"></div>
+        </div>
+        <div class="form-group">
+          <input type="file" name="spare_part_file" class="form-control spare_part_file" data-validation="">
+          <div class="invalid-feedback"></div>
+        </div>
+      </div>
+      <div class="form-group variable" data-field="spare_parts">
+        <span class="btn btn-primary" id="spare_parts_button">+</span>
+      </div>
+      <div class="form-group variable" data-field="comments">
+        <label>Any comments:</label>
+        <textarea class="form-control" name="comments" placeholder="Write your message here. Please be as specific as possible." data-validation=""><%=_p('comments')%></textarea>
+        <div class="invalid-feedback"></div>
+      </div>
+      <div class="form-group">
+        <div class="g-recaptcha" data-sitekey="<%=_('recaptcha_site_key')%>" data-callback="enable_button"></div>
+      </div>
+      <div class="form-group text-center">
+        <input type="button" class="btn btn-primary" id="form_submit_button" value="Submit" data-validation="" >
+      </div>
+    </div>
+  </form>
+
+</div>

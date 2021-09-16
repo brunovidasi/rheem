@@ -1,0 +1,310 @@
+<div id="help_me_decide_main_section">
+  <div class="row no-gutters header_container">
+    <%- include('snippets/responsive_image', {
+      css_class: 'help_me_decide_background_image',
+      mobile_src: background_image.url,
+      desktop_src: desktop_background_image.url
+    }); %>
+
+    <h2 class="col text-center text_image"><%=_('title')%></h2>
+  </div>
+</div>
+
+<!-- /////////////////////////////////////////////////////////////////////// -->
+
+<div class="mx-auto help_me_decide_container">
+
+  <div id="help_me_decide_section" class="">
+    <div class="col">
+      <h2 class="text-center"><%=_('subtitle')%></h2>
+      <p class="text-center"><%=_('description')%></p>
+      <div class="text-center">
+        <button class="btn btn-primary" id="get_started_button"><%=_('get_started_button_text')%></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="progress_bar_section">
+    <div class="row">
+      <div class="col progress pg-1">
+          <div class="progress-bar bg-rheem active" role="progressbar" style="width: 100%" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div>
+      </div>
+      <div class="col progress pg-2">
+          <div class="progress-bar bg-rheem" role="progressbar" style="width: 100%" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div>
+      </div>
+      <div class="col progress pg-3">
+          <div class="progress-bar bg-rheem" role="progressbar" style="width: 100%" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div>
+      </div>
+      <div class="col progress pg-4">
+          <div class="progress-bar bg-rheem" role="progressbar" style="width: 100%" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div>
+      </div>
+      <div class="col progress pg-5">
+          <div class="progress-bar bg-rheem" role="progressbar" style="width: 100%" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div>
+      </div>
+      <div class="col progress pg-6">
+          <div class="progress-bar bg-rheem" role="progressbar" style="width: 100%" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div>
+      </div>
+      <div class="col progress pg-7">
+          <div class="progress-bar bg-rheem" role="progressbar" style="width: 100%" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="household_section" rel="1">
+
+    <h2 class="text-center">Household</h2>
+    <h5 class="text-center">How many people live in your home?</h5>
+
+    <div class="household_number">
+      <div class="minus-button">-</div>
+      <input type="text" name="household" class="form-control" value="1" disabled="disabled"></input>
+      <div class="plus-button">+</div>
+    </div>
+
+    <div class="">
+      <div class="text-center">
+        <button class="btn btn-primary button_next">NEXT</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="bathroom_section" rel="2">
+
+    <h2 class="text-center">Bathroom</h2>
+    <h5 class="text-center">How many bathrooms are in your home?</h5>
+
+    <div class="bathroom_number">
+      <div class="minus-button">-</div>
+      <input type="text" name="number_of_bathrooms" class="form-control" value="1" disabled="disabled"></input>
+      <div class="plus-button">+</div>
+    </div>
+
+    <div class="row">
+      <div class="col text-left">
+        <button class="btn btn-rewards button_back">BACK</button>
+      </div>
+      <div class="col text-right">
+        <button class="btn btn-primary button_next">NEXT</button>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="bathroom_spa_section" rel="3">
+
+    <h2 class="text-center">Bathroom</h2>
+    <h5 class="text-center">Do you have a spa bath?</h5>
+
+    <div class="text-center div-checkbox">
+      <div class="rheem-checkbox">
+        <input type="checkbox" name="spa" id="checkbox-spa" value="0">
+        <label for="checkbox-spa"></label>
+        <div class="checkbox-text">NO</div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col text-left">
+        <button class="btn btn-rewards button_back">BACK</button>
+      </div>
+      <div class="col text-right">
+        <button class="btn btn-primary button_next">NEXT</button>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="long_shower_section" rel="4">
+
+    <h2 class="text-center">Bathroom</h2>
+    <h5 class="text-center">Does someone love long showers?</h5>
+    <h6 class="text-center">We're talking about 15 minutes or more.</h6>
+
+    <div class="text-center div-checkbox">
+      <div class="rheem-checkbox">
+        <input type="checkbox" name="long_shower" id="checkbox-long-shower" value="0">
+        <label for="checkbox-long-shower"></label>
+        <div class="checkbox-text">NO</div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col text-left">
+        <button class="btn btn-rewards button_back">BACK</button>
+      </div>
+      <div class="col text-right">
+        <button class="btn btn-primary button_next">NEXT</button>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="laundry_section" rel="5">
+
+    <h2 class="text-center">Laundry</h2>
+    <h5 class="text-center">Do you usually use hot water to wash your clothes?</h5>
+
+    <div class="text-center div-checkbox">
+      <div class="rheem-checkbox">
+        <input type="checkbox" name="laundry" id="checkbox-laundry" value="1" checked>
+        <label for="checkbox-laundry"></label>
+        <div class="checkbox-text">YES</div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col text-left">
+        <button class="btn btn-rewards button_back">BACK</button>
+      </div>
+      <div class="col text-right">
+        <button class="btn btn-primary button_next">NEXT</button>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="location_section" rel="6">
+
+    <h2 class="text-center">Location</h2>
+    <h5 class="text-center">What's your postcode?</h5>
+    <h6 class="text-center">To help us find any government incentives in your area.</h6>
+
+    <div class="postcode_number">
+      <input type="number" name="postcode" placeholder="0000" class="form-control" val="0" maxlength="4"></input>
+    </div>
+
+    <p class="invalid_postcode">Invalid postcode</p>
+
+    <div class="row">
+      <div class="col text-left">
+        <button class="btn btn-rewards button_back">BACK</button>
+      </div>
+      <div class="col text-right">
+        <button class="btn btn-primary button_next">NEXT</button>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="energy_type_section" rel="7">
+
+    <h2 class="text-center">Energy Type</h2>
+    <h5 class="text-center">What's your preferred energy source for your hot water system?</h5>
+
+    <div class="energy_type text-center">
+
+      <div class="row">
+          <div class="col-4">
+              <div class="radio-box radio-active energy_type_box">
+                <img class="energy_image" src="/images/gas.svg" alt="" width="">
+                <input type="radio" name="energy_type" value="gas" checked="checked" autocomplete="off">
+              </div>
+              <p>Gas</p>
+
+          </div>
+          <div class="col-4">
+              <div class="radio-box energy_type_box">
+                <img class="energy_image" src="/images/electric.svg" alt="" width="">
+                <input type="radio" name="energy_type" value="electric" autocomplete="off">
+              </div>
+              <p>Electric</p>
+
+          </div>
+          <div class="col-4">
+              <div class="radio-box energy_type_box">
+                <img class="energy_image" src="/images/gas_solar.svg" alt="" width="">
+                <input type="radio" name="energy_type" value="solar_gas" autocomplete="off">
+              </div>
+              <p>Gas Boosted Solar</p>
+
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-2"></div>
+          <div class="col-4">
+              <div class="radio-box energy_type_box">
+                <img class="energy_image" src="/images/electric_solar.svg" alt="" width="">
+                <input type="radio" name="energy_type" value="solar_electric" autocomplete="off">
+              </div>
+              <p>Electric Boosted Solar</p>
+
+          </div>
+          <div class="col-4">
+              <div class="radio-box energy_type_box">
+                <img class="energy_image" src="/images/dont_know.svg" alt="" width="">
+                <input type="radio" name="energy_type" value="" autocomplete="off">
+              </div>
+              <p>I don't know</p>
+          </div>
+          <div class="col-2"></div>
+      </div>
+
+    </div>
+
+    <div class="row">
+      <div class="col text-left">
+        <button class="btn btn-rewards button_back">BACK</button>
+      </div>
+      <div class="col text-right">
+        <button class="btn btn-primary button_submit">NEXT</button>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="results_section" rel="8">
+
+    <img class="result_image result_low_image d-none" src="/images/uluru.svg" alt="" width="">
+    <img class="result_image result_mid_image d-none" src="/images/harbour_bridge.svg" alt="" width="">
+    <img class="result_image result_high_image d-none" src="/images/reef.svg" alt="" width="">
+
+    <h2 class="text-center results_title">Your Results</h2>
+
+    <div class="text-center result_text result_low_description d-none">
+      <p>Like the Red Centre, you don't see a lot of water flowing through your place.</p>
+      <p>Your home needs a simple hot water system with a smaller capacity to suit lower-than-average water usage.</p>
+    </div>
+
+    <div class="text-center result_text result_mid_description d-none">
+      <p>Like the Harbour Bridge, you've got a regular flow of water around you but you're not swimming in it.</p>
+      <p>Your home needs a hot water system with a medium-sized capacity that suits average water usage.</p>
+    </div>
+
+    <div class="text-center result_text result_high_description d-none">
+      <p>Like the Great Barrier Reef, you see a lot of water in your everyday life.</p>
+      <p>Your home needs a high capacity hot water system that can handle heavy water usage.</p>
+    </div>
+
+    <div class="row we_recommend_section">
+      <div class="col">
+        <h2 class="text-center">We recommend</h2>
+
+        <%- include('snippets/product_box', {}); %>
+      </div>
+    </div>
+
+    <%- include('blocks/b1'); %>
+
+    <div class="row more_capacity_product_section">
+      <div class="col">
+        <h2 class="text-center">You could also consider</h2>
+
+        <%- include('snippets/product_box', {}); %>
+      </div>
+    </div>
+
+    <div class="row solar_product_section">
+      <div class="col">
+        <h2 class="text-center">Reduce costs and emissions with Rheem Solar</h2>
+
+        <%- include('snippets/product_box', {}); %>
+      </div>
+    </div>
+
+    <div class="start_again_section">
+      <div class="text-center">
+        <button class="btn btn-primary button_again">START AGAIN</button>
+      </div>
+    </div>
+  </div>
+</div>

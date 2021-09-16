@@ -1,0 +1,300 @@
+#about_main_section {
+    position: relative;
+    width: 100%;
+    min-height: 1px;
+    max-height: 300px;
+}
+
+#about_main_section .text_image {
+  font-size: 40px;
+
+  h1 {
+    font-size: 40px;
+  }
+
+  p {
+    font-size: 22px;
+    line-height: 26px;
+    margin-bottom: 0;
+  }
+}
+
+.select_year_filter {
+  position: relative;
+  margin-top: 30px;
+}
+
+.filter_title {
+  padding-left: 5px;
+  padding-right: 5px;
+  margin-bottom: -10px;
+
+  a {
+    color: #333;
+    text-decoration: underline;
+  }
+}
+
+.results_text {
+  text-align: center;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.media_releases {
+  min-height: 200px;
+
+  hr {
+    padding-bottom: 15px;
+  }
+  .load_more_button {
+    text-align: center;
+    margin-left: 0;
+    transform: none;
+  }
+}
+
+.media_release {
+
+  .title {
+    font-size: 18px;
+    font-weight: 500;
+  }
+  .date {
+    color: #575757;
+    margin-top: 3px;
+    margin-bottom: 3px;
+  }
+  .description {
+    color: #575757;
+    margin-bottom: 3px;
+  }
+  .link {
+    margin-bottom: 15px;
+    a {
+      color: $rheem_red;
+    }
+    a:hover {
+      color: $rheem_red;
+      opacity: 0.8;
+    }
+    a:active {
+      color: $rheem_red_active;
+      opacity: 1;
+    }
+    i {
+      margin-bottom: -3px;
+    }
+  }
+
+}
+
+.article_section_title {
+  padding-top: 20px;
+}
+
+.article_date {
+  color: #575757;
+}
+
+.article_buttons {
+  margin-top: 15px;
+  padding-bottom: 20px;
+
+  .button_prev {
+  }
+
+  a {
+    color: $rheem_red;
+  }
+  a:active {
+    color: $rheem_red_active;
+  }
+  i {
+    margin-bottom: -3px;
+  }
+}
+
+.article_download {
+  margin-bottom: 20px;
+  a {
+    color: $rheem_red;
+  }
+}
+
+.article_separator {
+  display: none;
+}
+
+.sustainability_section {
+  padding: 25px 0;
+  position: relative;
+  text-align: center;
+}
+
+
+.question_section {
+  background: #f7f7f7;
+}
+
+#media_releases_box {
+  position: relative;
+  padding: 25px 0;
+  margin-top: 40px;
+
+  > div {
+    z-index: 10;
+  }
+
+  .background {
+    background-color: #F7F7F7;
+    width: 100%;
+    height: 230px;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    z-index: 5;
+  }
+}
+
+@media (min-width: 767px) {
+
+  #about_main_section .text_image {
+    font-size: 50px;
+
+    h1 {
+      font-size: 50px;
+    }
+
+    p {
+      font-size: 24px;
+    }
+  }
+
+  .result_media_releases {
+    width: 80%;
+    margin-left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .article_page {
+    width: 80%;
+    margin-left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .back_container {
+    display: none;
+  }
+
+  .article_separator {
+    display: block;
+    height: 25px;
+  }
+
+  .title_section {
+    background: #fff;
+    padding-top: 20px;
+    padding-bottom: 0px;
+
+    h2 {
+      font-size: 40px;
+    }
+  }
+
+  .filter_box {
+    position: relative;
+    height: 128px;
+
+    .filter_year {
+      position: absolute;
+      right: 0px;
+    }
+
+    .results_text {
+      position: absolute;
+    }
+
+    .filter_title {
+        p {
+          line-height: 1;
+        }
+    }
+  }
+
+  .results_text {
+    text-align: left;
+
+    h5 {
+      margin-top: 35px;
+      font-size: 30px;
+    }
+  }
+
+  .media_releases {
+    margin-bottom: 35px;
+  }
+
+  .media_release {
+
+    .title {
+      font-size: 22px;
+      font-weight: 500;
+    }
+  }
+
+  .sustainability_section {
+    text-align: left;
+
+    .sustainability_image_box {
+      margin-right: 16.666667%;
+    }
+
+    .sustainability_image {
+      float: right;
+      width: auto;
+    }
+
+    .sustainability_text_section {
+      margin-left: 16.666667%;
+      position: absolute;
+      top: 50%;
+      transform: translate(0, -50%);
+      left: 0%;
+    }
+  }
+
+
+
+  .question_section {
+      p {
+        padding-right: 10%;
+        padding-left: 10%;
+      }
+  }
+
+  #media_releases_box {
+    margin-bottom: 95px;
+
+    .media_releases_text {
+      margin-top: 12px;
+    }
+
+    .media_releases_image {
+      width: 350px;
+      margin-top: 12px;
+    }
+
+    .background {
+      width: 61.5%;
+      bottom: -25px;
+    }
+  }
+}
+
+@media (max-width: 991px) {
+
+  #media_releases_box .media_releases_image {
+    width: 250px !important;
+  }
+}

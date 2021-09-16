@@ -1,0 +1,27 @@
+{% set brochure_content %}{{ content.field_brochure_items }}{% endset %}
+
+<div class="row brochure_title_section">
+  <div class="col">
+    <h1 class="text-center">{{ node.label }}</h1>
+  </div>
+</div>
+
+<div class="row main_section_2">
+  <div class="col">
+    <p class="text-center">{{ content.body }}</p>
+  </div>
+</div>
+
+{% if content.field_brochure_items %}
+
+<hr /><br />
+
+  {% if node.label == 'Brochures and Technical Sheets' %}
+    <h2 class="text-center">Brochures</h2>
+  {% endif %}
+
+<div class="solar-additional-page-block-wrapper">
+    {{ content.field_brochure_items }}
+</div>
+
+{% endif %}

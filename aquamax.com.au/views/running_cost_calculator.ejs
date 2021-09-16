@@ -1,0 +1,54 @@
+<!-- view/running_cost_calculator.ejs; Used in product details page under running cost calculator accordion -->
+
+<div class="max-width-500 mx-auto select_to_calculate_cost">
+  <div class="running_cost_cal_statedrb">
+    <p>Select your State</p>
+    <%- include('snippets/dropdown_select', { options: states, class_name: 'states', placeholder: 'Please select' }) %>
+      <input type="hidden" name="state" value="">
+  </div>
+  <div class="">
+    <p>Select a Tariff</p>
+    <%- include('snippets/dropdown_select', { options: tariff_items, class_name: 'tariff', placeholder: 'Please select' }) %>
+    <input type="hidden" name="tariff" value="">
+  </div>
+  <div class="select_only_water_heater">
+    <p>Is the gas connection only used for the Water Heater?</p>
+    <%- include('snippets/dropdown_select', { options: {"yes": "Yes", "no": "No"}, class_name: 'only_water_heater', placeholder: 'Please select' }) %>
+    <input type="hidden" name="only_water_heater" value="">
+  </div>
+
+  <div class="rcc_calculator rcc_results"></div>
+
+  <div class="rcc_calculator">
+    <div class="validation">
+      <p>Please, select all the fields</p>
+    </div>
+  </div>
+
+  <div class="text-center">
+    <input type="hidden" name="model" value="<%=model%>">
+    <button class="btn btn-primary find">ESTIMATE RUNNING COST</button>
+  </div>
+
+  <div class="row collapse_section">
+    <div class="col accordion_rheem">
+
+      <div class="card card_show" rel="" style="width: 100%;">
+        <div class="card-header" role="tab" id="heading-1">
+          <h5 class="mb-0 rcc_accordion_title">
+            <a data-toggle="collapse" href="#collapse-1-2-1" aria-expanded="false" aria-controls="collapse-1" class="collapsed">
+              <%- rcc.rcc_accordion_title %> <span class="float-right"><i class="ri ri-plus-red"></i></span>
+            </a>
+          </h5>
+        </div>
+
+        <div id="collapse-1-2-1" class="collapse" role="tabpanel" aria-labelledby="heading-1">
+          <div class="card-body features">
+            <%- rcc.rcc_accordion_description %>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

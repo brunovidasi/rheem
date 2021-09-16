@@ -1,0 +1,20 @@
+<?php
+
+
+function custom_user_profile_form_alter(&$form, \Drupal\Core\Form\FormStateInterface $form_state, $form_id) {
+    
+    if ($form_id === 'user_form') {
+        // Use var_dump  to dump the $form array to see the fields. 
+        //var_dump ($form);
+        $current_user = \Drupal::currentUser();
+        $roles = $current_user->getRoles();
+
+        if (in_array("administrator", $roles)) {
+            show($form['field_areas_of_services']);
+           
+        }else{
+            hide($form['field_areas_of_services']);
+        }
+        
+    }
+}

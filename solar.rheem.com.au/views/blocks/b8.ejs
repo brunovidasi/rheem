@@ -1,0 +1,17 @@
+<div class="blocks b8_section">
+  <div class="row b8_image no-gutters header_container">
+    <%- include('../snippets/responsive_image', {
+      css_class: 'b8_background_image',
+      mobile_src: _common.blocks.b8_background_image.url,
+      desktop_src: _common.blocks.b8_desktop_background_imag.url
+    }); %>
+    <div class="col text-center over_image">
+      <h4 class="text-center"><%=_common.blocks.b8_title%></h4>
+      <div class="text-center">
+        <a class="btn btn-background" href="<%=_common.blocks.b8_button_url%>"><%=_common.blocks.b8_button_text%></a>
+      </div>
+
+    </div>
+  </div>
+
+</div>

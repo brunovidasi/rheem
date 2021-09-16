@@ -1,0 +1,50 @@
+<div class="row title_section">
+  <div class="col">
+    <h2 class="text-center">Media Releases</h2>
+  </div>
+</div>
+
+<div class="result_media_releases">
+
+  <div class="row filter_box">
+    <div class="filter_year page_about_contact_us col-xs-12 col-sm-4 float-right">
+      <div class="select_dropdown_box select_year_filter">
+        <div class="row filter_title">
+          <div class="col-6">
+            <p>Filter by year:</p>
+          </div>
+          <div class="col-6 text-right">
+            <p><a href="/about/media-releases">Clear</a></p>
+          </div>
+        </div>
+
+        <%- include('snippets/dropdown_select', { options: years, class_name: 'year_filter', placeholder: year }) %>
+      </div>
+    </div>
+
+    <div class="results_text col-xs-12 col-sm-8 float-left">
+      <h5>Showing <span class="number_results"><%=media_releases.length%></span> results for '<span class="query_result"><%=year%></span>'</h5>
+    </div>
+  </div>
+
+  <div class="article_separator">
+    <hr />
+  </div>
+
+  <div class="media_releases">
+
+    <% media_releases.forEach(function(media_release, index) { %>
+    <div class="media_release media_<%=index%>">
+      <div class="title"><%=media_release.title%></div>
+      <div class="date"><%=media_release.date%></div>
+      <div class="description"><%=media_release.short_description%></div>
+      <div class="link"><a href="/about/media-releases/<%=media_release.slug%>-<%=media_release.id%>">READ MORE <i class="ri ri-arrow-next"></i></a></div>
+    </div>
+
+      <% if(index != (media_releases.length - 1) ) { %>
+      <hr />
+      <% } %>
+    <% }) %>
+  </div>
+
+</div>

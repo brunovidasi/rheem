@@ -1,0 +1,26 @@
+{% set plaincolorCode %}
+     {{ content.field_background_color_for_block }}
+{% endset %}
+{% set bg_color %}{{ plaincolorCode|striptags|trim }}{% endset %}
+
+{% if bg_color == '#b1e5e6' %}
+  {% set btn_class %}
+    rewards
+  {% endset %}
+{% else %}
+  {% set btn_class %}
+    primary
+  {% endset %}
+{% endif %}
+
+<div class="row blocks b1_section" style="background:{{ plaincolorCode|striptags|trim }};">
+  <div class="col">
+    <h2 class="text-center">{{ content.field_solar_block_title }}</h2>
+    {{ content.field_solar_block_description }}
+    <div class="text-center">
+      <div class="btn btn-{{ btn_class|striptags|trim }}">
+        {{ content.field_solar_block_link }}
+      </div>
+    </div>
+  </div>
+</div>

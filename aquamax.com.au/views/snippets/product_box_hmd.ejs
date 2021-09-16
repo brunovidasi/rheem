@@ -1,0 +1,84 @@
+<div class="box_product model_<%-model%> product-hide" rel="<%-model%>">
+  <div class="card mb-3" id="<%=(typeof id !== 'undefined') ? id : ''%>" >
+    <div class="card-body row">
+
+      <div class="image col-12">
+        <img src="<%=(typeof photo !== 'undefined') ? photo.file.url : ''%>" height="200" />
+      </div>
+
+      <div class="row box_content">
+
+        <!-- <div class="border_top"></div> -->
+
+        <div class="col-12">
+
+          <div class="product_details">
+
+            <h4 class="card-title">
+              <a href="<%=(typeof path !== 'undefined') ? path : ''%>"><%=(typeof title !== 'undefined') ? title : ''%></a>
+            </h4>
+
+            <div class="short_description">
+            <% if(typeof short_description !== 'undefined') { %>
+              <%-short_description%>
+            <% } %>
+            </div>
+
+          </div>
+
+          <div class="product_icons">
+
+            <div class="product-icon">
+              <img src="/images/<%= product_slot[product_icon_slot_1] %>" />
+              <% if (product_icon_slot_1 == 'people') { %>
+                <p><%= number_people + " people" %></p>
+              <% } else if (product_icon_slot_1 == 'capacity') { %>
+                <p><%= capacity + "L" %></p>
+              <% } else if (product_icon_slot_1 == 'altitude') { %>
+                <p><%= altitude %></p>
+              <% } else { %>
+                <p><%= product_icon_slot_1 %></p>
+              <% } %>
+            </div>
+
+            <div class="product-icon">
+              <img src="/images/<%= product_slot[product_icon_slot_2] %>" />
+              <% if (product_icon_slot_2 == 'people') { %>
+                <p><%= number_people + " people" %></p>
+              <% } else if (product_icon_slot_2 == 'capacity') { %>
+                <p><%= capacity + "L" %></p>
+              <% } else if (product_icon_slot_2 == 'altitude') { %>
+                <p><%= altitude %></p>
+              <% } else { %>
+                <p><%= product_icon_slot_2 %></p>
+              <% } %>
+            </div>
+
+            <div class="product-icon">
+              <img src="/images/<%= product_slot[product_icon_slot_3] %>" />
+              <% if (product_icon_slot_3 == 'people') { %>
+                <p><%= number_people + " people" %></p>
+              <% } else if (product_icon_slot_3 == 'capacity') { %>
+                <p><%= capacity + "L" %></p>
+              <% } else if (product_icon_slot_3 == 'altitude') { %>
+                <p><%= altitude %></p>
+              <% } else { %>
+                <p><%= product_icon_slot_3 %></p>
+              <% } %>
+            </div>
+
+          </div>
+
+          <div class="learn_more">
+            <a class="btn btn-primary" href="<%=(typeof path !== 'undefined') ? path : ''%>">Learn more</a>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+  </div>
+</div>

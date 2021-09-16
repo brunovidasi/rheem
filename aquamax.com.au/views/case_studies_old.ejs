@@ -1,0 +1,40 @@
+<div class="case_studies_page">
+
+  <div class="row case_studies_title_section">
+    <div class="col">
+      <h2 class="text-center"><%=title%></h2>
+      <% if (typeof body !== 'undefined') { %>
+      <p><%=body%></p>
+      <% } %>
+    </div>
+  </div>
+
+  <div class="case_studies_items">
+    <% case_studies.forEach(case_study => { %>
+
+      <div class="mx-auto blocks case_studies_item">
+
+        <div class="header_container">
+          <% if (typeof case_study.article_image !== 'undefined') { %>
+            <%- include('./snippets/responsive_image', {
+              css_class: 'case_studies_background_image',
+              mobile_src: case_study.article_image.url,
+              desktop_src: case_study.article_image.url
+            }); %>
+          <% } %>
+          <div class="col text-center over_image">
+            <a href="/engineers-facility-managers/case-studies/<%=case_study.slug%>-<%=case_study.id%>">
+              <h4 class="text-center"><%=case_study.title%></h4>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+    <% }) %>
+  </div>
+
+
+</div>
+
+<%- include('blocks/b5'); %>

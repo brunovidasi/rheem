@@ -1,0 +1,12 @@
+<% if(item.children.length > 0) { %>
+  <li>
+    <a href="<%=item.path%>"><%=item.label%> <span class="submenu_toggler"><i class="ri ri-arrow-next-white"></i></span></a>
+    <ul>
+      <% item.children.forEach(sub_item => { %>
+        <%- include('nested_menu_item', { item: sub_item }) %>
+      <% }) %>
+    </ul>
+  </li>
+<% } else { %>
+  <li><a href="<%=item.path%>"><%=item.label%></a></li>
+<% } %>

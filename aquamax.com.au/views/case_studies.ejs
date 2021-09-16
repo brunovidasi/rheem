@@ -1,0 +1,66 @@
+<div class="case_studies_page">
+
+  <div class="row case_studies_title_section">
+    <div class="col">
+      <h2 class="text-center"><%=title%></h2>
+      <% if (typeof body !== 'undefined') { %>
+      <p><%=body%></p>
+      <% } %>
+    </div>
+  </div>
+
+  <hr />
+
+  <div class="case_studies_filter">
+
+    <h3>Filter by category</h3>
+
+    <div class="select_dropdown_box form-group variable" data-field="filter">
+      <%- include('snippets/dropdown_select', { options: {}, class_name: 'filter', placeholder: 'See all' }) %>
+      <input type="hidden" name="filter" value="">
+      <div class="invalid-feedback"></div>
+    </div>
+
+  </div>
+
+  <div class="case_studies_items">
+    <% case_studies.forEach(case_study => { %>
+
+      <div class="mx-auto blocks case_studies_item" rel="<%=case_study.select_category_item%>">
+
+        <div class="header_container">
+
+          <h4><%=case_study.title%></h4>
+          <h5><%=case_study.add_sub_title%></h5>
+
+          <% if (typeof case_study.case !== 'undefined') { %>
+            <%- include('./snippets/responsive_image', {
+              css_class: 'case_studies_background_image',
+              mobile_src: case_study.case.url,
+              desktop_src: case_study.case.url
+            }); %>
+          <% } %>
+
+          <div class="category"><%=case_study.select_category_item%></div>
+
+          <div class="description"><%-case_study.body%></div>
+
+          <div class="mx-auto pdf_link">
+            <i class="ri-mini ri-pdf"></i>
+            <a class="link" href="<%=case_study.case_study_file.url%>" target="_blank">VIEW CASE STUDY</a>
+          </div>
+        </div>
+
+        <hr />
+
+      </div>
+
+
+
+    <% }) %>
+  </div>
+
+
+</div>
+
+<%- include('blocks/b5'); %>

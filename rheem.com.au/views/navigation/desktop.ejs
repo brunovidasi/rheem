@@ -1,0 +1,40 @@
+<div id="desktop_navigation" class="d-none d-md-block">
+  <nav class="nav main">
+    <a class="nav-link home" href="<%=_common.home_path%>" data-menu-toggle=""><img src="/images/home.svg" alt="HOME"></a>
+  <% menu.forEach(item => { %>
+    <a class="nav-link menu_link <%=item.slug === _common.parent_slug ? 'active_page' : 'border_white'%>"
+      href="<%=item.path%>" data-menu-toggle="desktop_menu_<%=item.entity_id%>"><%=item.label%></a>
+  <% }) %>
+    <span class="vertical_bar">|</span>
+    <!--a class="nav-link search" href="#" data-menu-toggle="search_menu" data-toggle="modal" data-target="#search_modal"></a-->
+    <a class="nav-link search" href="/help/search">
+      <img src="/images/search_red.svg" />
+    </a>
+  </nav>
+
+  <% menu.forEach(item => { if(item.children) { %>
+  <div class="d-none dropdown_menu" data-menu="desktop_menu_<%=item.entity_id%>">
+    <% item.children.forEach(group => { %>
+    <div class="row clearfix">
+      <% group.forEach(sub_item => { %>
+      <div class="col dropdown_item">
+        <a class="d-block" href="<%=sub_item.path%>">
+          <span class="item_title">
+            <%=sub_item.label%>
+            <% if(sub_item.path == "https://www.rheemrewards.com.au/"
+                  || sub_item.path == "/about/contact-us?purpose=spare_parts"
+                  || sub_item.path == "http://rheem.mindatlas.com/login/index.php"
+                  ) { %>
+            <img src="/images/lock_icon.png" class="lock_icon" />
+            <% } %>
+          </span>
+          <img src="/images/arrow_next.png" class="arrow_next_icon" />
+        </a>
+        <p class="description"><%=sub_item.description%></p>
+      </div>
+      <% }) %>
+    </div>
+    <% }) %>
+  </div>
+  <% }}) %>
+</div>

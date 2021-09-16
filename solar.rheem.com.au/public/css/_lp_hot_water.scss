@@ -1,0 +1,168 @@
+.page_lp_hot_water {
+    .lp_section {
+    margin-bottom: 0;
+  }
+
+  .lp_hot_water_red_banner {
+    position: relative !important;
+    width: auto !important;
+    padding: 0px 0px 0px 0px !important;
+  }
+
+  .lp_hot_water_red_banner {
+    color: #fff;
+    background: $rheem_red;
+    padding: 100px 0;
+    overflow: hidden;
+    height: auto;
+    width: 100%;
+    max-width: 1440px;
+    position: absolute;
+    z-index: 10;
+
+    transition-timing-function: ease-in;
+    -moz-transition-timing-function: ease-in;
+    -webkit-transition-timing-function: ease-in;
+    -o-transition-transition-timing-function: ease-in;
+
+    -moz-transition-duration: .5s;
+    -webkit-transition-duration: .5s;
+    -o-transition-duration: .5s;
+    transition-duration: .5s;
+
+    a.toggle_action {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      top: 18px;
+      right: 13px;
+      z-index: 10;
+    }
+    a.expand_action {
+      background-image: url(../images/hot_water_plus.png);
+    }
+    a.collapse_action {
+      background-image: url(../images/hot_water_minus.png);
+      height: 2px;
+      top: 25px;
+    }
+
+    h3 {
+      font-size: 1.25em;
+      text-transform: none;
+    }
+
+    .btn {
+      margin-top: 0px;
+      margin-bottom: 25px;
+      padding: 8px 25px;
+      font-size: 1em;
+    }
+  }
+
+  .lp_hot_water_red_banner.animated {
+    &.fadeIn {
+      animation-duration: 3s;
+    }
+
+    &.fadeOut {
+      animation-duration: 3s;
+    }
+  }
+
+  .lp_hot_water_red_banner.collapsed {
+    height: 50px;
+    padding: 0px 0;
+
+    transition-timing-function: ease-in;
+    -moz-transition-timing-function: ease-in;
+    -webkit-transition-timing-function: ease-in;
+    -o-transition-transition-timing-function: ease-in;
+
+    -moz-transition-duration: .5s;
+    -webkit-transition-duration: .5s;
+    -o-transition-duration: .5s;
+    transition-duration: .5s;
+  }
+
+  .hot_water_title {
+    margin-top: 12px;
+  }
+
+  .hot_water_button {
+    display: block;
+    margin-top: 4px;
+  }
+}
+
+@media (max-width: 576px) {
+  .page_lp_hot_water {
+
+    .hot_water_title {
+        margin-top: 25px;
+    }
+
+    .hot_water_button {
+      display: block;
+    }
+
+    .lp_hot_water_red_banner.collapsed {
+      height: auto;
+    }
+  }
+}
+
+@media (min-width: 576px) {
+  .page_lp_hot_water {
+    .hot_water_button {
+      display: block;
+    }
+
+    .lp_hot_water_red_banner {
+
+      h2 {
+        font-size: 2.25em;
+      }
+
+      h3 {
+        max-width: 100%;
+        margin: 0 auto;
+        line-height: 50px;
+      }
+
+      .btn {
+        margin-top: 0px;
+        margin-bottom: 25px;
+      }
+    }
+  }
+
+
+}
+
+@media (min-width: 767px) {
+  .page_lp_hot_water {
+    .hot_water_button {
+      display: block;
+    }
+
+    .lp_hot_water_red_banner {
+      h3 {
+        max-width: 75%;
+      }
+    }
+  }
+}
+
+@media (min-width: 991px) {
+  .page_lp_hot_water {
+    .hot_water_button {
+      display: block;
+    }
+    .lp_hot_water_red_banner {
+      h3 {
+        max-width: 100%;
+      }
+    }
+  }
+}

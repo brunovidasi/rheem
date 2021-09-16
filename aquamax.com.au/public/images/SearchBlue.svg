@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="20px" height="19px" viewBox="0 0 20 19" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>Icon/SearchBlue</title>
+    <g id="0.0----HOMEPAGE-Design" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="1280w-0.0-HOMEPAGE" transform="translate(-823.000000, -3047.000000)">
+            <g id="WHERE-TO-BUY-100%" transform="translate(0.000000, 2665.000000)">
+                <g id="Content" transform="translate(180.000000, 200.000000)">
+                    <g id="Search-bar" transform="translate(238.000000, 167.000000)">
+                        <g id="Icon/SearchBlue" transform="translate(406.000000, 16.000000)">
+                            <circle id="Oval" stroke="#169CF7" stroke-width="2" cx="6.30882353" cy="6.30882353" r="6.30882353"></circle>
+                            <path d="M12.5150432,8.82182746 L16.0256705,8.82182746 L16.0256705,16.8218275 C16.0256705,17.3741122 15.5779553,17.8218275 15.0256705,17.8218275 L13.5150432,17.8218275 C12.9627585,17.8218275 12.5150432,17.3741122 12.5150432,16.8218275 L12.5150432,8.82182746 L12.5150432,8.82182746 Z" id="Rectangle-2" fill="#169CF7" transform="translate(14.270357, 13.321827) rotate(-45.000000) translate(-14.270357, -13.321827) "></path>
+                        </g>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

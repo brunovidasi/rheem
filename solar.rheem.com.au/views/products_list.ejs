@@ -1,0 +1,42 @@
+<div id="about_main_section" class="home_section">
+  <div class="row for_plumbers_image no-gutters header_container">
+    <%- include('snippets/responsive_image', {
+      css_class: 'about_image',
+      mobile_src: category.mobile_background_image.file.url,
+      desktop_src: category.background_image.file.url
+    }); %>
+
+    <h2 class="col text-center text_image"><%=category.title%></h2>
+  </div>
+</div>
+
+<% if(typeof category.inside_description !== 'undefined') { %>
+<div class="products_description padding_150">
+  <%-category.inside_description%>
+</div>
+<% } %>
+
+<div class="result_number" id="result_number">
+  <!-- <h4>
+      <%=products.length%> result(s)
+  </h4> -->
+  <% if(products.length == 0) { %>
+      <h5>
+        <a href="/contact-us">Contact us</a> for a customised solution
+      </h5>
+  <% } %>
+</div>
+
+<div class="row padding_150">
+  <div class="col-12 col-md-3 filter_section">
+    <%- include('products_filters'); %>
+  </div>
+
+  <div id="products" class="col-12 col-md-9 products">
+    <div class="row d-block">
+    <% products.forEach(product => { product.css_class = 'col-lg-6'; %>
+      <%- include('snippets/product_box', product); %>
+    <% }) %>
+    </div>
+  </div>
+</div>

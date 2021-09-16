@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="60px" height="60px" viewBox="0 0 60 60" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>Designs/Icons/Products/Vitreous enamel</title>
+    <g id="X.X---ICONS-+-STYLEGUIDE" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="X.X-MISC-SITE-ASSETS" transform="translate(-185.000000, -3073.000000)">
+            <g id="PRODUCT-ICONS" transform="translate(80.000000, 2603.000000)">
+                <g id="Group" transform="translate(105.000000, 470.000000)">
+                    <g id="Oval" stroke="#D8D8D8" stroke-width="2">
+                        <g>
+                            <circle cx="30" cy="30" r="29"></circle>
+                        </g>
+                    </g>
+                    <g id="Vitreous-enamel" transform="translate(11.000000, 18.000000)" fill="#FF5800">
+                        <path d="M12.1919405,13.5762 C11.828373,14.7682 11.3970216,16.3632 10.8865892,18.3632 L10.4716703,19.9612 L10.3617784,19.9612 C9.60691351,16.9662 9.04204865,14.8322 8.66102162,13.5582 L4.58577838,0.2512 L0.304102703,0.2512 L7.24475135,23.7502 L13.5743189,23.7502 L20.5776162,0.2512 L16.2178865,0.2512 L12.1919405,13.5762 Z M37.6231838,4.0052 L37.6231838,0.2512 L22.7621027,0.2512 L22.7621027,23.7502 L37.7176703,23.7502 L37.7176703,19.9972 L26.8815081,19.9972 L26.8815081,13.3532 L37.0685892,13.3532 L37.0685892,10.0652 L26.8815081,10.0652 L26.8815081,4.0052 L37.6231838,4.0052 Z" id="Fill-3"></path>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

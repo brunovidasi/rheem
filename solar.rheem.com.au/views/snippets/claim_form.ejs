@@ -1,0 +1,65 @@
+<form action="" method="post" enctype="multipart/form-data" id="contact_us_form">
+
+  <div class="form_container">
+
+    <p class="instructions">Fields marked with * are mandatory.</p>
+
+    <div class="subsection_1">
+      <label>Your details</label>
+    </div>
+    <div class="form-group" data-field="first_name">
+      <input type="text" name="first_name" class="form-control" placeholder="* First name" value="<%=_p('first_name')%>" data-validation="required">
+      <div class="invalid-feedback"></div>
+    </div>
+    <div class="form-group" data-field="last_name">
+      <input type="text" name="last_name" class="form-control" placeholder="* Last name" value="<%=_p('last_name')%>" data-validation="required">
+      <div class="invalid-feedback"></div>
+    </div>
+    <div class="form-group" data-field="postcode">
+      <input type="text" name="postcode" class="form-control" placeholder="* Post code" value="<%=_p('postcode')%>" data-validation="required postcode">
+      <div class="invalid-feedback"></div>
+    </div>
+    <div class="form-group" data-field="email">
+      <input type="text" name="email" class="form-control" placeholder="* Email address" value="<%=_p('email')%>" data-validation="required email">
+      <div class="invalid-feedback"></div>
+    </div>
+    <div class="form-group" data-field="phone">
+      <input type="text" name="phone" class="form-control" placeholder="* Phone number" value="<%=_p('phone')%>" data-validation="required phone">
+      <div class="invalid-feedback"></div>
+    </div>
+
+    <div class="subsection_2">
+      <label>Product details</label>
+    </div>
+
+    <div class="select_dropdown_box form-group" data-field="contact_preference">
+      <!-- <label>How do you prefer to be contacted</label> -->
+      <%- include('dropdown_select', { options: contact_preference, class_name: 'contact_preference', placeholder: '* Please select' }) %>
+      <input type="hidden" placeholder="* Please select product purchased" name="product" value="<%=_p('product')%>" data-validation="required">
+      <div class="invalid-feedback"></div>
+    </div>
+
+    <div class="form-group variable" data-field="problem">
+      <input type="text" name="date" class="form-control" placeholder="* Date of purchase" value="<%=_p('date')%>" data-validation="required date">
+      <div class="invalid-feedback"></div>
+    </div>
+
+    <div class="form-group variable" data-field="problem">
+      <input type="text" name="invoice" class="form-control" placeholder="* Invoice number" value="<%=_p('invoice')%>" data-validation="required">
+      <div class="invalid-feedback"></div>
+    </div>
+
+    <div class="form-group variable" data-field="problem">
+      <input type="text" name="place_purchase" class="form-control" placeholder="* Place of purchase / Plumber" value="<%=_p('place_purchase')%>" data-validation="required">
+      <div class="invalid-feedback"></div>
+    </div>
+
+
+    <div class="form-group">
+      <div class="g-recaptcha" data-sitekey="<%=_('recaptcha_site_key')%>" data-callback="enable_button"></div>
+    </div>
+    <div class="form-group form-button text-center">
+      <input type="button" class="btn btn-primary" id="form_submit_button" value="Submit" data-validation="" >
+    </div>
+  </div>
+</form>

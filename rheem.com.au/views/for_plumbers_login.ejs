@@ -1,0 +1,46 @@
+<div id="login-main-title" class="row">
+  <div class="col">
+    <h2 class="text-center"><%=_('header')%> <span class="ri ri-lock-black"></span></h2>
+  </div>
+</div>
+
+<!-- /////////////////////////////////////////////////////////////////////// -->
+
+<div id="for_plumbers_section" class="row home_section">
+  <div class="col">
+    <p class="text-center"><%=_('login_description')%></p> <hr />
+  </div>
+</div>
+
+<!-- /////////////////////////////////////////////////////////////////////// -->
+
+<form action="" method="POST">
+  <div class="form-group">
+    <label for="username">User name</label>
+    <input type="text" class="form-control" name="username">
+  </div>
+  <div class="form-group password">
+    <label class="d-block" for="password">
+      <span class="d-inline-block float-left">Password</span>
+      <a class="d-inline-block float-right" href="#">Forgot password?</a>
+    </label>
+    <input type="text" class="form-control" name="password">
+  </div>
+  <div class="text-center">
+    <button type="submit" class="btn btn-primary">LOG IN</button>
+  </div>
+</form>
+
+<!-- /////////////////////////////////////////////////////////////////////// -->
+
+<hr />
+
+<div class="sign-up-section row">
+  <div class="col">
+    <h2 class="text-center"><%=_('sign_up_title')%></h2>
+    <p class="text-center"><%=_('sign_up_description')%></p>
+    <div class="text-center">
+      <a class="btn btn-primary" href="<%=_('sign_up_button_url')%>"><%=_('sign_up_button_text')%></a>
+    </div>
+  </div>
+</div>

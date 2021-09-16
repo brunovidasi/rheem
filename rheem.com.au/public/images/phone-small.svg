@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg width="12px" height="12px" viewBox="0 0 12 12" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 47.1 (45422) - http://www.bohemiancoding.com/sketch -->
+    <title>Icon/Mobile/Phone</title>
+    <desc>Created with Sketch.</desc>
+    <defs>
+        <path d="M0.418751305,1.49910325 C-0.779407681,2.72270086 0.702391915,5.74459689 3.47880526,8.52122223 C6.2554306,11.2974236 9.27711464,12.7794352 10.5015602,11.5812762 C10.5030441,11.5789443 10.505376,11.5774604 10.5074959,11.5761885 L11.8544708,10.2292135 C12.0482283,10.0348201 12.0482283,9.72044115 11.8544708,9.52668367 L10.0099589,7.68195977 C9.8159894,7.48799029 9.50161046,7.48799029 9.30721701,7.68217175 L8.25299821,8.73660254 C8.25299821,8.73660254 6.52656389,7.9374059 5.29448674,6.70575274 C4.06262158,5.47367559 3.26363694,3.74702928 3.26363694,3.74702928 L4.31785574,2.69281048 C4.5120372,2.49862902 4.51224919,2.18446207 4.31806772,1.9902806 L2.47313183,0.145344711 C2.27916236,-0.0486247639 1.96478342,-0.0484127754 1.77060195,0.145768688 L0.423839029,1.49253161 C0.421931133,1.49443951 0.421083179,1.49719536 0.418751305,1.49910325" id="path-1"></path>
+    </defs>
+    <g id="*3.0---DESKTOP---HOW-TO-BUY" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="1024w-3-0-HOW-TO-BUY" transform="translate(-517.000000, -799.000000)">
+            <g id="Map-1" transform="translate(0.000000, 544.000000)">
+                <g id="Screen-Shot-2017-09-18-at-9.40.02-AM">
+                    <g id="Stockist_Waterloo" transform="translate(487.000000, 151.000000)">
+                        <g id="Icon/Mobile/Phone" transform="translate(30.000000, 104.000000)">
+                            <mask id="mask-2" fill="white">
+                                <use xlink:href="#path-1"></use>
+                            </mask>
+                            <use id="Phone-Icon" fill="#FFFFFF" fill-rule="evenodd" xlink:href="#path-1"></use>
+                            <g id="Color/Black" mask="url(#mask-2)" fill-rule="evenodd" fill="#333333">
+                                <rect id="Rectangle-5" x="0" y="0" width="12" height="12"></rect>
+                            </g>
+                        </g>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

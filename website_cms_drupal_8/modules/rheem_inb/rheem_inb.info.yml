@@ -1,0 +1,5 @@
+name: Rheem Inbenta API Module
+type: module
+package: Custom
+description: Custom RESTful API module for Rheem Inbenta
+core: 8.x

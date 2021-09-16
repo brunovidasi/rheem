@@ -1,0 +1,23 @@
+{% set pdf %}{{ content.field_logos_in_different_format }}{% endset %}
+
+<div class="row brochure logo_style_guide">
+  <div class="col">
+
+    <div class="text-center img-fluid d-block mx-auto brochure_image">
+      {{ content.field_logo_image }}
+    </div>
+
+    <div class="text-center brochure_description">
+      {{ content.field_logo_name }}
+    </div>
+
+    <p class="text-center brochure_subtitle"></p>
+
+    {% if pdf %}
+    <div class="text-center logo_link">
+      {{ content.field_logos_in_different_format }}
+    </div>
+    {% endif %}
+
+  </div>
+</div>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="30px" height="25px" viewBox="0 0 30 25" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>Burger</title>
+    <g id="Symbols" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="Designs/Mobile/Nav" transform="translate(-321.000000, -65.000000)" fill="#333333">
+            <g id="Burger" transform="translate(321.000000, 65.000000)">
+                <rect id="Rectangle-2" x="0" y="-4.88498131e-15" width="30" height="2.17391304"></rect>
+                <rect id="Rectangle-2" x="0" y="11.173913" width="30" height="2.17391304"></rect>
+                <rect id="Rectangle-2" x="0" y="22.3478261" width="30" height="2.17391304"></rect>
+            </g>
+        </g>
+    </g>
+</svg>

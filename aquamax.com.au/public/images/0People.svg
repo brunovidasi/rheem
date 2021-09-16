@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="60px" height="60px" viewBox="0 0 60 60" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>Designs/Icons/Products/People</title>
+    <g id="X.X---ICONS-+-STYLEGUIDE" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="X.X-MISC-SITE-ASSETS" transform="translate(-547.000000, -2665.000000)" stroke-width="2">
+            <g id="PRODUCT-ICONS" transform="translate(80.000000, 2603.000000)">
+                <g id="Group" transform="translate(467.000000, 62.000000)">
+                    <g id="Oval" stroke="#D8D8D8">
+                        <circle cx="30" cy="30" r="29"></circle>
+                    </g>
+                    <g id="People" transform="translate(19.000000, 11.000000)" stroke="#169CF7" stroke-linejoin="round">
+                        <path d="M18.8,8.7996 C18.8,13.2186 15.218,16.7996 10.8,16.7996 C6.382,16.7996 2.8,13.2186 2.8,8.7996 C2.8,4.3816 6.382,0.7996 10.8,0.7996 C15.218,0.7996 18.8,4.3816 18.8,8.7996 Z" id="Stroke-3"></path>
+                        <path d="M8.299,16.7996 L13.301,16.7996 C17.719,16.7996 21.3,20.3816 21.3,24.7996 L21.3,34.7996 L0.3,34.7996 L0.3,24.7996 C0.3,20.3816 3.881,16.7996 8.299,16.7996 Z" id="Stroke-5"></path>
+                        <path d="M18.7297,7.6844 C18.7297,7.6844 10.7297,7.6844 8.9527,3.1844 C8.9527,3.1844 6.2857,6.7854 2.7297,7.6844" id="Stroke-7"></path>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

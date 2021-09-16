@@ -1,0 +1,69 @@
+nav#mobile_intro {
+  button, a {
+    color: $rheem_red;
+    text-transform: uppercase;
+  }
+}
+
+#mobile_nav_container {
+  display: none;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 100;
+  background-color: #575757;
+  overflow: auto;
+
+  .phone_close {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 14%;
+    background-color: #fff;
+    height: 107px;
+
+    .phone {
+      margin-top: 13px;
+    }
+
+    .rheem_close {
+      margin-top: 23px;
+    }
+  }
+
+  .mobile_main {
+    top: 0;
+    width: 86%;
+    height: 100%;
+    background: #fff;
+
+    ul {
+      margin: 0;
+      padding: 0;
+      list-style-type: none;
+      width: 100%;
+      display: none;
+
+      li {
+        a {
+          display: block;
+          background-image: url('../images/nav_accordion_mobile.png');
+          background-repeat: no-repeat;
+          background-position: right top;
+          height: 60px;
+          line-height: 60px;
+          padding-left: 20px;
+          color: #000;
+          text-decoration: none;
+          background-color: #fff;
+          border-bottom: 1px solid $mid_grey;
+        }
+      }
+    }
+
+    > ul {
+      display: block;
+    }
+  }
+}

@@ -1,0 +1,38 @@
+<div class="box_product col-12 <%=(typeof css_class !== 'undefined') ? css_class : ''%>" id="<%=(typeof id !== 'undefined') ? id : ''%>">
+  <div class="card mb-3">
+    <div class="card-body row">
+      <div class="image col-2">
+        <img src="<%=(typeof photo !== 'undefined') ? photo.file.url : ''%>" height="90" />
+      </div>
+      <div class="col-10">
+        <h4 class="card-title">
+          <a href="<%=(typeof path !== 'undefined') ? path : ''%>"><%=(typeof title !== 'undefined') ? title : ''%></a>
+        </h4>
+
+        <div class="short_description">
+        <% if(typeof short_description !== 'undefined') { %>
+          <%-short_description%>
+        <% } %>
+        </div>
+
+        <!--
+        <p class="card-text"><a href="">Running Cost Calculator <i class="ri ri-arrow-next"></i></a></p>
+        -->
+      </div>
+    </div>
+    <div class="card-footer bg-white">
+      <div class="row">
+        <div class="box_product_model col-6">
+          <span class="model_no_text">MODEL:</span><span class="model_no_text_mobile">#:</span> <span class="model_no"><%=(typeof model !== 'undefined') ? model : ''%></span>
+        </div>
+        <div class="box_product_compare col-6">
+          <label class="form-check-label">
+            <input type="checkbox" class="form-check-input" value="<%=(typeof id !== 'undefined') ? id : ''%>">
+            <span class="model_no_text">COMPARE</span>
+            <span class="model_no_text_mobile">COMPARE</span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="60px" height="60px" viewBox="0 0 60 60" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>Designs/Icons/Products/No frost protection</title>
+    <g id="X.X---ICONS-+-STYLEGUIDE" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="X.X-MISC-SITE-ASSETS" transform="translate(-280.000000, -2801.000000)">
+            <g id="PRODUCT-ICONS" transform="translate(80.000000, 2603.000000)">
+                <g id="Group" transform="translate(200.000000, 198.000000)">
+                    <g id="Oval" stroke="#D8D8D8" stroke-width="2">
+                        <g>
+                            <circle cx="30" cy="30" r="29"></circle>
+                        </g>
+                    </g>
+                    <g id="No-frost-protection" transform="translate(11.000000, 9.000000)">
+                        <line x1="18.8" y1="0.8" x2="18.8" y2="20.031" id="Stroke-3" stroke="#FF5800" stroke-width="2" stroke-linecap="round"></line>
+                        <polyline id="Stroke-5" stroke="#FF5800" stroke-width="2" stroke-linecap="round" points="22.6457 2.3386 18.7997 6.1846 14.9547 2.3386"></polyline>
+                        <line x1="36.1203" y1="10.8" x2="19.4663" y2="20.415" id="Stroke-7" stroke="#FF5800" stroke-width="2" stroke-linecap="round"></line>
+                        <polyline id="Stroke-9" stroke="#FF5800" stroke-width="2" stroke-linecap="round" points="36.7111 14.9001 31.4571 13.4921 32.8651 8.2381"></polyline>
+                        <line x1="36.1203" y1="30.8" x2="19.4663" y2="21.185" id="Stroke-11" stroke="#FF5800" stroke-width="2" stroke-linecap="round"></line>
+                        <polyline id="Stroke-13" stroke="#FF5800" stroke-width="2" stroke-linecap="round" points="32.8654 33.3615 31.4574 28.1075 36.7114 26.6995"></polyline>
+                        <line x1="18.8" y1="40.8" x2="18.8" y2="21.569" id="Stroke-15" stroke="#FF5800" stroke-width="2" stroke-linecap="round"></line>
+                        <polyline id="Stroke-17" stroke="#FF5800" stroke-width="2" stroke-linecap="round" points="14.9543 39.2614 18.8003 35.4154 22.6453 39.2614"></polyline>
+                        <line x1="1.4797" y1="30.8" x2="18.1337" y2="21.185" id="Stroke-19" stroke="#FF5800" stroke-width="2" stroke-linecap="round"></line>
+                        <polyline id="Stroke-21" stroke="#FF5800" stroke-width="2" stroke-linecap="round" points="0.8889 26.6999 6.1429 28.1079 4.7349 33.3619"></polyline>
+                        <line x1="18.8" y1="0.8" x2="18.8" y2="20.031" id="Stroke-23" stroke="#FF5800" stroke-width="2" stroke-linecap="round"></line>
+                        <polyline id="Stroke-25" stroke="#FF5800" stroke-width="2" stroke-linecap="round" points="22.6457 2.3386 18.7997 6.1846 14.9547 2.3386"></polyline>
+                        <line x1="1.4797" y1="10.8" x2="18.1337" y2="20.415" id="Stroke-27" stroke="#FF5800" stroke-width="2" stroke-linecap="round"></line>
+                        <polyline id="Stroke-29" stroke="#FF5800" stroke-width="2" stroke-linecap="round" points="4.7346 8.2385 6.1426 13.4925 0.8886 14.9005"></polyline>
+                        <polygon id="Fill-31" fill="#FFFFFF" points="18.8 16.8 15.336 18.8 15.336 22.8 18.8 24.8 22.264 22.8 22.264 18.8"></polygon>
+                        <polygon id="Stroke-33" stroke="#FF5800" stroke-width="2" stroke-linecap="round" points="18.8 16.8 15.336 18.8 15.336 22.8 18.8 24.8 22.264 22.8 22.264 18.8"></polygon>
+                    </g>
+                    <line x1="9" y1="50.0126766" x2="50.01171" y2="9" id="Stroke-35" stroke="#D8D8D8" stroke-width="2" stroke-linecap="round"></line>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

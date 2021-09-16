@@ -1,0 +1,66 @@
+<div class="row blocks ehc_calculator">
+  <div class="max-width-500 mx-auto rcc_calculator select_to_calculate_cost">
+
+    <div class="running_cost_cal_statedrb">
+      <p>Tank Size</p>
+      <%- include('snippets/dropdown_select_object', { options: calculator.tank_size, class_name: 'tank_size', placeholder: 'Please select' }) %>
+        <input type="hidden" name="tank_size" value="">
+    </div>
+
+    <div class="running_cost_cal_statedrb">
+      <p>Element Location</p>
+      <%- include('snippets/dropdown_select', { options: calculator.element_location, class_name: 'element_location', placeholder: 'Please select' }) %>
+        <input type="hidden" name="element_location" value="">
+    </div>
+
+    <div class="running_cost_cal_statedrb">
+      <p>Input (kW)</p>
+      <%- include('snippets/dropdown_select_object', { options: calculator.input_kW, class_name: 'input_kW', placeholder: 'Please select' }) %>
+        <input type="hidden" name="input_kW" value="">
+    </div>
+
+    <!--<div class="running_cost_cal_statedrb">
+      <p>Tank Location</p>
+      <%- include('snippets/dropdown_select', { options: calculator.tank_location, class_name: 'tank_location', placeholder: 'Please select' }) %>
+        <input type="hidden" name="tank_location" value="">
+    </div>-->
+
+    <input type="hidden" name="tank_location" value="outdoor">
+
+    <div class="running_cost_cal_statedrb">
+      <p>Required Temperature Rise</p>
+      <%- include('snippets/dropdown_select_object', { options: calculator.temperature_rise, class_name: 'temperature_rise', placeholder: 'Please select' }) %>
+        <input type="hidden" name="temperature_rise" value="">
+    </div>
+
+    <div class="validation">
+      All the fields are required
+    </div>
+
+    <div class="calculator_result">
+      <table class="table">
+        <tr>
+          <th>Model Number</th>
+          <th>Storage Volume</th>
+          <th>1st Hour Delivery</th>
+          <th>Recovery</th>
+          <th>Time to Heat</th>
+        </tr>
+        <tr>
+          <td><span class="model_number"></span></td>
+          <td><span class="storage_volume"></span></td>
+          <td><span class="first_hour_delivery"></span></td>
+          <td><span class="recovery"></span></td>
+          <td><span class="time_to_heat"></span></td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="calculator_result_text" style="text-align:center;"></div>
+
+    <div class="text-center">
+      <button class="btn btn-primary estimate">CALCULATE</button>
+    </div>
+
+  </div>
+</div>

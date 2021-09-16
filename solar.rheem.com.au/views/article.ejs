@@ -1,0 +1,69 @@
+<div class="row back_container">
+  <div class="col">
+    <% if(article_type == "media_releases") { %>
+    <a href="/about/media-releases" class="d-block back">
+      <i class="ri ri-arrow-back-black"></i> Media Releases
+    </a>
+    <% } %>
+    <% if(article_type == "case_studies") { %>
+    <a href="/engineers-facility-managers/case-studies" class="d-block back">
+      <i class="ri ri-arrow-back-black"></i> Case Studies
+    </a>
+    <% } %>
+  </div>
+</div>
+
+<div class="article_page">
+
+  <div class="article_section_title">
+    <h2><%=article.title%></h2>
+  </div>
+
+  <% if(article_type == "media_releases") { %>
+  <div class="article_date">
+    <p><%=article.date%></p>
+  </div>
+  <% } %>
+
+  <div class="article_tag_line">
+    <h5><%=article.tag_line%></h5>
+  </div>
+
+  <div class="article_body">
+    <%- article.body %>
+  </div>
+
+  <div class="article_download">
+    <% if(article.attachment) { %>
+    <a href="<%=article.attachment.url%>"><i class="ri-mini ri-pdf"></i> DOWNLOAD <%=article.article_type%></a>
+    <% } %>
+  </div>
+
+  <% if(
+    (typeof previous_article !== 'undefined' && previous_article !== null) ||
+    (typeof previous_article !== 'undefined' && previous_article !== null)
+  ) { %>
+  <hr>
+  <% } %>
+
+  <div class="article_buttons row">
+
+    <div class="col-6 text-left button_prev">
+      <% if(typeof previous_article !== 'undefined' && previous_article !== null) { %>
+      <a href="<%=previous_article.slug%>-<%=previous_article.id%>"> <i class="ri ri-arrow-back"></i> PREV ARTICLE</a>
+      <% } %>
+    </div>
+
+    <div class="col-6 text-right">
+      <% if(typeof next_article !== 'undefined' && next_article !== null) { %>
+      <a href="<%=next_article.slug%>-<%=next_article.id%>">NEXT ARTICLE <i class="ri ri-arrow-next"></i></a>
+      <% } %>
+    </div>
+
+  </div>
+
+</div>
+<% if(article_type == "case_studies") { %>
+  <hr>
+  <%- include('blocks/b18'); %>
+<% } %>

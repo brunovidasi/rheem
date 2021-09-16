@@ -1,0 +1,69 @@
+
+  <div id="accordion" class="accordion_rheem" role="tablist">
+    <div class="card">
+      <div class="card-header" role="tab" id="heading-0">
+        <h5 class="mb-0">
+          Filter
+          <a class="clear_filters" href="#">
+            Clear all
+          </a>
+        </h5>
+      </div>
+    </div>
+
+    <% filter_data.forEach((filter, index) => { index += 1 %>
+
+
+      <% if(  (
+                filter.label === "Star Rating" &&
+                (
+                  market.title.toLowerCase() === "commercial" ||
+                  category.title.toLowerCase() === "electric" ||
+                  category.title.toLowerCase() === "solar" ||
+                  category.title.toLowerCase() === "solar"
+                )
+              )
+              ||
+              (
+                filter.label === "Warranty" && market.title.toLowerCase() === "commercial"
+              )
+              ||
+              (
+                filter.label === "No. of people" && market.title.toLowerCase() === "commercial"
+              )
+              ||
+              (
+                category.title.toLowerCase() === "pool heating" &&
+                (
+                  filter.label === "Star Rating" ||
+                  filter.label === "Warranty" ||
+                  filter.label === "No. of people"
+
+                )
+              )
+      ) { %>
+      <% } else { %>
+    <div class="card">
+      <div class="card-header" role="tab" id="heading-<%=index%>">
+        <h5 class="mb-0">
+          <a data-toggle="collapse" href="#collapse-<%=index%>" aria-expanded="true" aria-controls="collapse-<%=index%>" class="collapse_button">
+            <%=filter.label%> <span class="float-right"><i class="ri ri-minus-red"></i></span>
+          </a>
+        </h5>
+      </div>
+      <div id="collapse-<%=index%>" class="collapse show" role="tabpanel" aria-labelledby="heading-<%=index%>">
+        <div class="card-body features">
+          <% filter.options.forEach(option => { %>
+          <div class="form-check">
+            <label class="form-check-label">
+              <input class="form-check-input" name="<%=filter.field%>" type="checkbox" value="<%=typeof option.value !== 'undefined' ? option.value : option%>">
+              <%=(typeof option.label !== 'undefined' ? option.label : option) + ' ' + filter.postfix%>
+            </label>
+          </div>
+          <% }) %>
+        </div>
+      </div>
+    </div>
+      <% } %>
+    <% }) %>
+  </div>

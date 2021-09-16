@@ -1,0 +1,17 @@
+<div class="dropdown show form-group <%=class_name%>">
+  <a class="dropdown_select form-control dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+    <%=placeholder%>
+  </a>
+  <div class="dropdown-menu dropdown-menu-select" aria-labelledby="dropdownMenuLink">
+    <%
+    for(var key in options) {
+      if(options[key].label){
+        var label = options[key].label;
+      } else {
+        var label = options[key];
+      }
+    %>
+    <a class="dropdown-item" rel="<%=key%>"><%=label%></a>
+    <% } %>
+  </div>
+</div>

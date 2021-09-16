@@ -1,0 +1,939 @@
+body #inbenta-bot-sdk.inbenta .inbenta-bot,
+body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar {
+  font-family: "futura-pt", futura, "Open Sans", "Trebuchet MS", Arial, sans-serif;
+  font-size: 14px;
+  color: #333;
+  line-height: 1.3;
+  z-index: 999999; }
+  body #inbenta-bot-sdk.inbenta .inbenta-bot a,
+  body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar a {
+    color: #e0261d; }
+    body #inbenta-bot-sdk.inbenta .inbenta-bot a:active, body #inbenta-bot-sdk.inbenta .inbenta-bot a:focus,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar a:active,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar a:focus {
+      color: #e0261d; }
+    body #inbenta-bot-sdk.inbenta .inbenta-bot a:hover,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar a:hover {
+      color: #b31e17; }
+  body #inbenta-bot-sdk.inbenta .inbenta-bot ul, body #inbenta-bot-sdk.inbenta .inbenta-bot ol,
+  body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar ul,
+  body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar ol {
+    padding-left: 15px;
+    list-style: disc; }
+  body #inbenta-bot-sdk.inbenta .inbenta-bot__launcher,
+  body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar__launcher {
+    background-color: #e0261d;
+    font-family: "futura-pt", futura, "Open Sans", "Trebuchet MS", Arial, sans-serif;
+    font-size: 14px;
+    border-radius: 100px;
+    -webkit-box-shadow: none;
+            box-shadow: none;
+    padding: 12px 18px;
+    z-index: 9999;
+    height: auto;
+    position: relative;
+    bottom: 100px !important;
+    max-width: 240px;
+    width: 240px;
+    max-height: 60px; }
+    body #inbenta-bot-sdk.inbenta .inbenta-bot__launcher__image,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar__launcher__image {
+      background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEcAAABHCAYAAABVsFofAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA3hpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuNi1jMTM4IDc5LjE1OTgyNCwgMjAxNi8wOS8xNC0wMTowOTowMSAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDozN2E0ZDliZC1jOGZjLTQ4NDUtYTE4Ni04ZTVlODlmMjhhMDAiIHhtcE1NOkRvY3VtZW50SUQ9InhtcC5kaWQ6REFENzE4N0VGRTVFMTFFN0E1OEFFNDRBMjE3MzdEMUQiIHhtcE1NOkluc3RhbmNlSUQ9InhtcC5paWQ6REFENzE4N0RGRTVFMTFFN0E1OEFFNDRBMjE3MzdEMUQiIHhtcDpDcmVhdG9yVG9vbD0iQWRvYmUgUGhvdG9zaG9wIENDIDIwMTcgKE1hY2ludG9zaCkiPiA8eG1wTU06RGVyaXZlZEZyb20gc3RSZWY6aW5zdGFuY2VJRD0ieG1wLmlpZDozN2E0ZDliZC1jOGZjLTQ4NDUtYTE4Ni04ZTVlODlmMjhhMDAiIHN0UmVmOmRvY3VtZW50SUQ9InhtcC5kaWQ6MzdhNGQ5YmQtYzhmYy00ODQ1LWExODYtOGU1ZTg5ZjI4YTAwIi8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+SkJhxwAAHrFJREFUeNrUfAmUXGd15veWqlev1q7eF0ndau2LF8nybmQMNuCFYIhhMuOEQ4Yhk+CZBHPO5AwTZmCSDAc4zOCMYzPHBIawZUzAYIONNwy2YyxZsi1rl6ytV/VWXV379pb57v9KAgdbakndmcw756m6Xr2q99/v3fvd797/f9L2bViGf6qt/d98fMDNzf2eWyhc5uVzK53MdI+bz8X4PuRXKrrvOtAME5pte0Yi0TCSqZLZ1nFST6aO8P3LRqrlWzN/c/+JhRzT+r1Db/mZtpjgdHz8E7qby93VODn24frwifW1Y0ei8Lzz/0FdhzW4shzuX74v1N37LSOVum/6/nu8/6/Aaf/oH22tjwz9ZWX3rqsbE+Pmr38W33qDGIhw/yCs5YMwO7tBj4Aei0MzTfiOA69UBD0MztQEasePoT50DAQWxed+/obrECDHvvjSF8NL+z8987WvPPfPGpy2j/zB+6qH9n+5/NK25RIiskUvuwLRzVcgccONsDdezLtvnP8FPBeVPbtR+MXTKL/yEsovvxQYwVCMXnHV8cia9XdnvvHAw/+swCGXXFbZs+uh0o5ty06FTeq9H0DL+z+E2BVXL1rYll56EXM//B5yP37odNjFLr9q2L7o0jvITTv+n4JDTonUh45/r/DMU7d5lbImx9IfupNh9XGE+pac2Qm4N+oO6uUsHL6akTjsZEId17mLf2nzHEdjbBQzX7sf2e99J8DIjvqJd9z0E3LTh8hJ1X9ycIRXCs/+7LHakcMxeZ98z3vR9R/+DKGunjN+z+deyeWgze6D7mTgGQ24lQYwU4Tf0GEOXALdslCu1uEkOhDvWoIQUTLnA9LkSUx+6XPI//QR9d5aubqUuP6dt5yJjxYcnPQH/9X/yP30kU94xaJmb7wE7R+7C4l3vvus36u7QDUzCnNqJ6JmlowaC/zEp/XlCvJDQ6hMT8OwE/DDMeVBjbYBOLE22Ou2oi1uzWt8hZ89gZmv3ofK3tdI9DE/dcv77sn+/Xc/uejgJN9967P5Jx7dqnjl1veh57OfFzc+6/cy01l4h36BdEsWZjLEuLKBCI116UuzpSDUyFeFqSk0pmZQqDnQa0XE7AiKrobZ2BJseM+dsFo65sfdlTJO/tdPIfeTHwXjftctz+effGzruYBj3NWZmi+/hPVIZA/5ZYu87/7UZ9H1yf8ELRQ663ezJ8dQ3/ldtKfnYPaSi+IMvRCBqdfoStzDYcaNAa1Wg16oQOexbHYW06Uq8rU6ipUq6oVZTJQctK64CGH97Gwk40reeLOSCcV/+AVqR1/vj7/t7f8iddvtXy3v2Ob+yq6731pWzReY0kvbjhaf/8U6ScX9X/s7tN75+/MCNTd8BKGXv43uNSkYm94OtC4lGZBuEwTH0CUPA7UGvGMjqBwdQlX3YQwMoGX9BnQv60eZn43NZGHTy1pzx1GemTgnT5dx9n/9/ygJIeMXO8SeeWnO+ZxU2bv7lfLObUuMdBtW/PAJxK68Zn7AjI/D2/MY4ldvBFZey/Ahz1RzgMPLnpwlzzCR0DMwNMo4aCDc14VkZw9CZggJI4zWllZ0dfcibluIeFUs9WcQ2fcY5uZmzwkgkRMybhm/2CH2iHq/YHCSN77nxeJzz2yQvwe+/l1YK1bNa0BCJY3R15C6jpwWT8HfvY0H+YETJwFlGFLkGY8n1SrwI/QeIwQjHCFgZRjZDNyJUYweOYhcbhaJaBQNnns4U0HlxG7gl3+HQi5zTgDJuGX8sok9tcMHX7ggcNJ3/Mt7808/fpUC5pvfh7Vq7bwHUy8WkF7rwS+UUHpuB/yOPt5CEndlkr7O155OZimq6GwhGEYv3yd53PDhVItM3x4PtaMjGUejVoXneMQ4hRk/jMrUEGZ/+TCq9fq5AcTxix2yiV0tv/07f32m89+SkNt+/9/eMvfQg38ltU7Pp/8CyZtumfcgHHqI7u2DOXkEhVdGELl4A2uoNMGgp7S20INo1NQ0MM7d96ANDkBr4zgKBVUiaAQktGQZIvEko7CMDIHuTsXQ2dWFcLINJcqiytw0GnYbUp295wRQqKcPZlu7eA/qx49e4RbyO+LXvO31eYMjyrfw86d2OlOToZb33YHOP/nTcyuB6lnoI88zvk8gvno5zOUkYeoWhKh/S7kAhCMjAYqb1pGU6TnVMmBT6llRaB3dgShibLqui8PHTyBbLiHCwjQZFQ0URalYRNW00Dm4Yd5K+tQm2kxUdWXfbniF/PvdbOae2OVXN+YVVlISUPlGWaOg58+/cO71Yf4YRnYep/5JQh9cCpdG+OVsAECdAB06wXAqMlYJmk3QWgQ4DqXAtJ7lOUfHeK4Dt6UFs5kcZuhhw5NZHJ3OoUYtlGSZUSKRF6YnUKw2zkvhi132xZskxUdp74Pz8hwpInOPPPQl32loPX/25ySy1ed0USkPZnc/D3NuEunL1ir12zjOrEWjDfGGvQeASWabNYNAPzWPR96ZmAKGp+BnitQ6fE8wXSuMoVf2oJMpeP2G1cgVS8TVR55lxaoVK+l8eRw+dgzLN2+FbdvnDI7GItVMt7LU+DETx8gqr1z6Seyq606eERzNNLcRyRaplTr+8I/P+aLVIpXwa4+joydNXExkx/LQfAM2Fat/9KiQEbRrNwODBGaGGWffEWCU3EMP8Kl5XO7lUgnDh48hTWBb+nthLSeZ5wvI5YsIi+hkiC7p7cXuV16CG4pg2eqN5+U91vIVqB07iurBfRrtfg8p5J63BKftI39wa+6nP/4jIc7+B76lGlDnFE6ihnf/A9KFY9A7OlULoZTNIzcyweq7hNiSdmgb6Ykx3umDxxk+oyrMfNdDndfMMyONT89iaGQccYTR103uiVCvMXMlIxGMnZxGiGIwM1dAK/WQ4bvYt/MFrNpyPakqfl4ARS/djMzf/g0aJ8dTXqm0K37N1kNvyjnVQ/vvlX4MU7jq0J3rJiGVtOiu/FW3TC6oO+iIm4gbDgq8wxqzFhLMVkNM5zMF9YUCvWSsUESGHDM2MY2R4QmmcZs1GLMbM6UUpChVYLa3o5VckylWEY2EsOPV19Da2ooV6y5Coeqcd9tF7JQ2i9hND7rnTQlZWhDSwVN/f+zfndeFpAdjp9JwmYXK03PwpkjCDRrTnoIZtlB7jSFEL/KVMRojySW3RBGyU5ieySObKaCdqXqAXhc1pd5iCGksMzz+7TSwYe0KCmnyFoned2rY/tpe6BSThlO6wGbdXeq1vGP7wOR//9z1vwEOeeYL0tqUDt7ZGlVn8x9ndg5Rvw6jg6KOwERSUUQ0h9okB3/4JLRCWV3at2KoVjyMjLIKL9TRmepEV0sSsZDBtG1gZK6EV4cmcPDEBOaGMzBb2rGmsxWv7N2H/oHliDPEDu7fj4njBy8InFBvH1K/9dsQ+xsjQ59/A+dQ15iFpx//X9LNE8EnQum8Wrzca8OHEJo6DGMJxRk5ARRxWkNHvL2NhbeGTDaHgyNTeHjn63hq1xEMj88gHY0QFBam5KiyU8fQbA5PHh7G04ePYzKXQ4kZqizcxEy2oqMNuw/sw2S+hG4qaLeURTLdjt71l18QQJK5pOXqzmV7icPnqHs81WDjgX/vZGb06JYrEd18/hcRN5zTbXRQgfq5EqqlOizyQlG8YO9BFKhtZmse9tIbpjNzCFk2ahEbJ3NFeJoGg+flS2WMZUsYJeka5Jw6w2dOquuojSGGaWt0Ca5avw5P7DmMCC9Y9jREugYvuB8tdov95Z3bdcGDh76swCFT/56qXvnhhWwix3R6S4P1VME1UTcjmN7/OhwaWjEiGC65eJmEWyQB+1KZ8nhfMoyIRQ9wpJNhsjTwYGo+IvSgbYeHkK04cKQJVqvh+ovXYXl7Gv29SxDl7zZI5on+i9B/2dsXpGEfC8ARPD4s4CjOoRper+aUbrjpgn5cZHxNC2M630B9No8qxV5fxMSll2/C267YggSNn+Ld9+OdeHnWxbF6GJM03iAYlw/2YfPqQazt6kSt0cBc3cecmUDRbsWaDZcwldtI6D5iTIUx6TxWq3BYQlxy5VZW7ZEFASfxjnehicc6FWrtH7tr7cxX77MMxpy94eILi1vZe1eitnQzZp95HKPMLLf+8QdIyh1UwTn81vvfhrdvXIHtIxkMtNhoi1pI8UsD8QiSgzzHbsEGekhRFZqt2LBsKTnIQXdrGhfduBkrl3WoxpjoJ4fg5WeyWLJsxYJN9UTWXwTBoT4yZE391RfXmm4u97sq5i7ZvDATe+k09GtuwvEfPoSoCMyujqCh1U2Rpiepg0K4gaF3dXucBK1DY2ayJKvxVQpQgxnomrWDqJF8C/kK5qhzRCAOphNBVd+ow+O5S7q7UPBD/G7Pgs6FCQ4yaSi4mG4+p4jGWr1uQX5c9R9bujBwJQkuMxqkMIpBNBqBbxkhJejionUsahhyDqxmUBp+AJJhw0pEYNllpIplVvkNVh38IUqAQq0KN2xigPLAXrqK54YXFBzBQYFDXOg52RVBnTG4YBcQpbz8Ax9E5ZG/hTuR4fjDQSNd8pnDT2NW0GBnpkGlFkDameR7fh4y4c0WoZfrSiHLnJX0mquVKoqei6JLPuOxbqb+1FXXqWtpCwlOs9PpZjMrTTc726aEUN/SBbuADNZtXYHwTdezEqd6lUqbIaLA8L3g1dEUqTampqCxsDR7uoAplhR2BHpjDodGTyLBaruF70sEJc/qvcZwrBCwKNN+oqMV5vLVWOhNBGFT3rRJWNkBM3cs7FUIgO+nUDi8D4k+XrBQJSBeUC+pdqGBRrGGWWqctlAU/hyBGptEhRW6STBnqtQ75TKWUjxWmOfLLB9cFqBRK4L8bAavh5djY6x1Qb1G4UCNpsAp5COmVygorSPzOwu5yazLTLUFhWNjSAgpU+CBQChwdA0yA1wl77R0sxYbHseTjzzNkKlgz/FJrKG63rRmGWvTPKZZzYfIQ3Wvwe84TOUhlCMxtG65gaVXaME95xQOgot+agGAHo0t+IVKkQga6S7UJyeCNoWmqYTjSQOM3JG2TFidaVhpE+/aMohUMoKl/W145yUrsWFpN9N5ktmqzNKhoWJVJvNc04QTZcnDzxZjO4WD4KL7TTfXFuEuaEy7FuueoydzcKVFmoqzyLaYsTXV5jxZKaIepvo1pDvqYamdxpbepaiRpEfGJzA8nWENlWc0OmoWJ8k078vUOr0IbmNRwDmFg+BinlpN5TPVLjRA3SQ3rdCNF0ZGoB0fxdo1K9VEnuZqmOTrnvFxdL0+zezksZbKIsc6SopPsOQLM8NFO3Uk2i1xOISprkUVnJyZQLKtC1q9tCjg+I3GqY4oTFnLQvLRPMb2QvNOWHdUQ1xnYXho74voiccYOgwHckfSCmNTfw9W0VvmJnwkplI4MjsLz3WZ6cOId0TQuSTCkKpT93mI8MZNzE2hVmWa1/tQzEwjtXzhwREcVHgRF11PJFRcyRq8hd4mR4axdzxDlKIoW3FM6dL/NeT2oCsewvJ0EmZCxwFnHAcLoyhrRVbwZUxqsyhqBWLoKdFk6GGUSgXMzE7CZIjZVMUzlToqxdyCj/kUDoKLaSSS1QbGQk5mBuFlAwubFmNpmB2D6Esk0dbTjzQrCH/sZfisj3TGimUYqhq/hPXWZRtXUXhVobNan/VqyNarKoXnmO7jYR0sGlAq1xANhVn5s0heskYJQzueWtAxCw4qaxEX02htk3eJxugwsGnLgl6oratH7aezl1OCl9/PCiKMWr6k+sG9He1Id7UHk3hOGA0KQ4tCUaeuyWZyqDOsLMNFJ1O3s/46TG5/HA3NQN/SflimvuCe0xgfC8BpSWdMI5U+KmpflrQu5iYyP2JGyWu80zb5omFjLjuHfcfHkBybUdMyQ7MEjLWTaXisuutwyD8Rm57i1LFi7UWsytfh2JqNSKTS/C19UcZZOxrMDBvptqOmkUxt59831g4fWFRwVIkk/0rjPBpmxtLR6yVIwiwVpqdRLNUwky9SIzqIUB/F41HEo1GESc62Vg0qcm6DC1QgvyU4TRyIyzadd/LbqvP+2itY7K3OzOVoQXEp1bdM0LVG47BtEjaJtsHayae01hl2IZYJFoGxwiHuJsokZB+Lv5Vfe7WplFPf1We+et/B8NL+GgtQVPfvWdwrOywf9Hqglq2Q2lP0pJRlqwUC0ViCXhNDREBhmRCRXc1E8Nzs5KIDU92/V6pxCB6df/Kn+1XgWitXK18qPPPkol7cRAFmhOmZYaNmMukREYZYhy3gRJGOxZBOxJCMRRGjCDQp/GSKJhaLw5w5gZqsIVzErfDzJ0+1LQ6enrcK9fR+U2WTndsX7cIuSwJNHw8KUPEEGi7r9KQTGI4YSNqWmoeK2xHiFmJG09RUToTnWVYMRj4DbfdTqC8iOKUdgf2hviXfOg0O09a9ZmubJ5338qs7FxYU6VKUpknAu6B5VA2uFpTsp56B0Dzyi8GQCqvMFCJ4ElZ2lEAx7Gwpb2T1KEWkdexVNHb8EIXsBBa6shK7yzu3QXBgpXDv6Um98o5tXuyarTfXjx9d4jN9Juex4Pqs9EJQGuUMvOIeOskxGFazFqoTGJnSLTuBtqk7CMu50gNjRhKusUjYgp+ka+GcMMWibRjK68KlSfgnj6BWzMKRdT+s0OlgF9zXmbr3S6gdOgDisL3nv3zugdOeo+qgZQP/UZ4+yT3yg9NC6JzrErGd4NbLYyS2bTBmn4HlDsMwJIyi9BojaIuKO4lFaj1xsOuaryb17JAkfB9M9ojyvew2kZIF3CoU4+0EzEJydA/C278P54UHUXp9Byq5zHl7k9grdov9gsPp3s6pJSiVXS8Pxa68+iON0ZEWn0Iscf07z/iDs9NTOPnLX6JeKCLe3Y1aYRxO/jD07C6YhcMIMTPpfjhY7iZu0PCDRnu52RGUuoHlAKSyo9vUWTY0CJC0M8IEyGaohek5UQ44RCAVntKLZripxrxmEV8aQw+S6Wd/4gC8qSFpMKJcKGHb/Q9g5NlnlZiMDvTD1N5aNE59+fOo7tsD2n+i7/P33P3rU02/mrdZu+ETpZde/JE8fSILl95sGcqJJ57A8QcewPSOl1AeGUVeFOT9n8G6mzdCk/XBpizZtwOxJ/O1rjzwgOBVekfSO5a/xRNCUlW6JGXWWQ6BcAlEWFNLBIWSbF1XDlYnmELOkNCSdYTS3EEoAIkkrjUiCNfLQOYIvMoYHv3M/8ahF/ZC2mG7uCfXrMHKj34Ul33ybkXwbwj/qYngaRteS+x/Q1fw1xcv0XsOxS6/6l83xkZTjclJeV7gV54yPIxtd96J45/5DNwDBxBvNJBIp1kMllHjBdbecgM9QA/StN8EQFSttIgECPEWxTHca25AMhJR0kuiAJQ/Q0QlRM+xCVaUvBMmGRssUJW6phdpp8hFft9sGukFXUK1plAaaRSQB57cCWt0BunuTgrMCOrDIzjx1FM49J3vIL56DdpWrjxt1/hnP4XakUPqOa2+L/zPP3xDV/Afe4Z98aYPSC8j//iPT+uekZ/9DM9feikqjz6K3rY0Ont7WA0zezBcllK01TIVIFcI2hFiuMwuCCAuw4ZlgbrTcscr9WDtsec2q61geb/WpCCLXhOLkpBtpnKLxkv95KNJuFqwyFsP9BHLd7X2JzhmB2t4DHpSS4qayVbhGCHQQvAtXV3o5a4fPYaf3HwzXvrKV5q65in1+JHYS7vv+I1+8j9eE1h+ZcfJ5Ltv2VJ7/dBqWY46Z0Twyq23oo3VcmtvN28aXZ0jljuq8+66vFu1kTGUaGjfrdcCM8xK0sukqAM5RE3FhO3mhF7z8SFf0rh4USPAiHyjEzxdwkZuF1O6KjEEVCFtebomYgdhJHNeUbOZnpqaSbxQwrkjjX33/z0mfvQs4lLp65oid52vDn8rnKQKp5e++qOHkVq9Gu6D34AzOSER8ljPf/5vXzorOLIlb7r5YXc2c3f14L5Q9qEfwOYdt0m6YqvLUJHpWWmpKgLlxTVmo+Mv7kKaYdbyjmuC2U3xnEgoMFRmNyXEWC/BCwW8I8SiiLl5rhgqBkubNBYJ+EW8RzqHSY4xlQgAVxpJD26ANM/kq1KOtLRg1xe/jv1f+wESrS1qylh+1uc/Ze4Gw7AuN4BeZZOktRd/juhcRh7GrUS3XHn5m61DflNwqHsa8dvev6v62qt3WjTOYGHoOrwDHJir7DJQpueUmtO/Cd7ZCI05+thzcHMldF57KbSBXg44ERgmYSBEKD1qMcxo3nHhJ1HMstxWKWczKCsSNFY6Y/FksE5ZpIAwtNkkAlllIU2udFIBVpuYxZ4vPoChBx9Fe28vdIpIh17ZUNNneqChxHc5fodpr7ctib6EpdYEpW//4O1SR71pJ+FMD6MVssW/TqTjasGcU3JRqnuo0UWFAzK8SFYm3vm6RCJFAOOA5mZm0LZ2Bfpvuw7RJb0I04BQR5I1lUVyDPNmh9SCL81pErJ4Wa0SeFg8GoSTPCgiD4nM8Hix+YgmZYBbLaJWrlDTlFCdyaIyV8TcEWbMl/chd2IUyb4uaARDhGydHp3jJXLisDI+EZgcY5w/vzIVzK8fzRbve+9Y5i0XQJ71ST2n4b1ohnT1cEiu5KNCdSvTsnl6wASJ1yGnDJBgO/yga+MQvNzkLEMw8FKr2cORhQFhFpiaZJ9QsySQOyvTNNL2jMdgpmJwScIhfselBvJLFfJ3Q/WSZRGmxsxW4/F6qaymkuvNJkaM3mnxuxXenLAfcHSNXnKSXJYhKCn+bfM1wetelAqyXK7hbUuF9KvP9KSeOQ/Ze63n+rt1Q9uQiGqolTTUPZNe1CB1aBhBsPQvbdKjSHoewy/a0cJEw9QrPMNz4rJanAbLWpsCjYrT9UpM6WV+LmWBx+NZf5pZ2WFl4SLCu++K4QxHg4YVRRHoQc9ZNKMQa6KnUyWFaqNO0V0neLLogONTpYvPG+hjmnumGYltDNu1yVPA+PtLjn9tKnS2LsLZ2gyW7lWr3maeeJRCbElnXNbtOajL7CUNmdMDHtrAAckEv6bzVdeCxpYQN4/VpcoWgAigbcidpQq2NbU42xQP4qsnXKRDlQ3hZhkiK+MkCSSb+kZynNRh4hl5kmpKClN+L0SeqtC7HN5J8Ui1cJPjof+ClRhW8YuXtIRUFOcdf7To+pv6bOOs/83DvBqxkYheb3jaiqrjq77PypiJHvKCr7IGY1tWkihDAheOiNrkXRYhJ3bl5BlNfhbiZ9LZE0EnHBDmh57vKQ9Ud5sGyvFTNVeDf3sIAPaaGtLVggdltaZSrsr36GkaPcOjOeohuEAo0Gt8bLJNvKNFBTcyde/AnOOt6Ivo8+p8mPMtzqjL+IPa+nzDezYZ0reuIkBRGnmkUEPeC55MFPYvc7ARGi1hUJWZSi102pNkjrzM1GFZ0sQi10qtpUlL2VAPfUio+QRI9wNtYtNYAVSAk1aGeJkYb4V1gQwl8p9U8qIpTaZuAbPWDGVZw/NujnFzJDBxvOY+32sZW9vOZVHBfJ8OPr24x9C+MVX3UlSfV6VMTevnoKocTw8NiEmmQKCFigwVcfWGqiu9QLNpShUpkhIgfX5HQk9CwPX8oExQQjDwKKWFTEP9puhB8T4VrnK+8jxdnS8VvZxf94P6tpU1Xb9MGhL0mg//aM29Z3nE+J03s+dMTwef9/9IcKzibG0P648lDV0tSyixbKgz3WscfLgZ9wXyhrQBTJm84+AD3tFpoNCtoWK6Kv/riZzHNOvLfJXiLYZZI1g8oBMcRx5Ka36mKy8yVUhK9EnIiaZUHCjPbVg6UuGALSYcr3Sk7t16XdR89q3suLBs9RbboG0+t7fstHu6//11lnFLjC7FHbUqibTiquwknTyJfSkYNV9TISDLaOXOa2YgyKSVoLFodL2gbaHOFamvvFBJclXcG7qp1iPL7ERYSJgeK++VJxHcNOM+aQXm8Ov+RN19bJ/j33FTzKyef8/7AraNUXXh2/aWnMtXh/Xvh0P6MksEHPdG3VfC15NeDXdJyZor3kOj/GbbQRGtp4hcwsJQi57ILRJSSv57qrTwmg0xmfhTjS8JMfJThB4S5w2RzuGprdjwRoqO98Fe29zea+GCtgWZNtwYM3cQmP5y2bm9XvdOqCY1K+wodVE0RgOYv0PNolrCQ0JL95vEy92Xh14lVUuLQrSSFPE03hVV3KzfPWYn6ekwwGBbPqsLHaK7rFAgJplJT2Sr7u1x3qBuArMgE5GL8T8vNareVnr+X+pUoDT6Dd5ZaUi61pTilfAiTOrRonpTE8lxCRvJVlJjGtRGQrxSF50C4rQ+9UTA+y9SAnw6GTEW/H9eMrEIWyiiy0C3VsqOzmL1LhLshw0qbFHxdqjprOFfXTqF+f9vTCTniuv6+4jwN+l799mW5lmmsRhmLO5/aPYb80JVbxUd4nfpIJfRS1bSQbr5nsI66PFJopIo81WdSP3tSYXhT9DBjvDgy/z42wTj9YUc05k85/8KMAA80dgutXGo8gAAAABJRU5ErkJggg==);
+      background-size: 100%;
+      background-repeat: no-repeat;
+      background-position: center;
+      height: 65px;
+      width: 65px;
+      position: absolute;
+      right: 0;
+      top: -2px;
+      z-index: 9; }
+      body #inbenta-bot-sdk.inbenta .inbenta-bot__launcher__image + .inbenta-bot__launcher__text,
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar__launcher__image + .inbenta-bot__launcher__text {
+        margin-left: 0; }
+    body #inbenta-bot-sdk.inbenta .inbenta-bot__launcher__text,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar__launcher__text {
+      z-index: 1;
+      color: white;
+      font-size: 14px;
+      font-weight: 500;
+      padding-right: 45px;
+      line-height: 18px; }
+    body #inbenta-bot-sdk.inbenta .inbenta-bot__launcher:hover,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar__launcher:hover {
+      background-color: #b31e17;
+      color: white;
+      border-radius: 100px;
+      -webkit-box-shadow: none;
+              box-shadow: none; }
+    body #inbenta-bot-sdk.inbenta .inbenta-bot__launcher-mobile,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar__launcher-mobile {
+      -webkit-transition: all .5s ease-out;
+      transition: all .5s ease-out;
+      -webkit-transition-delay: 5s;
+              transition-delay: 5s;
+      width: 65px;
+      height: 65px; }
+      body #inbenta-bot-sdk.inbenta .inbenta-bot__launcher-mobile .inbenta-bot__launcher__text,
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar__launcher-mobile .inbenta-bot__launcher__text {
+        visibility: hidden;
+        opacity: 0;
+        -webkit-transition: visibility .1s ease-out, opacity .1s ease-out;
+        transition: visibility .1s ease-out, opacity .1s ease-out;
+        -webkit-transition-delay: 5s;
+                transition-delay: 5s; }
+  body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot-button,
+  body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot-button {
+    font-family: "futura-pt", futura, "Open Sans", "Trebuchet MS", Arial, sans-serif;
+    font-size: 13px;
+    background-color: #e0261d;
+    color: white;
+    border-radius: 0;
+    -webkit-box-shadow: none;
+            box-shadow: none;
+    -webkit-transition: all 0.3s cubic-bezier(0.3, 0.01, 0.6, 0.99) 0s;
+    transition: all 0.3s cubic-bezier(0.3, 0.01, 0.6, 0.99) 0s;
+    text-transform: uppercase;
+    font-weight: 500;
+    min-height: auto;
+    min-width: auto; }
+    body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot-button:hover:not([disabled]), body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot-button.clicked,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot-button:hover:not([disabled]),
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot-button.clicked {
+      background-color: #b31e17;
+      color: white;
+      -webkit-box-shadow: none;
+              box-shadow: none;
+      -webkit-transition: all 0.3s cubic-bezier(0.3, 0.01, 0.6, 0.99) 0s;
+      transition: all 0.3s cubic-bezier(0.3, 0.01, 0.6, 0.99) 0s;
+      font-weight: 500; }
+    body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot-button[disabled],
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot-button[disabled] {
+      background-color: #e0261d;
+      color: white;
+      opacity: 0.5;
+      font-weight: 500; }
+      body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot-button[disabled].clicked,
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot-button[disabled].clicked {
+        color: white;
+        background-color: #b31e17;
+        opacity: 0.5;
+        font-weight: 500; }
+    body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot-button-secondary,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot-button-secondary {
+      background-color: transparent;
+      color: #e0261d;
+      -webkit-box-shadow: none;
+              box-shadow: none;
+      border-radius: 0; }
+      body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot-button-secondary:hover:not([disabled]), body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot-button-secondary.clicked,
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot-button-secondary:hover:not([disabled]),
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot-button-secondary.clicked {
+        color: #b31e17; }
+        body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot-button-secondary:hover:not([disabled]) span:before, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot-button-secondary.clicked span:before,
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot-button-secondary:hover:not([disabled]) span:before,
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot-button-secondary.clicked span:before {
+          background-color: transparent; }
+  body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot-input,
+  body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot-input {
+    font-family: "futura-pt", futura, "Open Sans", "Trebuchet MS", Arial, sans-serif;
+    font-size: 14px;
+    background-color: white;
+    color: #333;
+    border-radius: 0;
+    -webkit-box-shadow: none;
+            box-shadow: none;
+    border: 1px solid #eee; }
+  body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot-dropdown__trigger,
+  body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot-dropdown__trigger {
+    background-color: white;
+    color: #e0261d;
+    border-radius: 0;
+    -webkit-box-shadow: none;
+            box-shadow: none;
+    padding: 10px 12px;
+    font-size: 14px;
+    border: 1px solid #e5e5e5;
+    margin-top: 8px;
+    cursor: pointer; }
+    body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot-dropdown__trigger:hover,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot-dropdown__trigger:hover {
+      background-color: white;
+      color: #b31e17; }
+    body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot-dropdown__trigger .trigger__action,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot-dropdown__trigger .trigger__action {
+      font-size: 14px; }
+  body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot-dropdown__menu,
+  body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot-dropdown__menu {
+    -webkit-box-shadow: none;
+            box-shadow: none;
+    border-radius: 0;
+    border: 1px solid #e5e5e5; }
+    body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot-dropdown__menu__item,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot-dropdown__menu__item {
+      padding: 10px 12px;
+      background-color: white;
+      color: #333;
+      font-size: 14px;
+      cursor: pointer; }
+      body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot-dropdown__menu__item + .inbenta-bot-dropdown__menu__item,
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot-dropdown__menu__item + .inbenta-bot-dropdown__menu__item {
+        border-top: 1px solid #e5e5e5; }
+      body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot-dropdown__menu__item:hover,
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot-dropdown__menu__item:hover {
+        color: #b31e17; }
+  body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot-dropdown ~ .content__status,
+  body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot-dropdown ~ .content__status {
+    display: -ms-flexbox;
+    display: -webkit-box;
+    display: flex;
+    -ms-justify-content: flex-end;
+    -webkit-box-pack: end;
+        -ms-flex-pack: end;
+            justify-content: flex-end;
+    position: relative;
+    top: 5px;
+    right: 0; }
+  body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble,
+  body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat,
+  body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble {
+    border-radius: 0;
+    -webkit-transition: all .5s ease-in;
+    transition: all .5s ease-in;
+    width: 570px;
+    max-width: 570px;
+    height: 480px;
+    background-color: white; }
+    body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat__header, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble__header,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat__header,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble__header {
+      background-color: white;
+      -webkit-box-shadow: 3px 2px 5px 0 #ccc;
+              box-shadow: 3px 2px 5px 0 #ccc;
+      padding: 11px 16px;
+      position: relative;
+      color: #333; }
+    body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .header__title, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .header__title,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .header__title,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .header__title {
+      display: -ms-flexbox;
+      display: -webkit-box;
+      display: flex;
+      -ms-align-items: center;
+      -webkit-box-align: center;
+          -ms-flex-align: center;
+              align-items: center;
+      font-family: "futura-pt", futura, "Open Sans", "Trebuchet MS", Arial, sans-serif;
+      font-size: 15px;
+      color: #333;
+      font-weight: 500;
+      text-transform: uppercase; }
+      body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .header__title:before, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .header__title:before,
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .header__title:before,
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .header__title:before {
+        background-image: url(../../assets/images/logo.adda68a4.svg);
+        background-size: 100%;
+        background-repeat: no-repeat;
+        background-position: center;
+        -ms-flex-shrink: 0;
+        -ms-flex-negative: 0;
+            flex-shrink: 0;
+        width: 33px;
+        height: 33px;
+        margin-right: 8px;
+        content: "";
+        display: block; }
+    body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .header__actions__icon, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .header__actions__icon,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .header__actions__icon,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .header__actions__icon {
+      background-image: url(../../assets/images/arrow-down.e42c3e00.svg);
+      background-size: 100%;
+      background-repeat: no-repeat;
+      background-position: center;
+      height: 15px;
+      width: 15px; }
+      body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .header__actions__icon + .header__actions__icon, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .header__actions__icon + .header__actions__icon,
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .header__actions__icon + .header__actions__icon,
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .header__actions__icon + .header__actions__icon {
+        padding-left: 0;
+        margin-left: 10px; }
+      body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .header__actions__icon:before, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .header__actions__icon:before,
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .header__actions__icon:before,
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .header__actions__icon:before {
+        display: none; }
+      body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .header__actions__icon--reset-session, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .header__actions__icon--reset-session,
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .header__actions__icon--reset-session,
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .header__actions__icon--reset-session {
+        display: none; }
+      body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .header__actions__icon--show-avatar, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .header__actions__icon--show-avatar,
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .header__actions__icon--show-avatar,
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .header__actions__icon--show-avatar {
+        background-image: url(../../assets/images/avatar-show.5b239a11.svg);
+        background-size: 100%;
+        background-repeat: no-repeat;
+        background-position: center;
+        height: 20px;
+        width: 20px; }
+        body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .header__actions__icon--show-avatar:before, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .header__actions__icon--show-avatar:before,
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .header__actions__icon--show-avatar:before,
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .header__actions__icon--show-avatar:before {
+          display: none; }
+      body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .header__actions__icon--hide-avatar, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .header__actions__icon--hide-avatar,
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .header__actions__icon--hide-avatar,
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .header__actions__icon--hide-avatar {
+        background-image: url(../../assets/images/avatar-close.385af4cd.svg);
+        background-size: 100%;
+        background-repeat: no-repeat;
+        background-position: center;
+        height: 20px;
+        width: 20px; }
+        body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .header__actions__icon--hide-avatar:before, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .header__actions__icon--hide-avatar:before,
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .header__actions__icon--hide-avatar:before,
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .header__actions__icon--hide-avatar:before {
+          display: none; }
+    body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .body__avatar-content, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .body__avatar-content,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .body__avatar-content,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .body__avatar-content {
+      -webkit-transition: all .5s ease-in;
+      transition: all .5s ease-in;
+      position: relative;
+      width: 250px;
+      max-width: 250px;
+      overflow: hidden;
+      background-color: white;
+      border-right: 1px solid #ededed; }
+      body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .body__avatar-content div, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .body__avatar-content div,
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .body__avatar-content div,
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .body__avatar-content div {
+        left: -10px; }
+    body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .body__wrapper, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .body__wrapper,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .body__wrapper,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .body__wrapper {
+      background-color: white;
+      padding: 16px 16px 0; }
+    body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .alert-box__title, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .alert-box__title,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .alert-box__title,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .alert-box__title {
+      font-family: "futura-pt", futura, "Open Sans", "Trebuchet MS", Arial, sans-serif;
+      color: #e0261d; }
+    body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .alert-box__message, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .alert-box__message,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .alert-box__message,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .alert-box__message {
+      font-family: "futura-pt", futura, "Open Sans", "Trebuchet MS", Arial, sans-serif; }
+    body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .messages__message, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .messages__message,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .messages__message,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .messages__message {
+      padding: 8px 0; }
+      body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .messages__message__content, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .messages__message__content,
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .messages__message__content,
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .messages__message__content {
+        font-family: "futura-pt", futura, "Open Sans", "Trebuchet MS", Arial, sans-serif;
+        font-size: 14px;
+        color: #333;
+        -webkit-box-shadow: 0 1px 3px -1px #ccc;
+                box-shadow: 0 1px 3px -1px #ccc;
+        padding: 8px 15px; }
+        body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .messages__message__content .content__text *, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .messages__message__content .content__text *,
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .messages__message__content .content__text *,
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .messages__message__content .content__text * {
+          font-size: 14px; }
+      body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .messages__message .extended_message_container, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .messages__message .extended_message_container,
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .messages__message .extended_message_container,
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .messages__message .extended_message_container {
+        -webkit-box-shadow: 0 1px 3px -1px #ccc;
+                box-shadow: 0 1px 3px -1px #ccc;
+        background-color: #f9f9f9;
+        border-radius: 3px; }
+        body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .messages__message .extended_message_container .messages__message__content, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .messages__message .extended_message_container .messages__message__content,
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .messages__message .extended_message_container .messages__message__content,
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .messages__message .extended_message_container .messages__message__content {
+          padding: 0; }
+          body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .messages__message .extended_message_container .messages__message__content .content__open-sidebubble, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .messages__message .extended_message_container .messages__message__content .content__open-sidebubble,
+          body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .messages__message .extended_message_container .messages__message__content .content__open-sidebubble,
+          body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .messages__message .extended_message_container .messages__message__content .content__open-sidebubble {
+            padding: 8px 15px;
+            margin-top: 0; }
+          body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .messages__message .extended_message_container .messages__message__content .content__text, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .messages__message .extended_message_container .messages__message__content .content__text,
+          body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .messages__message .extended_message_container .messages__message__content .content__text,
+          body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .messages__message .extended_message_container .messages__message__content .content__text {
+            padding: 8px 15px; }
+      body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .messages__message--sent .messages__message__content, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .messages__message--sent .messages__message__content,
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .messages__message--sent .messages__message__content,
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .messages__message--sent .messages__message__content {
+        background-color: #fce9e8;
+        color: #333;
+        border-radius: 3px; }
+        body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .messages__message--sent .messages__message__content, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .messages__message--sent .messages__message__content,
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .messages__message--sent .messages__message__content,
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .messages__message--sent .messages__message__content {
+          position: relative; }
+        body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .messages__message--sent .messages__message__content:after, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .messages__message--sent .messages__message__content:before, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .messages__message--sent .messages__message__content:after, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .messages__message--sent .messages__message__content:before,
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .messages__message--sent .messages__message__content:after,
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .messages__message--sent .messages__message__content:before,
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .messages__message--sent .messages__message__content:after,
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .messages__message--sent .messages__message__content:before {
+          left: 100%;
+          top: 50%;
+          border: solid transparent;
+          content: " ";
+          height: 0;
+          width: 0;
+          position: absolute;
+          pointer-events: none; }
+        body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .messages__message--sent .messages__message__content:after, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .messages__message--sent .messages__message__content:after,
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .messages__message--sent .messages__message__content:after,
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .messages__message--sent .messages__message__content:after {
+          border-color: transparent;
+          border-left-color: #fce9e8;
+          border-width: 7px;
+          margin-top: -7px; }
+        body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .messages__message--sent .messages__message__content:before, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .messages__message--sent .messages__message__content:before,
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .messages__message--sent .messages__message__content:before,
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .messages__message--sent .messages__message__content:before {
+          border-color: transparent;
+          border-left-color: transparent;
+          border-width: 8px;
+          margin-top: -8px; }
+      body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .messages__message--sent .content__text .autolink-url, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .messages__message--sent .content__text .autolink-url,
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .messages__message--sent .content__text .autolink-url,
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .messages__message--sent .content__text .autolink-url {
+        word-break: break-all;
+        -ms-word-break: break-all; }
+      body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .messages__message--received .messages__message__avatar, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .messages__message--received .messages__message__avatar,
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .messages__message--received .messages__message__avatar,
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .messages__message--received .messages__message__avatar {
+        background-image: url(../../assets/images/avatar-image.b0f3d8ae.jpg);
+        background-size: 70%;
+        background-repeat: no-repeat;
+        background-position: center 6px;
+        background-color: transparent;
+        -webkit-box-shadow: none;
+                box-shadow: none;
+        border-radius: 0;
+        width: 32px;
+        height: 32px;
+        margin: 0 8px 0 0; }
+        body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .messages__message--received .messages__message__avatar .inbenta-bot-icon--avatar, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .messages__message--received .messages__message__avatar .inbenta-bot-icon--avatar,
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .messages__message--received .messages__message__avatar .inbenta-bot-icon--avatar,
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .messages__message--received .messages__message__avatar .inbenta-bot-icon--avatar {
+          display: none; }
+      body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .messages__message--received .messages__message__content, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .messages__message--received .messages__message__content,
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .messages__message--received .messages__message__content,
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .messages__message--received .messages__message__content {
+        background-color: #f9f9f9;
+        color: #333;
+        border-radius: 3px; }
+        body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .messages__message--received .messages__message__content, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .messages__message--received .messages__message__content,
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .messages__message--received .messages__message__content,
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .messages__message--received .messages__message__content {
+          position: relative; }
+        body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .messages__message--received .messages__message__content:after, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .messages__message--received .messages__message__content:before, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .messages__message--received .messages__message__content:after, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .messages__message--received .messages__message__content:before,
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .messages__message--received .messages__message__content:after,
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .messages__message--received .messages__message__content:before,
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .messages__message--received .messages__message__content:after,
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .messages__message--received .messages__message__content:before {
+          right: 100%;
+          bottom: 10px;
+          border: solid transparent;
+          content: " ";
+          height: 0;
+          width: 0;
+          position: absolute;
+          pointer-events: none; }
+        body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .messages__message--received .messages__message__content:after, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .messages__message--received .messages__message__content:after,
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .messages__message--received .messages__message__content:after,
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .messages__message--received .messages__message__content:after {
+          border-color: transparent;
+          border-right-color: #f9f9f9;
+          border-width: 7px;
+          margin-top: -7px; }
+        body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .messages__message--received .messages__message__content:before, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .messages__message--received .messages__message__content:before,
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .messages__message--received .messages__message__content:before,
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .messages__message--received .messages__message__content:before {
+          border-color: transparent;
+          border-right-color: #f3f3f3;
+          border-width: 8px;
+          margin-top: -8px; }
+        body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .messages__message--received .messages__message__content .inbenta-bot-rating__content, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .messages__message--received .messages__message__content .inbenta-bot-rating__content,
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .messages__message--received .messages__message__content .inbenta-bot-rating__content,
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .messages__message--received .messages__message__content .inbenta-bot-rating__content {
+          background-color: #f9f9f9; }
+          body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .messages__message--received .messages__message__content .inbenta-bot-rating__content__buttons .inbenta-bot-button .inbenta-bot-icon:before, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .messages__message--received .messages__message__content .inbenta-bot-rating__content__buttons .inbenta-bot-button .inbenta-bot-icon:before,
+          body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .messages__message--received .messages__message__content .inbenta-bot-rating__content__buttons .inbenta-bot-button .inbenta-bot-icon:before,
+          body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .messages__message--received .messages__message__content .inbenta-bot-rating__content__buttons .inbenta-bot-button .inbenta-bot-icon:before {
+            color: white; }
+          body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .messages__message--received .messages__message__content .inbenta-bot-rating__content__buttons .inbenta-bot-button__text, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .messages__message--received .messages__message__content .inbenta-bot-rating__content__buttons .inbenta-bot-button__text,
+          body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .messages__message--received .messages__message__content .inbenta-bot-rating__content__buttons .inbenta-bot-button__text,
+          body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .messages__message--received .messages__message__content .inbenta-bot-rating__content__buttons .inbenta-bot-button__text {
+            color: white; }
+          body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .messages__message--received .messages__message__content .inbenta-bot-rating__content__buttons .inbenta-bot-button:hover, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .messages__message--received .messages__message__content .inbenta-bot-rating__content__buttons .inbenta-bot-button:hover,
+          body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .messages__message--received .messages__message__content .inbenta-bot-rating__content__buttons .inbenta-bot-button:hover,
+          body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .messages__message--received .messages__message__content .inbenta-bot-rating__content__buttons .inbenta-bot-button:hover {
+            background-color: #b31e17; }
+          body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .messages__message--received .messages__message__content .inbenta-bot-rating__content__comment .comment__wrapper__textarea, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .messages__message--received .messages__message__content .inbenta-bot-rating__content__comment .comment__wrapper__textarea,
+          body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .messages__message--received .messages__message__content .inbenta-bot-rating__content__comment .comment__wrapper__textarea,
+          body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .messages__message--received .messages__message__content .inbenta-bot-rating__content__comment .comment__wrapper__textarea {
+            border-radius: 0;
+            -webkit-box-shadow: none;
+                    box-shadow: none;
+            border: 1px solid #f6f6f6; }
+            body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .messages__message--received .messages__message__content .inbenta-bot-rating__content__comment .comment__wrapper__textarea:hover, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .messages__message--received .messages__message__content .inbenta-bot-rating__content__comment .comment__wrapper__textarea:hover,
+            body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .messages__message--received .messages__message__content .inbenta-bot-rating__content__comment .comment__wrapper__textarea:hover,
+            body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .messages__message--received .messages__message__content .inbenta-bot-rating__content__comment .comment__wrapper__textarea:hover {
+              border: 1px solid #f6f6f6; }
+      body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .messages__message--received .content__label, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .messages__message--received .content__label,
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .messages__message--received .content__label,
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .messages__message--received .content__label {
+        display: block;
+        opacity: 1;
+        text-transform: uppercase; }
+      body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .messages__message--system .messages__message__content, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .messages__message--system .messages__message__content,
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .messages__message--system .messages__message__content,
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .messages__message--system .messages__message__content {
+        background-color: #f9f9f9;
+        color: #333;
+        border-radius: 0; }
+    body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .content__open-sidebubble__phrase, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .content__open-sidebubble__phrase,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .content__open-sidebubble__phrase,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .content__open-sidebubble__phrase {
+      color: #e0261d;
+      font-family: "futura-pt", futura, "Open Sans", "Trebuchet MS", Arial, sans-serif;
+      font-weight: 500;
+      margin: 0; }
+    body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .content__open-sidebubble__icon, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .content__open-sidebubble__icon,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .content__open-sidebubble__icon,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .content__open-sidebubble__icon {
+      color: #e0261d;
+      margin: 0; }
+    body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .content__open-sidebubble:hover, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .content__open-sidebubble:hover,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .content__open-sidebubble:hover,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .content__open-sidebubble:hover {
+      background-color: transparent;
+      -webkit-box-shadow: none;
+              box-shadow: none; }
+      body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .content__open-sidebubble:hover .content__open-sidebubble__phrase,
+      body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .content__open-sidebubble:hover .content__open-sidebubble__icon, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .content__open-sidebubble:hover .content__open-sidebubble__phrase,
+      body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .content__open-sidebubble:hover .content__open-sidebubble__icon,
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .content__open-sidebubble:hover .content__open-sidebubble__phrase,
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .content__open-sidebubble:hover .content__open-sidebubble__icon,
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .content__open-sidebubble:hover .content__open-sidebubble__phrase,
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .content__open-sidebubble:hover .content__open-sidebubble__icon {
+        color: #b31e17; }
+    body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .content__buttons, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .content__buttons,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .content__buttons,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .content__buttons {
+      margin: 0; }
+      body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .content__buttons-wrapper, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .content__buttons-wrapper,
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .content__buttons-wrapper,
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .content__buttons-wrapper {
+        margin-top: 8px; }
+      body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .content__buttons--multiple-choise, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .content__buttons--multiple-choise,
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .content__buttons--multiple-choise,
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .content__buttons--multiple-choise {
+        padding-top: 6px; }
+        body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .content__buttons--multiple-choise .inbenta-bot-icon--faq-icon, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .content__buttons--multiple-choise .inbenta-bot-icon--faq-icon,
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .content__buttons--multiple-choise .inbenta-bot-icon--faq-icon,
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .content__buttons--multiple-choise .inbenta-bot-icon--faq-icon {
+          display: none;
+          margin-right: 5px; }
+          body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .content__buttons--multiple-choise .inbenta-bot-icon--faq-icon:before, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .content__buttons--multiple-choise .inbenta-bot-icon--faq-icon:before,
+          body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .content__buttons--multiple-choise .inbenta-bot-icon--faq-icon:before,
+          body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .content__buttons--multiple-choise .inbenta-bot-icon--faq-icon:before {
+            color: #e0261d; }
+        body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .content__buttons--multiple-choise .inbenta-bot-button, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .content__buttons--multiple-choise .inbenta-bot-button,
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .content__buttons--multiple-choise .inbenta-bot-button,
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .content__buttons--multiple-choise .inbenta-bot-button {
+          padding: 6px 12px;
+          color: white;
+          font-size: 13px;
+          font-weight: 500;
+          background-color: #e0261d; }
+          body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .content__buttons--multiple-choise .inbenta-bot-button:hover:not([disabled]), body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .content__buttons--multiple-choise .inbenta-bot-button.clicked, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .content__buttons--multiple-choise .inbenta-bot-button:hover:not([disabled]), body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .content__buttons--multiple-choise .inbenta-bot-button.clicked,
+          body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .content__buttons--multiple-choise .inbenta-bot-button:hover:not([disabled]),
+          body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .content__buttons--multiple-choise .inbenta-bot-button.clicked,
+          body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .content__buttons--multiple-choise .inbenta-bot-button:hover:not([disabled]),
+          body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .content__buttons--multiple-choise .inbenta-bot-button.clicked {
+            background-color: #b31e17;
+            color: white; }
+            body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .content__buttons--multiple-choise .inbenta-bot-button:hover:not([disabled]) .inbenta-bot-icon--faq-icon:before, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .content__buttons--multiple-choise .inbenta-bot-button.clicked .inbenta-bot-icon--faq-icon:before, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .content__buttons--multiple-choise .inbenta-bot-button:hover:not([disabled]) .inbenta-bot-icon--faq-icon:before, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .content__buttons--multiple-choise .inbenta-bot-button.clicked .inbenta-bot-icon--faq-icon:before,
+            body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .content__buttons--multiple-choise .inbenta-bot-button:hover:not([disabled]) .inbenta-bot-icon--faq-icon:before,
+            body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .content__buttons--multiple-choise .inbenta-bot-button.clicked .inbenta-bot-icon--faq-icon:before,
+            body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .content__buttons--multiple-choise .inbenta-bot-button:hover:not([disabled]) .inbenta-bot-icon--faq-icon:before,
+            body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .content__buttons--multiple-choise .inbenta-bot-button.clicked .inbenta-bot-icon--faq-icon:before {
+              color: #b31e17; }
+          body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .content__buttons--multiple-choise .inbenta-bot-button[disabled], body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .content__buttons--multiple-choise .inbenta-bot-button[disabled],
+          body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .content__buttons--multiple-choise .inbenta-bot-button[disabled],
+          body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .content__buttons--multiple-choise .inbenta-bot-button[disabled] {
+            background-color: #e0261d;
+            opacity: .5; }
+          body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .content__buttons--multiple-choise .inbenta-bot-button.clicked, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .content__buttons--multiple-choise .inbenta-bot-button.clicked,
+          body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .content__buttons--multiple-choise .inbenta-bot-button.clicked,
+          body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .content__buttons--multiple-choise .inbenta-bot-button.clicked {
+            color: white;
+            background-color: #b31e17; }
+        body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .content__buttons--multiple-choise[disabled], body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .content__buttons--multiple-choise[disabled],
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .content__buttons--multiple-choise[disabled],
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .content__buttons--multiple-choise[disabled] {
+          opacity: 0.8; }
+      body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .content__buttons--download .inbenta-bot-button, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .content__buttons--download .inbenta-bot-button,
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .content__buttons--download .inbenta-bot-button,
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .content__buttons--download .inbenta-bot-button {
+        color: #e0261d;
+        background-color: transparent; }
+        body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .content__buttons--download .inbenta-bot-button:hover:not([disabled]), body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .content__buttons--download .inbenta-bot-button.clicked, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .content__buttons--download .inbenta-bot-button:hover:not([disabled]), body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .content__buttons--download .inbenta-bot-button.clicked,
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .content__buttons--download .inbenta-bot-button:hover:not([disabled]),
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .content__buttons--download .inbenta-bot-button.clicked,
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .content__buttons--download .inbenta-bot-button:hover:not([disabled]),
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .content__buttons--download .inbenta-bot-button.clicked {
+          background-color: transparent;
+          color: #b31e17; }
+      body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .content__buttons--attached .inbenta-bot-button, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .content__buttons--attached .inbenta-bot-button,
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .content__buttons--attached .inbenta-bot-button,
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .content__buttons--attached .inbenta-bot-button {
+        color: #e0261d;
+        background-color: transparent; }
+        body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .content__buttons--attached .inbenta-bot-button:hover:not([disabled]), body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .content__buttons--attached .inbenta-bot-button.clicked, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .content__buttons--attached .inbenta-bot-button:hover:not([disabled]), body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .content__buttons--attached .inbenta-bot-button.clicked,
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .content__buttons--attached .inbenta-bot-button:hover:not([disabled]),
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .content__buttons--attached .inbenta-bot-button.clicked,
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .content__buttons--attached .inbenta-bot-button:hover:not([disabled]),
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .content__buttons--attached .inbenta-bot-button.clicked {
+          background-color: transparent;
+          color: #b31e17; }
+    body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .content__related-contents, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .content__related-contents,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .content__related-contents,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .content__related-contents {
+      border-radius: 0;
+      background-color: #f9f9f9;
+      padding: 8px 15px;
+      border-top: 1px solid #e7e7e7; }
+      body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .content__related-contents .content__related__show, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .content__related-contents .content__related__show,
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .content__related-contents .content__related__show,
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .content__related-contents .content__related__show {
+        display: -ms-flexbox;
+        display: -webkit-box;
+        display: flex;
+        -ms-justify-content: space-between;
+        -webkit-box-pack: justify;
+            -ms-flex-pack: justify;
+                justify-content: space-between;
+        padding: 0;
+        font-size: 13px; }
+    body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .content__related__show, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .content__related__show,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .content__related__show,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .content__related__show {
+      font-family: "futura-pt", futura, "Open Sans", "Trebuchet MS", Arial, sans-serif;
+      font-size: 14px;
+      background-color: #f9f9f9;
+      border-radius: 0;
+      color: #333; }
+      body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .content__related__show:hover, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .content__related__show:hover,
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .content__related__show:hover,
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .content__related__show:hover {
+        background-color: #f9f9f9;
+        color: #333; }
+    body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .content__related__icon--closed:before, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .content__related__icon--closed:before,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .content__related__icon--closed:before,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .content__related__icon--closed:before {
+      color: #e0261d; }
+    body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .content__related__icon--opened:before, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .content__related__icon--opened:before,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .content__related__icon--opened:before,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .content__related__icon--opened:before {
+      color: #e0261d; }
+    body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .content__related-buttons, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .content__related-buttons,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .content__related-buttons,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .content__related-buttons {
+      margin: 0; }
+    body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .content__related__button, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .content__related__button,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .content__related__button,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .content__related__button {
+      font-family: "futura-pt", futura, "Open Sans", "Trebuchet MS", Arial, sans-serif;
+      font-size: 14px;
+      background-color: transparent;
+      color: #e0261d;
+      border-radius: 0;
+      padding: 4px 0; }
+      body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .content__related__button--active, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .content__related__button:hover:not([disabled]), body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .content__related__button:focus, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .content__related__button--active, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .content__related__button:hover:not([disabled]), body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .content__related__button:focus,
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .content__related__button--active,
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .content__related__button:hover:not([disabled]),
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .content__related__button:focus,
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .content__related__button--active,
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .content__related__button:hover:not([disabled]),
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .content__related__button:focus {
+        background-color: transparent;
+        color: #b31e17; }
+      body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .content__related__button:first-child, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .content__related__button:first-child,
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .content__related__button:first-child,
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .content__related__button:first-child {
+        margin-top: 10px; }
+    body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat__footer, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble__footer,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat__footer,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble__footer {
+      border-top: 1px solid #ededed;
+      margin: 0; }
+    body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .footer__chat-activity .activity__content, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .footer__chat-activity .activity__content,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .footer__chat-activity .activity__content,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .footer__chat-activity .activity__content {
+      background-color: #f9f9f9;
+      color: #333;
+      border-radius: 3px;
+      -webkit-box-shadow: 0 1px 3px -1px #ccc;
+              box-shadow: 0 1px 3px -1px #ccc;
+      padding: 8px 15px; }
+    body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .footer__chat-activity .activity__avatar, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .footer__chat-activity .activity__avatar,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .footer__chat-activity .activity__avatar,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .footer__chat-activity .activity__avatar {
+      background-image: url(../../assets/images/avatar-image.b0f3d8ae.jpg);
+      background-size: 70%;
+      background-repeat: no-repeat;
+      background-position: center 6px;
+      background-color: transparent;
+      -webkit-box-shadow: none;
+              box-shadow: none;
+      border-radius: 0;
+      width: 32px;
+      height: 32px;
+      margin: 0 8px 0 0; }
+      body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .footer__chat-activity .activity__avatar .inbenta-bot-icon, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .footer__chat-activity .activity__avatar .inbenta-bot-icon,
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .footer__chat-activity .activity__avatar .inbenta-bot-icon,
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .footer__chat-activity .activity__avatar .inbenta-bot-icon {
+        display: none; }
+        body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .footer__chat-activity .activity__avatar .inbenta-bot-icon--avatar:before, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .footer__chat-activity .activity__avatar .inbenta-bot-icon--avatar:before,
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .footer__chat-activity .activity__avatar .inbenta-bot-icon--avatar:before,
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .footer__chat-activity .activity__avatar .inbenta-bot-icon--avatar:before {
+          color: white; }
+    body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .footer__chat-activity .activity__dot, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .footer__chat-activity .activity__dot,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .footer__chat-activity .activity__dot,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .footer__chat-activity .activity__dot {
+      background-color: #e0261d; }
+    body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .footer__chat-activity .activity__text, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .footer__chat-activity .activity__text,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .footer__chat-activity .activity__text,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .footer__chat-activity .activity__text {
+      color: #333; }
+    body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .footer__form, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .footer__form,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .footer__form,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .footer__form {
+      background-color: white;
+      -webkit-box-shadow: 0 1px 6px -1px #ccc;
+              box-shadow: 0 1px 6px -1px #ccc;
+      margin-bottom: 24px; }
+      body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .footer__form__input, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .footer__form__input,
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .footer__form__input,
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .footer__form__input {
+        color: #333;
+        font-size: 14px;
+        height: 48px;
+        border: none;
+        background-color: white;
+        -webkit-box-shadow: none;
+                box-shadow: none;
+        margin: 0;
+        font-weight: 500; }
+        body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .footer__form__input::-webkit-input-placeholder, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .footer__form__input::-webkit-input-placeholder,
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .footer__form__input::-webkit-input-placeholder,
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .footer__form__input::-webkit-input-placeholder {
+          color: #D4D4D4;
+          opacity: 1; }
+        body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .footer__form__input::-moz-placeholder, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .footer__form__input::-moz-placeholder,
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .footer__form__input::-moz-placeholder,
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .footer__form__input::-moz-placeholder {
+          color: #D4D4D4;
+          opacity: 1; }
+        body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .footer__form__input:-ms-input-placeholder, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .footer__form__input:-ms-input-placeholder,
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .footer__form__input:-ms-input-placeholder,
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .footer__form__input:-ms-input-placeholder {
+          color: #D4D4D4;
+          opacity: 1; }
+        body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .footer__form__input:-moz-placeholder, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .footer__form__input:-moz-placeholder,
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .footer__form__input:-moz-placeholder,
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .footer__form__input:-moz-placeholder {
+          color: #D4D4D4;
+          opacity: 1; }
+        body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .footer__form__input[disabled], body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .footer__form__input:hover[disabled], body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .footer__form__input[disabled], body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .footer__form__input:hover[disabled],
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .footer__form__input[disabled],
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .footer__form__input:hover[disabled],
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .footer__form__input[disabled],
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .footer__form__input:hover[disabled] {
+          border: none;
+          background-color: white; }
+      body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .footer__form__button, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .footer__form__button,
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .footer__form__button,
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .footer__form__button {
+        background-color: white;
+        height: 48px;
+        -webkit-box-shadow: none;
+                box-shadow: none;
+        margin: 0; }
+        body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .footer__form__button .inbenta-bot-icon--send, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .footer__form__button .inbenta-bot-icon--send,
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .footer__form__button .inbenta-bot-icon--send,
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .footer__form__button .inbenta-bot-icon--send {
+          background-image: url(../../assets/images/icon-send.91c64c93.svg);
+          background-size: 100%;
+          background-repeat: no-repeat;
+          background-position: center;
+          height: 18px;
+          width: 18px; }
+          body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .footer__form__button .inbenta-bot-icon--send:before, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .footer__form__button .inbenta-bot-icon--send:before,
+          body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .footer__form__button .inbenta-bot-icon--send:before,
+          body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .footer__form__button .inbenta-bot-icon--send:before {
+            display: none; }
+        body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .footer__form__button .inbenta-bot-icon:before, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .footer__form__button .inbenta-bot-icon:before,
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .footer__form__button .inbenta-bot-icon:before,
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .footer__form__button .inbenta-bot-icon:before {
+          color: #e0261d; }
+        body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .footer__form__button:hover:not([disabled]), body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .footer__form__button:hover:not([disabled]),
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .footer__form__button:hover:not([disabled]),
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .footer__form__button:hover:not([disabled]) {
+          background-color: white;
+          color: #b31e17; }
+          body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .footer__form__button:hover:not([disabled]) .inbenta-bot-icon:before, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .footer__form__button:hover:not([disabled]) .inbenta-bot-icon:before,
+          body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .footer__form__button:hover:not([disabled]) .inbenta-bot-icon:before,
+          body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .footer__form__button:hover:not([disabled]) .inbenta-bot-icon:before {
+            color: #b31e17; }
+        body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .footer__form__button.footer__form__button--attach .inbenta-bot-icon:before, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .footer__form__button.footer__form__button--attach .inbenta-bot-icon:before,
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .footer__form__button.footer__form__button--attach .inbenta-bot-icon:before,
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .footer__form__button.footer__form__button--attach .inbenta-bot-icon:before {
+          color: #e0261d; }
+        body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .footer__form__button.footer__form__button--attach:hover:not([disabled]) .inbenta-bot-icon:before, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .footer__form__button.footer__form__button--attach:hover:not([disabled]) .inbenta-bot-icon:before,
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .footer__form__button.footer__form__button--attach:hover:not([disabled]) .inbenta-bot-icon:before,
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .footer__form__button.footer__form__button--attach:hover:not([disabled]) .inbenta-bot-icon:before {
+          color: #b31e17; }
+      body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .footer__form__counter-content, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .footer__form__counter-content,
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .footer__form__counter-content,
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .footer__form__counter-content {
+        background-color: white; }
+    body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat__confirmation, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble__confirmation,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat__confirmation,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble__confirmation {
+      font-family: "futura-pt", futura, "Open Sans", "Trebuchet MS", Arial, sans-serif;
+      border-radius: 0; }
+      body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat__confirmation .confirmation-box, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble__confirmation .confirmation-box,
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat__confirmation .confirmation-box,
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble__confirmation .confirmation-box {
+        border-radius: 0; }
+        body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat__confirmation .confirmation-box__icon:before, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble__confirmation .confirmation-box__icon:before,
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat__confirmation .confirmation-box__icon:before,
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble__confirmation .confirmation-box__icon:before {
+          color: #e0261d; }
+        body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat__confirmation .confirmation-box__title, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble__confirmation .confirmation-box__title,
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat__confirmation .confirmation-box__title,
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble__confirmation .confirmation-box__title {
+          font-family: "futura-pt", futura, "Open Sans", "Trebuchet MS", Arial, sans-serif;
+          color: #333;
+          text-align: center;
+          font-size: 14px; }
+        body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat__confirmation .confirmation-box__subtitle, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble__confirmation .confirmation-box__subtitle,
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat__confirmation .confirmation-box__subtitle,
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble__confirmation .confirmation-box__subtitle {
+          font-family: "futura-pt", futura, "Open Sans", "Trebuchet MS", Arial, sans-serif;
+          font-size: 13px; }
+        body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat__confirmation .confirmation-box__buttons .inbenta-bot-button, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble__confirmation .confirmation-box__buttons .inbenta-bot-button,
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat__confirmation .confirmation-box__buttons .inbenta-bot-button,
+        body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble__confirmation .confirmation-box__buttons .inbenta-bot-button {
+          font-family: "futura-pt", futura, "Open Sans", "Trebuchet MS", Arial, sans-serif; }
+  body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble,
+  body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble {
+    width: 336px; }
+    body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .header__title,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .header__title {
+      font-size: 15px; }
+      body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .header__title:before,
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .header__title:before {
+        display: none; }
+  body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot-rating__content,
+  body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot-rating__content {
+    background-color: #F6F6F6; }
+    body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot-rating__content__phrase,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot-rating__content__phrase {
+      color: #333; }
+    body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot-rating__content__buttons .inbenta-bot-button,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot-rating__content__buttons .inbenta-bot-button {
+      background-color: #e0261d; }
+      body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot-rating__content__buttons .inbenta-bot-button + .inbenta-bot-button,
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot-rating__content__buttons .inbenta-bot-button + .inbenta-bot-button {
+        margin-left: 8px; }
+      body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot-rating__content__buttons .inbenta-bot-button__text,
+      body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot-rating__content__buttons .inbenta-bot-button__text {
+        color: white; }
+    body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot-rating__content .inbenta-bot-icon--rating-yes:before,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot-rating__content .inbenta-bot-icon--rating-yes:before {
+      color: white; }
+    body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot-rating__content .inbenta-bot-icon--rating-no:before,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot-rating__content .inbenta-bot-icon--rating-no:before {
+      color: white; }
+    body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot-rating__content__comment .comment__phrase,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot-rating__content__comment .comment__phrase {
+      color: #333;
+      margin: 0; }
+    body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot-rating__content__thanks,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot-rating__content__thanks {
+      color: #333; }
+  body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__powered,
+  body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__powered {
+    display: -ms-flexbox;
+    display: -webkit-box;
+    display: flex;
+    -ms-justify-content: center;
+    -webkit-box-pack: center;
+        -ms-flex-pack: center;
+            justify-content: center; }
+  body #inbenta-bot-sdk.inbenta .inbenta-bot .loader__load__inner,
+  body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .loader__load__inner {
+    stroke: #e0261d; }
+  body #inbenta-bot-sdk.inbenta .inbenta-bot--hidden .inbenta-bot__chat,
+  body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar--hidden .inbenta-bot__chat {
+    width: 350px;
+    max-width: 350px; }
+    body #inbenta-bot-sdk.inbenta .inbenta-bot--hidden .inbenta-bot__chat .body__avatar-content,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar--hidden .inbenta-bot__chat .body__avatar-content {
+      width: 0px;
+      max-width: 0px; }
+
+html.inbenta-bot--msie-11 #inbenta-bot-sdk.inbenta .inbenta-bot__chat .messages__message__content:after, html.inbenta-bot--msie-11 #inbenta-bot-sdk.inbenta .inbenta-bot__chat .messages__message__content:before, html.inbenta-bot--msie-11 #inbenta-bot-sdk.inbenta .inbenta-bot__bubble .messages__message__content:after, html.inbenta-bot--msie-11 #inbenta-bot-sdk.inbenta .inbenta-bot__bubble .messages__message__content:before,
+html.inbenta-bot--msie-11 #inbenta-bot-sdk.inbenta .inbenta-bot-avatar__chat .messages__message__content:after,
+html.inbenta-bot--msie-11 #inbenta-bot-sdk.inbenta .inbenta-bot-avatar__chat .messages__message__content:before,
+html.inbenta-bot--msie-11 #inbenta-bot-sdk.inbenta .inbenta-bot-avatar__bubble .messages__message__content:after,
+html.inbenta-bot--msie-11 #inbenta-bot-sdk.inbenta .inbenta-bot-avatar__bubble .messages__message__content:before {
+  display: none; }
+
+html.inbenta-bot--msie-11 #inbenta-bot-sdk.inbenta .inbenta-bot__chat .messages__message__content .content__text .autolink-url, html.inbenta-bot--msie-11 #inbenta-bot-sdk.inbenta .inbenta-bot__bubble .messages__message__content .content__text .autolink-url,
+html.inbenta-bot--msie-11 #inbenta-bot-sdk.inbenta .inbenta-bot-avatar__chat .messages__message__content .content__text .autolink-url,
+html.inbenta-bot--msie-11 #inbenta-bot-sdk.inbenta .inbenta-bot-avatar__bubble .messages__message__content .content__text .autolink-url {
+  display: block;
+  word-break: break-all; }
+
+html.inbenta-bot--msie-11 #inbenta-bot-sdk.inbenta .inbenta-bot__chat .messages__message .extended_message_container .messages__message__content .content__related__show, html.inbenta-bot--msie-11 #inbenta-bot-sdk.inbenta .inbenta-bot__bubble .messages__message .extended_message_container .messages__message__content .content__related__show,
+html.inbenta-bot--msie-11 #inbenta-bot-sdk.inbenta .inbenta-bot-avatar__chat .messages__message .extended_message_container .messages__message__content .content__related__show,
+html.inbenta-bot--msie-11 #inbenta-bot-sdk.inbenta .inbenta-bot-avatar__bubble .messages__message .extended_message_container .messages__message__content .content__related__show {
+  font-size: 13px;
+  padding: 0; }
+
+@media (max-width: 768px) {
+  body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble,
+  body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat,
+  body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble {
+    border-radius: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    -webkit-transition: none;
+    transition: none; }
+    body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .header__actions__icon--show-avatar, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .header__actions__icon--hide-avatar, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .header__actions__icon--show-avatar, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .header__actions__icon--hide-avatar,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .header__actions__icon--show-avatar,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .header__actions__icon--hide-avatar,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .header__actions__icon--show-avatar,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .header__actions__icon--hide-avatar {
+      display: none; }
+    body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .body__avatar-content, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .body__avatar-content,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .body__avatar-content,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .body__avatar-content {
+      display: none; }
+    body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__chat .body__wrapper, body #inbenta-bot-sdk.inbenta .inbenta-bot .inbenta-bot__bubble .body__wrapper,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__chat .body__wrapper,
+    body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar .inbenta-bot__bubble .body__wrapper {
+      width: 100%;
+      max-width: 100%; } }
+
+@media (max-width: 480px) {
+  body #inbenta-bot-sdk.inbenta .inbenta-bot__launcher,
+  body #inbenta-bot-sdk.inbenta .inbenta-bot-avatar__launcher {
+    bottom: 30px !important; } }

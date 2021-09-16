@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="12px" height="15px" viewBox="0 0 12 15" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>Icon/Acrobat</title>
+    <g id="X.X---ICONS-+-STYLEGUIDE" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="1280w-X.X-STYLEGUIDE" transform="translate(-180.000000, -2118.000000)">
+            <g id="Links" transform="translate(180.000000, 1738.000000)">
+                <g id="Downloads" transform="translate(0.000000, 274.000000)">
+                    <g id="Download-IMG" transform="translate(0.000000, 104.000000)">
+                        <g id="adobe-acrobat-icon" transform="translate(0.000000, 2.000000)">
+                            <polygon id="Rectangle" fill="#50DAE3" points="0 0 8 0 12 3.75 12 15 0 15"></polygon>
+                            <g id="Group" transform="translate(1.500000, 5.377358)" fill="#30B3BC">
+                                <polygon id="Triangle" points="2.55 1.41509434 5.1 6.22641509 0 6.22641509"></polygon>
+                                <ellipse id="Oval-4" cx="6.15" cy="0.70754717" rx="1" ry="1"></ellipse>
+                            </g>
+                            <g id="Group" transform="translate(2.400000, 5.094340)">
+                                <polygon id="Triangle" fill="#FFFFFF" points="2.55 1.13207547 5.1 5.94339623 0 5.94339623"></polygon>
+                                <polygon id="Triangle" fill="#30B3BC" points="4.35 2.83018868 6.3 6.50943396 2.4 6.50943396"></polygon>
+                                <polygon id="Triangle" fill="#FFFFFF" points="5.25 2.26415094 7.2 5.94339623 3.3 5.94339623"></polygon>
+                                <ellipse id="Oval-4" fill="#FFFFFF" cx="5.85" cy="0.70754717" rx="1" ry="1"></ellipse>
+                            </g>
+                            <polygon id="Rectangle" fill="#30B3BC" transform="translate(10.000000, 1.886792) scale(1, -1) translate(-10.000000, -1.886792) " points="8 0 12 0 8 3.77358491"></polygon>
+                        </g>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

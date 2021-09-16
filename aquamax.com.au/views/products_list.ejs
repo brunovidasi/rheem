@@ -1,0 +1,81 @@
+<div id="about_main_section" class="home_section">
+  <div class="row for_plumbers_image no-gutters header_container">
+    <%- include('snippets/responsive_image', {
+      css_class: 'about_image',
+      mobile_src: category.mobile_background_image.file.url,
+      desktop_src: category.background_image.file.url
+    }); %>
+
+    <h2 class="col text-center text_image"><%=category.title%></h2>
+  </div>
+</div>
+
+<% if(typeof category.inside_description !== 'undefined') { %>
+<div class="products_description padding_150">
+  <h2><%=category.inside_title%></h2>
+  <%-category.inside_description%>
+</div>
+<% } %>
+
+<% if(typeof category.blue_block_title_1 !== 'undefined') { %>
+
+<div class="home_section row blue_block blue_block_2">
+  <div class="for_plumbers_image no-gutters header_container">
+    <div class="col text-center">
+
+      <div class="row">
+        <div class="col-12 col-md-4">
+          <img src="<%-category.blue_block_image_1.file.url%>" />
+          <h3><%=category.blue_block_title_1%></h3>
+          <% if(typeof category.blue_block_text_1 !== 'undefined') { %>
+          <p><%=category.blue_block_text_1%></p>
+          <% } %>
+        </div>
+        <div class="col-12 col-md-4">
+          <img src="<%-category.blue_block_image_2.file.url%>" />
+          <h3><%=category.blue_block_title_2%></h3>
+          <% if(typeof category.blue_block_text_2 !== 'undefined') { %>
+          <p><%=category.blue_block_text_2%></p>
+          <% } %>
+        </div>
+        <div class="col-12 col-md-4">
+          <img src="<%-category.blue_block_image_3.file.url%>" />
+          <h3><%=category.blue_block_title_3%></h3>
+          <% if(typeof category.blue_block_text_3 !== 'undefined') { %>
+          <p><%=category.blue_block_text_3%></p>
+          <% } %>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<% } %>
+
+<div class="result_number" id="result_number">
+  <% if(products.length == 0) { %>
+      <h5>
+        <a href="/contact-us">Contact us</a> for a customised solution
+      </h5>
+  <% } else { %>
+    <h5>
+      <% if(products.length == 1) { %>
+        <%=products.length%> result
+      <% } else { %>
+        <%=products.length%> results
+      <% } %>
+    </h5>
+  <% } %>
+</div>
+
+<div class="row padding_150">
+
+  <div id="products" class="col-12 col-md-12 products">
+    <div class="row d-block">
+    <% products.forEach(product => { product.css_class = 'col-lg-4'; %>
+      <%- include('snippets/product_box', product); %>
+    <% }) %>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,31 @@
+{% set image_side_2 %}{{ content.field_image_position }}{% endset %}
+{% set image_side %}{{ image_side_2|striptags|trim }}{% endset %}
+
+{% if image_side == 'left' %}
+  {% set text_side %}
+    right
+  {% endset %}
+{% else %}
+  {% set text_side %}
+    left
+  {% endset %}
+{% endif %}
+
+<div id="" class="row home_section block_drupal">
+  <div class="col">
+    <div class="col-12 col-md-3 float-{{ image_side|striptags|trim }}" style="text-align: center; margin-{{ image_side|striptags|trim }}: 16.666667%;">
+      {{ content.field_solar_block_image }}
+    </div>
+    <div class="col-12 col-md-4 float-{{ text_side|striptags|trim }} block_drupal_description" style="{{ text_side|striptags|trim }}: 0; margin-{{ text_side|striptags|trim }}: 16.666667%;">
+      <h2 class="text-center text-sm-left">{{ content.field_solar_blk_with_image_title }}</h2>
+      <div class="text-center text-sm-left">
+        {{ content.field_solar_with_image_desc }}
+        <div class="btn btn-primary">
+          {{ content.field_solar_block_with_img_link }}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr />

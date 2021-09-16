@@ -1,0 +1,6 @@
+custom_flush_redish:
+  path: '/flush-redish'
+  defaults:
+    _controller: 'Drupal\custom_flush_redish\Controller\CustomFlushRedishController::flushRedish'
+  requirements:
+    _role: 'administrator+editor'

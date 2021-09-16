@@ -1,0 +1,295 @@
+<div class="row compare_title_section">
+  <div class="col">
+    <h2 class="text-center"><%=_('title')%></h2>
+  </div>
+</div>
+
+<div class="mx-auto compare_section">
+  <div class="row compare_tables" id="compare_tables">
+
+    <div class="compare_table compare_table_names col">
+      <table class="table table-striped table_compare_names">
+        <tr class="compare_images">
+          <td>
+            <div class="sticky-anchor-image"></div>
+            <div class="sticky_image">
+              <div class="compare_image" data-product-id="">
+                <a href=""><img class="image" src="" /></a>
+                <!-- <img class="rheem_close" src="/images/close.png"> -->
+              </div>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td class="product_title">
+            <div class="sticky-anchor-text"></div>
+            <div class="sticky_text">
+              <h6><a href=""></a></h6>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td class="border_top model_number">
+            Model Number
+          </td>
+        </tr>
+        <tr class="range">
+          <td>
+            Range
+          </td>
+        </tr>
+        <tr>
+          <td>
+            Star Rating
+          </td>
+        </tr>
+        <tr>
+          <td>
+            Frost protected
+          </td>
+        </tr>
+        <tr>
+          <td>
+            No. of People
+          </td>
+        </tr>
+        <% if(products[0].category.slug === 'gas') { %>
+          <tr>
+            <td>
+              Gas Type
+            </td>
+          </tr>
+        <% } %>
+
+        <tr class="warranty">
+          <td>
+            Warranty
+          </td>
+        </tr>
+        <% if(products[0].category.slug === 'pool-heating' || products[0].category.slug === 'commercial-pool-heating') { %>
+        <tr>
+          <td class="">
+            Capacity (kW)
+          </td>
+        </tr>
+        <% } else { %>
+        <tr>
+          <td class="">
+            Capacity (L)
+          </td>
+        </tr>
+        <% } %>
+        <tr>
+          <td class="">
+            Height (mm)
+          </td>
+        </tr>
+        <tr>
+          <td>
+            Width (mm)
+          </td>
+        </tr>
+        <tr>
+          <td>
+            Depth (mm)
+          </td>
+        </tr>
+        <tr>
+          <td>
+            Weight (Empty)
+          </td>
+        </tr>
+        <tr>
+          <td class="">
+            Location
+          </td>
+        </tr>
+        <tr class="special_features">
+          <td class="">
+            Special Features
+          </td>
+        </tr>
+        <tr class="features">
+          <td>
+            Features
+          </td>
+        </tr>
+      </table>
+    </div>
+
+
+    <% products.forEach(function(product, index) { %>
+    <div class="compare_table compare_table_<%=index%> col">
+      <table class="table table-striped table_compare_<%=index%>">
+        <tr class="compare_images">
+          <td>
+            <div class="sticky-anchor-image"></div>
+            <div class="sticky_image">
+              <div class="compare_image" data-product-id="<%=product.id%>">
+                <a href="<%=product.path%>"><img class="image" src="<%=product.photo.file.url%>" /></a>
+                <!-- <img class="rheem_close" src="/images/close.png"> -->
+              </div>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td class="product_title">
+            <div class="sticky-anchor-text"></div>
+            <div class="sticky_text">
+              <h6><a href="<%=product.path%>"><%=product.title%></a></h6>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td class="border_top model_number">
+            <p class="compare_title">Model Number</p>
+            <%=product.model ? product.model : "-"%><%=product.similar_model ? ", "+product.similar_model : ""%>
+          </td>
+        </tr>
+
+
+        <tr class="range">
+          <td>
+            <p class="compare_title">Range</p>
+            <%=product.sub_category.title ? product.sub_category.title : "-"%>
+          </td>
+        </tr>
+
+
+        <tr>
+          <td>
+            <p class="compare_title">Star Rating</p>
+            <% if(typeof product.energy_rating_number !== 'undefined') { %>
+              <%=product.energy_rating_number%>
+            <% } else { %>
+              <%=product.energy_rating ? product.energy_rating : "-"%>
+              <!--<% for(var i = 1; i <= product.energy_rating; i++) { %>
+              <img class="star_ico" src="/images/star.png" />
+              <% } %>-->
+            <% } %>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <p class="compare_title">Frost protected</p>
+            <%=product.frost_protected ? product.frost_protected : "-"%>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <p class="compare_title">No. of People</p>
+            <%=product.number_people ? product.number_people : "-"%>
+          </td>
+        </tr>
+
+        <% if(product.category.slug === 'gas') { %>
+
+          <tr>
+            <td>
+              <p class="compare_title">Gas Type</p>
+              <%=product.gas_type ? product.gas_type : "-"%>
+            </td>
+          </tr>
+
+        <% } %>
+
+        <tr class="warranty">
+          <td>
+            <p class="compare_title">Warranty</p>
+            <%=product.warranty_text ? product.warranty_text : "-"%>
+          </td>
+        </tr>
+        <tr>
+          <td class="">
+            <p class="compare_title">Capacity (L)</p>
+            <%=product.maximum_capacity ? product.maximum_capacity : "-"%>
+          </td>
+        </tr>
+
+        <!--
+        <tr>
+          <td>
+            <p class="compare_title">Hot Water Recovery</p>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <p class="compare_title">First Hour Capacity</p>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <p class="compare_title">Mains Pressure</p>
+            <img class="" src="/images/tick.png" />
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <p class="compare_title">Material</p>
+          </td>
+        </tr>
+        -->
+
+        <tr>
+          <td class="">
+            <p class="compare_title">Height (mm)</p>
+            <%=product.height ? product.height : "-"%>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <p class="compare_title">Width (mm)</p>
+            <%=product.width ? product.width : "-"%>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <p class="compare_title">Depth (mm)</p>
+            <%=product.depth ? product.depth : "-"%>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <p class="compare_title">Weight (Empty)</p>
+            <%=product.weight ? product.weight + "kg" : "-"%>
+          </td>
+        </tr>
+
+        <!--
+        <tr>
+          <td>
+            <p class="compare_title">Installation Type</p>
+          </td>
+        </tr>
+        -->
+
+        <tr>
+          <td class="">
+            <p class="compare_title">Location</p>
+            <%=product.location ? product.location : "-" %>
+          </td>
+        </tr>
+
+        <tr class="special_features">
+          <td class="">
+            <p class="compare_title">Special Features</p>
+            <%=product.number_of_elements ? product.number_of_elements : "-" %>
+          </td>
+        </tr>
+
+        <tr class="features">
+          <td>
+            <p class="compare_title">Features</p>
+            <%- product.description %>
+          </td>
+        </tr>
+      </table>
+    </div>
+    <% }) %>
+
+  </div>
+</div>
+
+<%- include('blocks/b8'); %>
+<%- include('blocks/b1'); %>
+<%- include('blocks/b2'); %>

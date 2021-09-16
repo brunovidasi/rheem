@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg width="8px" height="12px" viewBox="0 0 8 12" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 47.1 (45422) - http://www.bohemiancoding.com/sketch -->
+    <title>Icon/Map Symbol Small</title>
+    <desc>Created with Sketch.</desc>
+    <defs></defs>
+    <g id="11.7---MOBILE---CONTACT-US" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="320w-11-7-CONTACT-US---CORPORATE-ADDRESSES-Copy" transform="translate(-35.000000, -514.000000)" fill="#000000">
+            <g id="Regional-Accordion" transform="translate(20.000000, 435.000000)">
+                <g id="Regional-Open">
+                    <g id="NSW" transform="translate(15.000000, 50.000000)">
+                        <g id="Icon/Map-Symbol-Small" transform="translate(0.000000, 29.000000)">
+                            <path d="M4,1.73684211 C2.75347266,1.73684211 1.71469988,2.73684211 1.71469988,4 C1.71469988,5.26315789 2.75347266,6.31578947 4,6.31578947 C5.24652734,6.31578947 6.23336148,5.26315789 6.23336148,4 C6.23336148,2.73684211 5.24652734,1.73684211 4,1.73684211 M0.000724787057,4.05263158 C0.0526634262,1.78947368 1.76663852,0 4,0 C6.18142284,0 7.94733657,1.78947368 7.99927521,4.05263158 C8.05121385,6.36842105 5.29846598,9.89473684 4,12 C2.70153402,9.89473684 -0.0512138521,6.36842105 0.000724787057,4.05263158 Z" id="Map-Pointer-icon"></path>
+                        </g>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

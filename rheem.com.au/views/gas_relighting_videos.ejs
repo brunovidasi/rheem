@@ -1,0 +1,19 @@
+<div class="mx-auto videos_container">
+
+  <div class="row title_section">
+    <div class="col">
+      <h2 class="text-center"><%=header_title%></h2>
+    </div>
+  </div>
+
+  <p>Choose a gas hot water system:</p>
+  <div class="select_dropdown_box select_video">
+  <%- include('snippets/dropdown_select', { options: video_data, class_name: 'video_categories', placeholder: 'Please select' }) %>
+  </div>
+
+  <h3 class="text-center"><%=category_title%></h3>
+
+  <%- body %>
+</div>
+
+<%- include('blocks/b16'); %>

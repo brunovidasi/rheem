@@ -1,0 +1,113 @@
+<div class="row back_container">
+  <div class="col">
+    <a href="<%=_('cp_button_back_url')%>" class="d-block back">
+      <i class="ri ri-arrow-back-black"></i> <%=_('cp_button_back_text')%>
+    </a>
+  </div>
+</div>
+
+<div class="corporate_section_title">
+  <div class="col">
+    <h2 class="text-center"><%=_('title')%></h2>
+  </div>
+</div>
+
+<div id="accordion" class="corporate_addresses" role="tablist">
+  <div class="card">
+    <div class="card-header" role="tab" id="headingOne">
+      <h5 class="mb-0">
+        <a data-toggle="collapse" href="#national_addresses" aria-expanded="false" aria-controls="national_addresses">
+          <%=_('national_title')%> <span class="float-right"><i class="ri ri-plus-red"></i></span>
+        </a>
+      </h5>
+    </div>
+
+    <div id="national_addresses" class="collapse" role="tabpanel" aria-labelledby="headingOne" data-parent="#accordion">
+      <div class="card-body">
+
+        <p><img src="/images/map-small.svg"> <%=_('national_address')%></p>
+
+        <table class="national_table">
+          <tr>
+            <td><%=_('national_enquiries_title')%>:</td>
+            <td><%=_('national_enquiries_phone')%></td>
+          </tr>
+          <tr>
+            <td><%=_('national_solar_title')%>:</td>
+            <td><%=_('national_solar_phone')%></td>
+          </tr>
+          <tr>
+            <td><%=_('national_pool_heating_titl')%>:</td>
+            <td><%=_('national_pool_heating_phon')%></td>
+          </tr>
+          <tr>
+            <td><%=_('national_fax_title')%>:</td>
+            <td><%=_('national_fax_phone')%></td>
+          </tr>
+        </table>
+
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-header" role="tab" id="headingTwo">
+      <h5 class="mb-0">
+        <a class="collapsed" data-toggle="collapse" href="#regional_addresses" aria-expanded="false" aria-controls="regional_addresses">
+          <%=_('regional_title')%> <span class="float-right"><i class="ri ri-plus-red"></i></span>
+        </a>
+      </h5>
+    </div>
+    <div id="regional_addresses" class="collapse" role="tabpanel" aria-labelledby="headingTwo" data-parent="#accordion">
+      <div class="card-body">
+        <% regional_offices.forEach((regional_office, index, array) => { %>
+        <div class="regional_offices_item">
+          <h5><%=regional_office.regional_office_title%></h5>
+          <p><img src="/images/map-small.svg"> <%=regional_office.regional_office_address%></p>
+        </div>
+        <% if (index !== array.length - 1) { %>
+        <hr />
+        <% } %>
+        <% }); %>
+      </div>
+    </div>
+  </div>
+  <!--<div class="card">
+    <div class="card-header" role="tab" id="headingThree">
+      <h5 class="mb-0">
+        <a class="collapsed" data-toggle="collapse" href="#international_addresses" aria-expanded="false" aria-controls="international_addresses">
+          <%=_('international_title')%> <span class="float-right"><i class="ri ri-plus-red"></i></span>
+        </a>
+      </h5>
+    </div>
+    <div id="international_addresses" class="collapse" role="tabpanel" aria-labelledby="headingThree" data-parent="#accordion">
+      <div class="card-body">
+        <table>
+          <tr>
+            <td><%=_('international_phone_text')%></td>
+            <td><%=_('international_phone')%></td>
+          </tr>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-header" role="tab" id="headingThree">
+      <h5 class="mb-0">
+        <a class="collapsed" data-toggle="collapse" href="#environmental_addresses" aria-expanded="false" aria-controls="environmental_addresses">
+          <%=_('environmental_title')%> <span class="float-right"><i class="ri ri-plus-red"></i></span>
+        </a>
+      </h5>
+    </div>
+    <div id="environmental_addresses" class="collapse" role="tabpanel" aria-labelledby="headingThree" data-parent="#accordion">
+      <div class="card-body">
+        <p><%=_('environmental_description')%></p>
+        <table>
+          <tr>
+            <td><%=_('environmental_phone_text')%></td>
+            <td><%=_('environmental_phone')%></td>
+          </tr>
+        </table>
+      </div>
+    </div>
+  </div> -->
+</div>

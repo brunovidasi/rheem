@@ -1,0 +1,321 @@
+.offers_main_title {
+  background-color: #f7f7f7;
+  padding: 10px 0;
+}
+
+.offers_main_title h2 {
+  margin-bottom: 0rem;
+}
+
+.offers_text {
+  padding: 25px 0;
+}
+
+.offer_states {
+  width: 100%;
+  max-width: 850px;
+  margin-left: 50%;
+  transform: translateX(-50%);
+}
+
+.offer_state {
+  display: block;
+}
+
+.no_state {
+  display: none;
+  text-align: center;
+  padding: 35px 0;
+}
+
+.bg-lightblue {
+  background-color: #B1E5E6;
+}
+
+.bg-black {
+  background-color: #333;
+}
+
+.select_offers_state {
+  position: relative;
+  z-index: 1;
+}
+
+.offer_details {
+  position: relative;
+  width: 105%;
+  height: 423px;
+  text-align: center;
+  margin-left: 50%;
+  transform: translateX(-50%);
+  margin-bottom: 35px;
+
+  .offer_image {
+    margin-top: 25px;
+    margin-bottom: 25px;
+    width: 80%;
+  }
+
+  .offer_image_background {
+    width: 100%;
+    height: 100%;
+    opacity: 0.5;
+  }
+
+  .badge-primary {
+    color: #fff;
+    background: $rheem_red;
+    border-radius: 29px;
+    width: 58px;
+    height: 58px;
+    margin-bottom: 0;
+    padding: 0;
+    position: absolute;
+    font-size: 1em;
+    padding-top: 10px;
+    text-align: center;
+    font-weight: normal;
+    line-height: 18px;
+    top: 25px;
+    right: 35px;
+  }
+
+  h2, h5, p {
+    width: 85%;
+    margin-left: 50%;
+    transform: translateX(-50%);
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  .bottom {
+    position: absolute;
+    width: 100%;
+    bottom: 5px;
+    left: 0px;
+  }
+
+  .bottom_black {
+    color: #333;
+  }
+
+  .bottom_white {
+    color: #fff;
+  }
+
+}
+
+.claim_form_box {
+  background: #F7F7F7;
+  margin-right: -15px;
+  margin-left: -15px;
+  padding-right: 15px;
+  padding-left: 15px;
+  margin-bottom: 100px;
+
+  h3 {
+    font-size: 24px;
+    margin-bottom: 15px;
+  }
+
+  .description {
+    color: #666666;
+    margin-bottom: 15px;
+  }
+
+  .form_container {
+    max-width: 570px;
+    margin: 0 auto;
+
+    .instructions {
+      font-size: 14px;
+      color: #808080;
+    }
+
+    .subsection_1 {
+      margin-bottom: 15px;
+    }
+
+    .subsection_2 {
+      margin-top: 35px;
+      margin-bottom: 15px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-control {
+      padding: 23px 0.75rem;
+    }
+
+    .dropdown_select {
+      padding: 12px 0.75rem;
+    }
+
+    .g-recaptcha {
+      padding-top: 20px;
+      padding-bottom: 20px;
+    }
+  }
+
+  .success_section {
+    margin-top: 25px;
+    margin-bottom: 25px;
+
+    h4 {
+      font-size: 20px;
+    }
+
+    .success_subtitle {
+      font-size: 16px;
+      color: #666666;
+    }
+  }
+
+}
+
+@media (min-width: 576px) {
+
+  .offer_details {
+    position: relative;
+    width: 387px;
+    height: 423px;
+    text-align: center;
+    margin-left: 50%;
+    transform: translateX(-50%);
+    margin-bottom: 35px;
+
+  }
+
+  .offers_main_title {
+    background-color: transparent;
+    padding: 10px 0;
+    padding-top: 25px;
+    padding-bottom: 0px;
+  }
+
+  .offers_main_title h2 {
+    font-size: 2.75rem;
+    margin-bottom: 0rem;
+  }
+
+  .select_offers_state {
+    max-width: 500px;
+    margin-left: 50%;
+    transform: translateX(-50%);
+  }
+
+}
+
+.offers_section {
+
+  .outside {
+
+    .item {
+      margin-top: 60px;
+      margin-bottom: 60px;
+      background: #fff;
+
+      .image {
+        padding-left: 0;
+        padding-right: 0;
+
+      }
+
+      .description {
+        padding-left: 0;
+        padding-right: 0;
+        padding-top: 30px;
+        padding-bottom: 0;
+
+        .title {
+          margin-bottom: 1rem;
+        }
+
+        .date {
+          font-size: 14px;
+          color: #B5B5B5;
+          margin-top: 1rem;
+          margin-bottom: 1rem;
+        }
+
+        .text {
+          font-size: 16px;
+          color: #666666;
+          margin-bottom: 30px;
+        }
+
+      }
+
+    }
+
+  }
+
+}
+
+@media (min-width: 767px) {
+
+  .offers_section {
+
+    .outside {
+
+      .item {
+        margin-top: 80px;
+        margin-bottom: 80px;
+        background: #fff;
+        min-height: 300px;
+
+        .image {
+          padding-left: 0;
+          padding-right: 0;
+
+          img {
+            width: 100%;
+            max-width: 445px;
+          }
+
+        }
+
+        .description {
+          padding-left: 38px;
+          padding-right: 38px;
+          padding-top: 0;
+          padding-bottom: 0;
+
+          a:hover {
+            text-decoration: none;
+          }
+
+          .title {
+
+          }
+
+          .title:hover {
+            text-decoration: none;
+          }
+
+          .date {
+            font-size: 14px;
+            color: #B5B5B5;
+            margin-top: 1rem;
+            margin-bottom: 1rem;
+          }
+
+          .text {
+            font-size: 16px;
+            color: #666666;
+            margin-bottom: 30px;
+          }
+
+        }
+
+      }
+
+    }
+
+  }
+
+}

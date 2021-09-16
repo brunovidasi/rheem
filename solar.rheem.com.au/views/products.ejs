@@ -1,0 +1,45 @@
+<div id="about_main_section" class="home_section">
+  <div class="row for_plumbers_image no-gutters header_container">
+    <%- include('snippets/responsive_image', {
+      css_class: 'about_image',
+      mobile_src: rs_product_t1_image.url,
+      desktop_src: rs_product_t1_image.url
+    }); %>
+
+    <h1 class="col text-center text_image"><%=_('title')%></h1>
+  </div>
+</div>
+
+<div class="products_description padding_150">
+  <%-rs_product_t1_description%>
+</div>
+
+<div class="products_category_section">
+
+    <% categories.forEach((category, index) => { %>
+
+      <div class="outside item-outside-<%=index%>">
+        <div class="home_section product_t1_section item-<%=index%>">
+          <div class="row">
+
+            <div class="col-12 col-md-6 image">
+              <img class="img-fluid d-block mx-auto" src="<%=category.icon.file.url%>">
+            </div>
+
+            <div class="col-12 col-md-6 description">
+              <h2 class="text-left text-sm-left title"><%=category.title%></h2>
+              <div class="text-left text-sm-left text"><%-category.description%></div>
+              <div class=" text-sm-left">
+                <a class="btn btn-primary" href="/products/<%=category.slug%>">See our range</a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    <% }) %>
+
+</div>
+
+<%- include('blocks/help_me_decide'); %>

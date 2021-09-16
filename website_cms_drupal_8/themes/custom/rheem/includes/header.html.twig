@@ -1,0 +1,40 @@
+<div class="header">
+
+  <!-- top links -->
+  <div class="row d-none d-sm-block top_links">
+    <div class="col">
+      <nav class="nav">
+        <a class="nav-link" target="_blank" href="https://rheem.com.au/rheem/engineers-facility-managers">Engineers & Facility Managers</a>
+        <a class="nav-link" href="{{base_path}}service-agents">Service Agents</a>
+        <a class="nav-link" href="{{base_path}}solar-specialist">Solar Specialists</a>
+        <a class="nav-link" target="_blank" href="https://rheem.com.au/rheem/about/contact-us">Contact Us</a>
+
+        {% if logged_in %}
+          <a class="nav-link decoration-none" href="#">|</a>
+          <a class="nav-link" href="{{base_path}}user/{{user.id}}/edit">{{ user.displayname }}</a>
+          <a class="nav-link" href="{{base_path}}user/logout">Logout</a>
+        {% endif %}
+      </nav>
+    </div>
+  </div>
+
+  <!-- phone and brand -->
+  <div id="phone_brand" class="row">
+    <div id="phone" class="col">
+      <a href="tel:1300 556 036">
+        <span class="icon"><img src="{{ base_url }}/images/phone.svg" width="40" height="40"></span>
+        <span class="d-none d-sm-inline number">1300 556 036</span>
+      </a>
+    </div>
+
+    <div id="brand_text" class="col-7">
+      <div class="text">install a</div>
+      <a href="https://rheem.com.au/rheem/" target="_blank" class="brand"><span class="sr-only">Rheem</span></a>
+    </div>
+  </div>
+
+  <hr class="row">
+
+  <!-- ///////////////////////////////////////////////////////////////// -->
+
+</div>

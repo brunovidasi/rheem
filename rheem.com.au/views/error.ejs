@@ -1,0 +1,115 @@
+<!-- https://raw.githubusercontent.com/h5bp/html5-boilerplate/master/src/index.html -->
+<!doctype html>
+<html class="no-js" lang="">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title><%= error.status %> <%= error.status_description %></title>
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <link rel="apple-touch-icon" href="icon.png">
+    <!-- Place favicon.ico in the root directory -->
+
+    <!-- Bootstrap v4.0.0-beta.2 -->
+    <link rel="stylesheet" href="/css/bootstrap.min.css" crossorigin="anonymous">
+
+    <link rel="stylesheet" href="/css/bundle.css">
+    <link rel="stylesheet" href="/css/animate.min.css">
+
+    <script src="/js/xaj3mgp.js"></script>
+
+    <script src='https://www.google.com/recaptcha/api.js'></script>
+    <script>try{Typekit.load({ async: false });}catch(e){}</script>
+  </head>
+  <body>
+    <!--[if lte IE 9]>
+        <p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="https://browsehappy.com/">upgrade your browser</a> to improve your experience and security.</p>
+    <![endif]-->
+    <script>
+    var flow = '<%=_common.flow%>';
+    </script>
+
+    <div class="container-fluid">
+
+      <div class="header">
+        <!-- top links -->
+        <%- include('navigation/top_links'); %>
+
+        <!-- phone and brand -->
+        <div id="phone_brand" class="row">
+          <div id="phone" class="col">
+            <a href="tel:<%=_common.tel_phone%>">
+              <span class="icon"><img src="/images/phone.svg" width="40" height="40"></span>
+              <span class="d-none d-sm-inline number"><%=_common.phone%></span>
+            </a>
+          </div>
+          <div id="brand_text" class="col-7">
+            <div class="text"><%=_common.brand_text%></div>
+            <a href="<%=_common.home_path%>" class="brand"><span class="sr-only">Rheem</span></a>
+          </div>
+        </div>
+
+        <hr class="row">
+
+        <!-- ///////////////////////////////////////////////////////////////// -->
+
+        <%- include('navigation'); %>
+
+      </div>
+
+      <div id="page_container" class="page_error">
+
+        <div id="error_section" class="error_section">
+          <div class="row error_image no-gutters header_container">
+            <%- include('snippets/responsive_image', {
+              css_class: '',
+              mobile_src: _common.error_image_mobile.url,
+              desktop_src: _common.error_image_desktop.url
+            }); %>
+          </div>
+        </div>
+
+        <% if(display_errors) { %>
+        <br>
+        <div class="alert alert-danger" role="alert">
+          <strong>ERROR <%= error.status %></strong><br>
+          <%= message %>
+        </div>
+
+        <code><%= error.stack %></code>
+        <% } %>
+
+        <div class="row blocks b1_section">
+          <div class="col">
+            <h2 class="text-center"><%=_common.error_title%></h2>
+            <h4 class="text-center"><%=_common.error_subtitle%></h4>
+            <p class="text-center"><%=_common.error_description%></p>
+            <div class="text-center">
+              <a class="btn btn-primary" href="<%=_common.error_button_url%>"><%=_common.error_button_text%></a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- footer -->
+      <%- include('search_modal'); %>
+      <%- include('footer'); %>
+    </div>
+
+    <div id="compare_tool"></div>
+
+    <!-- https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js -->
+    <script src="/js/jquery.min.js"></script>
+    <!-- https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.3/umd/popper.min.js -->
+    <script src="/js/popper.min.js"></script>
+
+    <!-- Bootstrap v4.0.0-beta.2 -->
+    <script src="/js/bootstrap.min.js"></script>
+
+    <script src="/js/common.js"></script>
+    <script src="/js/menus.js"></script>
+    <script src="/js/compare_tool.js"></script>
+  </body>
+</html>

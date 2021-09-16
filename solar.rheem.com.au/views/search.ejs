@@ -1,0 +1,121 @@
+<script>
+var products_total = <%-products_number%>;
+var pages_total = <%-pages_number%>;
+var search_total = <%-total_search_number%>;
+</script>
+<div id="about_main_section" class="home_section">
+  <div class="row for_plumbers_image no-gutters header_container">
+    <%- include('snippets/responsive_image', {
+      css_class: 'about_image',
+      mobile_src: rs_search_image_mobile.url,
+      desktop_src: rs_search_image.url
+    }); %>
+
+    <h1 class="col text-center text_image"><%=_('title')%></h1>
+  </div>
+</div>
+
+<div class="generic_page search_page">
+
+  <div class="search_bar">
+    <form action="" method="get">
+      <input type="text" name="q" value="<%-q%>" placeholder="Search solar.rheem.com.au" class="form-control" />
+      <img src="/images/search.svg">
+    </form>
+  </div>
+
+  <% if(q !== '' && q !== undefined) { %>
+  <div class="search_results">
+    <div class="title text-center">
+      <h3>Showing <span class="number_results"><%-total_search_number%></span> results for '<span class="q"><%-q%></span>'</h3>
+    </div>
+
+    <% if(total_search_number > 0) { %>
+    <div class="results">
+
+      <nav>
+        <div class="nav nav-tabs" id="nav-tab" role="tablist">
+          <a class="nav-item nav-link active" id="nav-products-tab" data-toggle="tab" href="#nav-products" role="tab" aria-controls="nav-products" aria-selected="true">Products</a>
+          <a class="nav-item nav-link" id="nav-pages-tab" data-toggle="tab" href="#nav-pages" role="tab" aria-controls="nav-pages" aria-selected="false">Pages</a>
+        </div>
+      </nav>
+
+      <div class="tab-content" id="nav-tabContent">
+
+        <div class="tab-pane fade show active" id="nav-products" role="tabpanel" aria-labelledby="nav-products-tab">
+
+          <% if(typeof products !== 'undefined') { %>
+            <% if(products_number > 0) { %>
+              <% products.forEach(product => { %>
+              <div class="search_item" rel="<%-product.model%>">
+                <div class="search_image">
+                  <a href="<%=(typeof product.path !== 'undefined') ? product.path : ''%>">
+                    <img src="<%=(typeof product.photo !== 'undefined') ? product.photo.file.url : ''%>" />
+                  </a>
+                </div>
+                <div class="search_text">
+                  <h4><a href="<%=(typeof product.path !== 'undefined') ? product.path : ''%>"><%-product.title%></a></h4>
+                  <p><%-product.short_description%></p>
+                  <a href="<%=(typeof product.path !== 'undefined') ? product.path : ''%>">Learn more</a>
+                </div>
+              </div>
+              <% }) %>
+            <% } %>
+          <% } %>
+
+          <% if(products_number == 0) { %>
+            <div class="search_item text-center" rel="no_result">
+                <p>No result for products.</p>
+            </div>
+          <% } %>
+
+        </div>
+
+        <div class="tab-pane fade" id="nav-pages" role="tabpanel" aria-labelledby="nav-pages-tab">
+
+          <% if(typeof drupal_results !== 'undefined') { %>
+            <% if(pages_number > 0) { %>
+              <% drupal_results.forEach(result => { %>
+              <div class="search_item" rel="<%-result.nid%>">
+                <div class="search_text">
+                  <h4><a href="<%=(typeof result.path !== 'undefined') ? result.path : ''%>"><%-result.title%></a></h4>
+                  <p><%-result.body.replace(/(<([^>]+)>)/ig,'').substring(0, 250) %>...</p>
+                  <a href="<%=(typeof result.path !== 'undefined') ? result.path : ''%>">Learn more</a>
+                </div>
+              </div>
+              <% }) %>
+            <% } %>
+          <% } %>
+
+          <% if(pages_number == 0) { %>
+            <div class="search_item text-center" rel="no_result">
+                <p>No result for pages.</p>
+            </div>
+          <% } %>
+
+        </div>
+
+      </div>
+
+    </div>
+    <% } else { %>
+
+    <div class="no_results html_generic">
+      <h4>Sorry, we couldn't find any results for your search</h4>
+      <p>Suggestions:</p>
+      <ul>
+        <li>You may have typed your keywords incorrectly. Please check for misspellings.</li>
+        <li>You may have been too specific. Please broaden your search by using fewer keywords.</li>
+        <li>Browse our products by selecting a category above.</li>
+      </ul>
+    </div>
+
+    <% } %>
+
+  </div>
+  <% } %>
+
+
+
+
+</div>

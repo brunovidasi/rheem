@@ -1,0 +1,591 @@
+<div class="row product_section">
+
+  <div class="row product_box">
+
+    <div class="col-12 col-sm-5 text-center">
+      <img src="<%=photo.file.url%>" />
+    </div>
+
+    <div class="col-12 col-sm-6 text-sm-left">
+
+      <% if(typeof title !== 'undefined') { %>
+      <h1><%=title%></h1>
+      <% } %>
+
+      <div class="model">
+      <% if(typeof models !== 'undefined') { %>
+        <p>
+          <% models.forEach(mdl => { %>
+            <%=(typeof mdl !== 'undefined') ? mdl + ', ' : ''%>
+          <% }) %>
+        </p>
+      <% } else { %>
+        <% if(typeof model !== 'undefined') { %>
+          <p><%=model%></p>
+        <% } %>
+      <% } %>
+      </div>
+
+      <div class="description">
+      <% if(typeof description !== 'undefined') { %>
+        <%-description%>
+      <% } %>
+      </div>
+
+      <% if(typeof after_description_text !== 'undefined') { %>
+        <div class="after"><%=after_description_text%></div>
+      <% } %>
+
+      <a class="btn btn-primary" href="/request-a-quote">Request a quote</a>
+    </div>
+
+  </div>
+</div>
+
+  <div class="outside_product_detail detail_1 d-none d-md-block">
+    <div class="col col-12 product_details">
+
+        <ul class="nav nav-tabs" id="myTab" role="tablist">
+          <li class="nav-item col-3">
+            <a class="nav-link active" id="features-tab" data-toggle="tab" href="#features" role="tab" aria-controls="features" aria-selected="true">Features</a>
+          </li>
+          <li class="nav-item col-3">
+            <a class="nav-link" id="warranty-tab" data-toggle="tab" href="#warranty" role="tab" aria-controls="warranty" aria-selected="false">Warranty</a>
+          </li>
+          <li class="nav-item col-3">
+            <a class="nav-link" id="specifications-tab" data-toggle="tab" href="#specifications" role="tab" aria-controls="specifications" aria-selected="false">Specifications</a>
+          </li>
+          <li class="nav-item col-3">
+            <a class="nav-link" id="downloads-tab" data-toggle="tab" href="#downloads" role="tab" aria-controls="downloads" aria-selected="false">Downloads</a>
+          </li>
+        </ul>
+
+      </div>
+  </div>
+
+  <div class="outside_product_detail detail_2 d-none d-md-block">
+    <div class="col col-12 product_details">
+
+      <div class="tab-content" id="myTabContent">
+
+        <div class="tab-pane fade show active" id="features" role="tabpanel" aria-labelledby="features-tab">
+
+          <div class="row features_section">
+
+            <div class="col-12">
+
+              <h4>Features</h4>
+
+              <div class="row feature_box">
+
+                <div class="col-4 capacity">
+
+                  <div class="inside_box">
+
+                    <div class="icon">
+                      <img src="/images/droplet.svg" />
+                    </div>
+
+                    <div class="description col-sm-6">
+                      <h5 class="text-left">Capacity</h5>
+                      <div class="value">
+                        <% if(typeof capacity !== 'undefined') { %>
+                          <%=capacity%>L
+                        <% } %>
+                      </div>
+                    </div>
+
+                  </div>
+
+                </div>
+
+                <div class="col-4 people">
+
+                  <div class="inside_box">
+
+                    <div class="icon">
+                      <img src="/images/people.svg" />
+                    </div>
+
+                    <div class="description col-sm-6">
+                      <h5 class="text-left">No. of People</h5>
+                      <div class="value">
+                        <% if(typeof number_people !== 'undefined') { %>
+                          <%=number_people%>
+                        <% } %>
+                      </div>
+                    </div>
+
+                  </div>
+
+                </div>
+
+                <div class="col-4 warranty">
+
+                  <div class="inside_box">
+
+                    <div class="icon">
+                      <img src="/images/warranty.svg" />
+                    </div>
+
+                    <div class="description col-sm-6">
+                      <h5 class="text-left">Warranty</h5>
+                      <div class="value">
+                        <% if(typeof warranty_years !== 'undefined') { %>
+                          <%=warranty_years%> years
+                        <% } %>
+                      </div>
+                    </div>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+              <% if(typeof features !== 'undefined') { %>
+
+              <div class="row">
+                <div class="col-12 features">
+                  <ul class="features_list">
+                    <% features.forEach((feature, index, array) => { %>
+                      <li><span><%=feature%></span></li>
+                    <% }) %>
+                  </ul>
+                </div>
+              </div>
+
+              <% } %>
+
+              <% if(typeof features_description !== 'undefined') { %>
+
+              <div class="row">
+                <div class="col-12 features_description html_generic">
+                  <%-features_description%>
+                </div>
+              </div>
+
+              <% } %>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="tab-pane fade" id="warranty" role="tabpanel" aria-labelledby="warranty-tab">
+
+          <div class="row warranty_section">
+
+            <div class="col-12">
+
+              <h4>Warranty</h4>
+
+              <div class="row">
+
+                <% if(typeof warranty_section_1_title !== 'undefined') { %>
+
+                  <% if(typeof warranty_section_2_title !== 'undefined') { %>
+                  <div class="col-6 warranty">
+                  <% } else { %>
+                  <div class="col-12 warranty">
+                  <% } %>
+                    <h5><%=warranty_section_1_title%></h5>
+                    <ul class="warranty_list">
+                      <% if(typeof warranty_section_1_items !== 'undefined') { %>
+                        <% warranty_section_1_items.forEach((warranty, index, array) => { %>
+                          <li><span><%=warranty%></span></li>
+                        <% }) %>
+                      <% } %>
+                    </ul>
+                  </div>
+
+                <% } %>
+
+                <% if(typeof warranty_section_2_title !== 'undefined') { %>
+                <div class="col-6 warranty">
+                  <h5><%=warranty_section_2_title%></h5>
+                  <ul class="warranty_list">
+                    <% if(typeof warranty_section_2_items !== 'undefined') { %>
+                      <% warranty_section_2_items.forEach((warranty, index, array) => { %>
+                        <li><span><%=warranty%></span></li>
+                      <% }) %>
+                    <% } %>
+                  </ul>
+                </div>
+                <% } %>
+
+                <% if(typeof warranty_section_text !== 'undefined') { %>
+                <div class="col-12 warranty_text">
+                  <%-warranty_section_text%>
+                </div>
+                <% } %>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="tab-pane fade" id="specifications" role="tabpanel" aria-labelledby="specifications-tab">
+
+          <div class="row specifications_section">
+
+            <div class="col-12">
+
+              <% if(typeof specification_title !== 'undefined') { %>
+              <h4><%=specification_title%></h4>
+              <% } %>
+
+              <% if(typeof specification_description !== 'undefined') { %>
+                <%-specification_description%>
+              <% } %>
+
+              <% if(typeof specification_description !== 'undefined') { %>
+              <% if(typeof document_specification !== 'undefined') { %>
+                <div class="document">
+                  <img src="/images/pdf.svg" />
+                  <a target="_blank" href="<%-document_specification.file.url%>"><%-document_specification.title%></a>
+                </div>
+              <% } %>
+              <% } %>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="tab-pane fade" id="downloads" role="tabpanel" aria-labelledby="downloads-tab">
+
+          <div class="row warranty_section">
+
+            <div class="col-12">
+
+              <div class="doc_brochures">
+              <% if(typeof document_brochures !== 'undefined') { %>
+                <h4>Brochures</h4>
+                <% document_brochures.forEach((brochure, index, array) => { %>
+                    <div class="document">
+                      <img src="/images/pdf.svg" />
+                      <a target="_blank" href="<%-brochure.file.url%>"><%-brochure.title%></a>
+                    </div>
+                <% }) %>
+              <% } %>
+              </div>
+
+              <div class="doc_specifications">
+              <% if(typeof document_specification !== 'undefined') { %>
+                <h4>Specifications</h4>
+                <div class="document">
+                  <img src="/images/pdf.svg" />
+                  <a target="_blank" href="<%-document_specification.file.url%>"><%-document_specification.title%></a>
+                </div>
+              <% } %>
+            </div>
+
+            <div class="doc_guides">
+            <% if(typeof document_guides !== 'undefined') { %>
+              <h4>Owners and installation guides</h4>
+              <% document_guides.forEach((guides, index, array) => { %>
+                  <div class="document">
+                    <img src="/images/pdf.svg" />
+                    <a target="_blank" href="<%-guides.file.url%>"><%-guides.title%></a>
+                  </div>
+              <% }) %>
+            <% } %>
+            </div>
+
+            </div>
+
+          </div>
+
+
+        </div>
+
+      </div>
+
+      </div>
+  </div>
+
+  <div id="product_accordion" class="d-md-none">
+  <div class="card">
+    <div class="card-header" id="pa_features">
+      <h5 class="mb-0">
+        <button class="btn btn-link" data-toggle="collapse" data-target="#collapse_features" aria-expanded="true" aria-controls="collapse_features">
+          Features
+
+          <img src="/images/minus.svg">
+        </button>
+      </h5>
+    </div>
+
+    <div id="collapse_features" class="collapse show" aria-labelledby="pa_features" data-parent="#product_accordion">
+      <div class="card-body">
+
+        <div class="row features_section">
+
+          <div class="col-12">
+
+            <div class="row feature_box">
+
+              <div class="col-4 capacity">
+
+                <div class="inside_box">
+
+                  <div class="icon">
+                    <img src="/images/droplet.svg" />
+                  </div>
+
+                  <div class="description col-12">
+                    <h5 class="text-center">Capacity</h5>
+                    <div class="value">
+                      <span>
+                      <% if(typeof capacity !== 'undefined') { %>
+                        <%=capacity%>L
+                      <% } %>
+                      </span>
+                    </div>
+                  </div>
+
+                </div>
+
+              </div>
+
+              <div class="col-4 people">
+
+                <div class="inside_box">
+
+                  <div class="icon">
+                    <img src="/images/people.svg" />
+                  </div>
+
+                  <div class="description col-12">
+                    <h5 class="text-center">No. of People</h5>
+                    <div class="value">
+                      <span>
+                      <% if(typeof number_people !== 'undefined') { %>
+                        <%=number_people%>
+                      <% } %>
+                      </span>
+                    </div>
+                  </div>
+
+                </div>
+
+              </div>
+
+              <div class="col-4 warranty">
+
+                <div class="inside_box">
+
+                  <div class="icon">
+                    <img src="/images/warranty.svg" />
+                  </div>
+
+                  <div class="description col-12">
+                    <h5 class="text-center">Warranty</h5>
+                    <div class="value">
+                      <span>
+                      <% if(typeof warranty_years !== 'undefined') { %>
+                        <%=warranty_years%> years
+                      <% } %>
+                      </span>
+                    </div>
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+
+            <% if(typeof features !== 'undefined') { %>
+
+            <div class="row">
+              <div class="col-12 features">
+                <ul class="features_list">
+                  <% features.forEach((feature, index, array) => { %>
+                    <li><span><%=feature%></span></li>
+                  <% }) %>
+                </ul>
+              </div>
+            </div>
+
+            <% } %>
+
+            <% if(typeof features_description !== 'undefined') { %>
+
+            <div class="row">
+              <div class="col-12 features_description html_generic">
+                <%-features_description%>
+              </div>
+            </div>
+
+            <% } %>
+
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header" id="pa_warranty">
+      <h5 class="mb-0">
+        <button class="btn btn-link collapsed" data-toggle="collapse" data-target="#collapse_warranty" aria-expanded="false" aria-controls="collapse_warranty">
+          Warranty
+
+          <img src="/images/plus.svg">
+        </button>
+      </h5>
+    </div>
+    <div id="collapse_warranty" class="collapse" aria-labelledby="pa_warranty" data-parent="#product_accordion">
+      <div class="card-body">
+
+        <div class="row warranty_section">
+
+          <div class="col-12">
+
+            <div class="row">
+
+              <% if(typeof warranty_section_1_title !== 'undefined') { %>
+
+                <div class="col-12 warranty">
+                  <h5><%=warranty_section_1_title%></h5>
+                  <ul class="warranty_list">
+                    <% if(typeof warranty_section_1_items !== 'undefined') { %>
+                      <% warranty_section_1_items.forEach((warranty, index, array) => { %>
+                        <li><span><%=warranty%></span></li>
+                      <% }) %>
+                    <% } %>
+                  </ul>
+                </div>
+
+              <% } %>
+
+              <% if(typeof warranty_section_2_title !== 'undefined') { %>
+              <div class="col-12 warranty">
+                <h5><%=warranty_section_2_title%></h5>
+                <ul class="warranty_list">
+                  <% if(typeof warranty_section_2_items !== 'undefined') { %>
+                    <% warranty_section_2_items.forEach((warranty, index, array) => { %>
+                      <li><span><%=warranty%></span></li>
+                    <% }) %>
+                  <% } %>
+                </ul>
+              </div>
+              <% } %>
+
+              <% if(typeof warranty_section_text !== 'undefined') { %>
+              <div class="col-12 warranty_text">
+                <%-warranty_section_text%>
+              </div>
+              <% } %>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header" id="pa_spec">
+      <h5 class="mb-0">
+        <button class="btn btn-link collapsed" data-toggle="collapse" data-target="#collapse_spec" aria-expanded="false" aria-controls="collapse_spec">
+          Specifications
+
+          <img src="/images/plus.svg">
+        </button>
+      </h5>
+    </div>
+    <div id="collapse_spec" class="collapse" aria-labelledby="pa_spec" data-parent="#product_accordion">
+      <div class="card-body">
+
+        <div class="row specifications_section">
+
+          <div class="col-12">
+
+            <% if(typeof document_specification !== 'undefined') { %>
+              <div class="document">
+                <img src="/images/pdf.svg" />
+                <a target="_blank" href="<%-document_specification.file.url%>"><%-document_specification.title%></a>
+              </div>
+            <% } %>
+
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header" id="pa_downloads">
+      <h5 class="mb-0">
+        <button class="btn btn-link collapsed" data-toggle="collapse" data-target="#collapse_downloads" aria-expanded="false" aria-controls="collapse_downloads">
+          Downloads
+
+          <img src="/images/plus.svg">
+        </button>
+      </h5>
+    </div>
+    <div id="collapse_downloads" class="collapse" aria-labelledby="pa_downloads" data-parent="#product_accordion">
+      <div class="card-body">
+
+        <div class="row warranty_section">
+
+          <div class="col-12">
+
+            <div class="doc_brochures">
+            <% if(typeof document_brochures !== 'undefined') { %>
+              <h4>Brochures</h4>
+              <% document_brochures.forEach((brochure, index, array) => { %>
+                  <div class="document">
+                    <img src="/images/pdf.svg" />
+                    <a target="_blank" href="<%-brochure.file.url%>"><%-brochure.title%></a>
+                  </div>
+              <% }) %>
+            <% } %>
+            </div>
+
+            <div class="doc_specifications">
+            <% if(typeof document_specification !== 'undefined') { %>
+              <h4>Specifications</h4>
+              <div class="document">
+                <img src="/images/pdf.svg" />
+                <a target="_blank" href="<%-document_specification.file.url%>"><%-document_specification.title%></a>
+              </div>
+            <% } %>
+          </div>
+
+          <div class="doc_guides">
+          <% if(typeof document_guides !== 'undefined') { %>
+            <h4>Owners and installation guides</h4>
+            <% document_guides.forEach((guides, index, array) => { %>
+                <div class="document">
+                  <img src="/images/pdf.svg" />
+                  <a target="_blank" href="<%-guides.file.url%>"><%-guides.title%></a>
+                </div>
+            <% }) %>
+          <% } %>
+          </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>

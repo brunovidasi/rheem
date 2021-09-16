@@ -1,0 +1,18 @@
+<div id="discover_solar_main_section" class="header_image_text_section">
+  <div class="row discover_solar_image no-gutters header_container">
+
+    <div class="discover_solar_background_image responsive_src" style="background-image: url('{{ file_url(content.field_solar_page_banner_img['#items'].entity.uri.value) }}'); height: 300px;" data-desktop-src=""></div>
+
+  <div class="black_wash"></div>
+
+    <h2 class="col text-center text_image">{{ node.label }}</h2>
+  </div>
+</div>
+
+<div class="row mx-auto header_page_subsection">
+  <div class="col">
+    {{ content.field_solar_page_body }}
+  </div>
+</div>
+
+{{ content.field_solar_page_block_items }}

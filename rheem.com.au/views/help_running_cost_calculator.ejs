@@ -1,0 +1,90 @@
+<div class="row blocks">
+  <div class="mx-auto max-width-500 select_to_calculate_cost">
+    <div class="col">
+      <h2 class="text-center"><%=title%></h2>
+      <p class="text-center"><%=_('rcc_description')%></p>
+    </div>
+
+    <hr />
+
+  </div>
+</div>
+
+<div class="row rcc_calculator">
+  <div class="max-width-500 mx-auto rcc_calculator select_to_calculate_cost">
+
+    <div class="costs_results"></div>
+
+    <div class="running_cost_cal_statedrb">
+      <p>Select your State</p>
+      <%- include('snippets/dropdown_select', { options: states, class_name: 'states', placeholder: 'Please select' }) %>
+        <input type="hidden" name="state" value="">
+    </div>
+
+    <div class="select_hot_water_heater">
+      <p>Select a Hot Water Heater</p>
+      <%- include('snippets/dropdown_select', { options: water_heater_items, class_name: 'water_heater_items', placeholder: 'Please select' }) %>
+      <input type="hidden" name="hot_water_heater" value="">
+    </div>
+
+    <div class="select_tariff_gas">
+      <p>Select a Tariff</p>
+      <%- include('snippets/dropdown_select', { options: tariff_items["gas"], class_name: 'tariff_gas', placeholder: 'Please select' }) %>
+      <input type="hidden" class="tariff_input" name="tariff_gas" value="">
+    </div>
+
+    <div class="select_tariff_electric">
+      <p>Select a Tariff</p>
+      <%- include('snippets/dropdown_select', { options: tariff_items["electric"], class_name: 'tariff_electric', placeholder: 'Please select' }) %>
+      <input type="hidden" class="tariff_input" name="tariff_electric" value="">
+    </div>
+
+    <div class="select_only_water_heater">
+      <p>Is the gas connection only used for the Water Heater?</p>
+      <%- include('snippets/dropdown_select', { options: {"yes": "Yes", "no": "No"}, class_name: 'only_water_heater', placeholder: 'Please select' }) %>
+      <input type="hidden" name="only_water_heater" value="">
+    </div>
+
+    <div class="validation">
+      <p>Please, select all the fields</p>
+    </div>
+
+    <div class="add_more">
+      <a href="#" class="add_more_button">COMPARE ANOTHER WATER HEATER <i class="ri ri-plus-red"></i></a>
+    </div>
+
+    <div class="text-center">
+      <input type="hidden" name="tariff" value="">
+      <input type="hidden" name="category" value="">
+      <input type="hidden" name="energy_rating" value="">
+      <button class="btn btn-primary estimate">ESTIMATE RUNNING COST</button>
+    </div>
+
+    <div class="row collapse_section">
+      <div class="col accordion_rheem">
+
+        <div class="card card_show" rel="">
+          <div class="card-header" role="tab" id="heading-1">
+            <h5 class="mb-0 rcc_accordion_title">
+              <a data-toggle="collapse" href="#collapse-1-2-1" aria-expanded="false" aria-controls="collapse-1" class="collapsed">
+                <%=_('rcc_accordion_title')%> <span class="float-right"><i class="ri ri-plus-red"></i></span>
+              </a>
+            </h5>
+          </div>
+
+          <div id="collapse-1-2-1" class="collapse" role="tabpanel" aria-labelledby="heading-1">
+            <div class="card-body features">
+              <%- rcc_accordion_description %>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<%- include('blocks/b8'); %>
+<%- include('blocks/b1'); %>

@@ -1,0 +1,138 @@
+<script>
+  var form_success = '<%=_common.form_success%>'
+</script>
+
+<div id="" class="lp_section">
+  <div class="row for_plumbers_image no-gutters header_container">
+    <%- include('snippets/responsive_image', {
+      css_class: 'lp_background_image',
+      mobile_src: lp_mobile_image.url,
+      desktop_src: lp_desktop_image.url
+    }); %>
+
+    <h2 class="col text-center text_image"><%=_('lp_title')%> <span class="lp_suburb"></span></h2>
+  </div>
+</div>
+
+<div id="" class="lp_hot_water_red_banner row home_section collapsed ">
+
+  <div class="col-12 hot_water_title col-md-8">
+    <h2 id="" class="text-center" style="font-size: 1.50em;"><%=_('red_banner_text')%> <span class="number dynamic-rheem.number"><%=_common.phone%></span></h2>
+
+
+  </div>
+
+  <div class="col-12 hot_water_button col-md-4">
+    <div class="text-center">
+      <a class="btn btn-red lp_call phone_link number dynamic-rheem.number" href="tel:<%=_common.phone%>"><%=_('red_banner_button_text')%></a>
+    </div>
+  </div>
+
+</div>
+
+<div class="row mx-auto header_page_subsection">
+  <div class="col">
+    <h2 class="text-center"><%=_('lp_subtitle')%></h2>
+
+    <p class="text-center"><%=_('lp_description')%></p>
+
+  </div>
+</div>
+
+<hr />
+<br />
+
+<div class="row">
+  <div class="col-md-2"><br /></div>
+  <div class="page_lp_contact_us col-md-8">
+
+    <div class="col-md-12 contact_us_form_section_success">
+
+      <div class="success_image">
+        <img src="<%=form_success_image.url%>" />
+      </div>
+
+      <h4 class="success_title"><%=_('lp_success_title')%></h4>
+      <p class="success_subtitle"><%=_('lp_success_description')%></p>
+
+    </div>
+
+    <div class="col-md-12 contact_us_form_section">
+      <p class=""><%=_('lp_form_description')%></p>
+
+      <br />
+
+      <form action="" method="post" enctype="" id="contact_us_form">
+
+        <div class="">
+          <% if(typeof form_text !== 'undefined') { %>
+          <div class="invalid-feedback" style="display:block;">
+            <%=form_text%>
+          </div>
+          <% } %>
+
+          <div class="form-group" data-field="first_name">
+            <label>Your Details</label>
+            <input type="text" name="first_name" class="form-control" placeholder="* First name" value="" data-validation="required">
+            <div class="invalid-feedback"></div>
+          </div>
+          <div class="form-group" data-field="last_name">
+            <input type="text" name="last_name" class="form-control" placeholder="* Last name" value="" data-validation="required">
+            <div class="invalid-feedback"></div>
+          </div>
+          <div class="form-group" data-field="email">
+            <input type="text" name="email" id="email" class="form-control" placeholder="* Email" value="" data-validation="required email">
+            <div class="invalid-feedback"></div>
+          </div>
+          <div class="form-group" data-field="phone">
+            <input type="text" name="phone" class="form-control" placeholder="* Phone number" value="" data-validation="required phone">
+            <div class="invalid-feedback"></div>
+          </div>
+          <div class="form-group" data-field="postcode">
+            <input type="text" name="postcode" class="form-control" placeholder="* Post code" value="" data-validation="required postcode">
+            <div class="invalid-feedback"></div>
+          </div>
+
+          <br />
+          <div class="select_dropdown_box form-group" data-field="type_water">
+            <label>Water Heater Details (if known):</label>
+            <%- include('snippets/dropdown_select', { options: type_water, class_name: 'type_water', placeholder: 'Please select' }) %>
+            <input type="hidden"  placeholder="* Water Heater Details" name="type_water" value="" data-validation="">
+            <div class="invalid-feedback"></div>
+          </div>
+          <div class="form-group" data-field="serial_number">
+            <input type="text" name="serial_number" class="form-control" placeholder="Serial number" value="" data-validation="">
+            <div class="invalid-feedback"></div>
+          </div>
+          <div class="form-group" data-field="year_of_manufacture">
+            <input type="text" name="year_of_manufacture" class="form-control" placeholder="Year of manufacture" value="" data-validation="year">
+            <div class="invalid-feedback"></div>
+          </div>
+
+          <br />
+          <div class="form-group" data-field="comments">
+            <label>Any comments:</label>
+            <textarea class="form-control" name="comments" placeholder="Write your message here. Please be as specific as possible." data-validation=""></textarea>
+            <div class="invalid-feedback"></div>
+          </div>
+
+          <br />
+          <div class="form-group" data-field="agree">
+            <input type="checkbox" name="agree" value="true" class="" data-validation="agree"> Yes, I'd like to receive product updates and offers from Rheem
+            <div class="invalid-feedback"></div>
+          </div>
+
+          <br />
+          <div class="form-group">
+            <div class="g-recaptcha" data-sitekey="<%=_('recaptcha_site_key')%>" data-callback="enable_button"></div>
+            <input type="hidden" name="user_security" id="user_security" value="431r34" data-validation="">
+          </div>
+          <div class="form-group text-center">
+            <input type="button" class="btn btn-primary" id="form_submit_button" value="Submit" data-validation="" disabled>
+          </div>
+        </div>
+      </form>
+
+    </div>
+  </div>
+</div>

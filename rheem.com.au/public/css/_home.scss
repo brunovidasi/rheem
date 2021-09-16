@@ -1,0 +1,553 @@
+.page_home {
+  h2 {
+    font-size: 1.9rem;
+    font-weight: bolder;
+  }
+
+  h3 {
+    font-size: 0.7em;
+    text-transform: uppercase;
+    margin: 0;
+  }
+
+  .home_section {
+    .col {}
+
+    img {
+      margin-bottom: 20px;
+    }
+  }
+}
+
+#hot_water {
+  color: #fff;
+  background: #D52B1E;
+  padding: 100px 0;
+  overflow: hidden;
+  height: 430px;
+  max-height: 430px;
+  width: 100%;
+  max-width: 1440px;
+  position: absolute;
+  z-index: 10;
+
+  transition-timing-function: ease-in;
+  -moz-transition-timing-function: ease-in;
+  -webkit-transition-timing-function: ease-in;
+  -o-transition-transition-timing-function: ease-in;
+
+  -moz-transition-duration: .5s;
+  -webkit-transition-duration: .5s;
+  -o-transition-duration: .5s;
+  transition-duration: .5s;
+
+  a.toggle_action {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    top: 18px;
+    right: 13px;
+    z-index: 10;
+  }
+  a.expand_action {
+    background-image: url(../images/hot_water_plus.png);
+  }
+  a.collapse_action {
+    background-image: url(../images/hot_water_minus.png);
+    height: 2px;
+    top: 25px;
+  }
+
+  h3 {
+    font-size: 1.25em;
+    text-transform: none;
+  }
+
+  .btn {
+    margin-top: 20px;
+    padding: 8px 25px;
+    font-size: 1em;
+  }
+}
+
+#home_products {
+  padding: 75px 0 30px 0;
+}
+
+#home_offers, #video_carousel {
+  height: 350px;
+  position: relative;
+  overflow: hidden;
+
+  .non_style {
+    color: white;
+    text-decoration: none;
+  }
+
+  .non_style:hover {
+    color: white;
+    text-decoration: none;
+  }
+
+  .bg-light-blue .non_style {
+    color: #333;
+    text-decoration: none;
+  }
+
+  .bg-light-blue .non_style:hover {
+    color: #333;
+    text-decoration: none;
+  }
+
+  .carousel-inner {
+    height: 100%;
+
+    .offer {
+      height: 100%;
+
+      &.bg-gray {
+        color: #fff;
+        background-color: #8A9892;
+      }
+      &.bg-light-blue {
+        color: #333;
+        background-color: #B1E5E6;
+      }
+
+      .offer_save_image {
+        margin-top: 34px;
+        padding: 0;
+
+        > div {
+          max-width: 259px;
+          position: relative;
+        }
+
+        img {
+          max-height: 169px;
+          width: 100%;
+        }
+      }
+
+      .badge-primary {
+        color: #fff;
+        background: #D52B1E;
+        border-radius: 29px;
+        width: 58px;
+        height: 58px;
+        margin-bottom: 0;
+        padding: 0;
+        position: absolute;
+        font-size: 1em;
+        padding-top: 10px;
+        text-align: center;
+        font-weight: normal;
+        line-height: 18px;
+        top: 0px;
+        right: 0px;
+      }
+
+      .offer_text {
+        margin-top: 0;
+        margin-left: 4.16%;
+      }
+
+      p {
+        font-size: 0.9rem;
+        font-weight: 400;
+        letter-spacing: 0.03rem;
+        margin-bottom: 0;
+        line-height: 1.2;
+      }
+    }
+  }
+
+  .carousel-control-prev,
+  .carousel-control-next {
+    opacity: 1;
+    width: 64px;
+
+    .arrow {
+      background-color: #fff;
+      background-repeat: no-repeat;
+      width: 100%;
+      height: 64px;
+      border-radius: 32px;
+      background-size: 20%;
+      background-position: center;
+    }
+  }
+  .carousel-control-prev {
+    left: -32px;
+
+    .arrow {
+      background-image: url(../images/carousel_arrow_previous.png);
+      background-position: 38px center;
+    }
+  }
+  .carousel-control-next {
+    right: -32px;
+
+    .arrow {
+      background-image: url(../images/carousel_arrow_next.png);
+      background-position: 14px center;
+    }
+  }
+}
+
+#video_carousel {
+  .carousel-inner {
+    .offer {
+      .offer_text  {
+        max-width: 100% !important;
+        margin-left: 0 !important;
+        text-align: center;
+        color: white;
+      }
+
+      .offer_section_title {
+        color: white;
+        max-width: 650px;
+        text-align: center;
+        margin-left: 50%;
+        transform: translateX(-50%);
+      }
+
+      .offer_title {
+        color: white;
+        max-width: 650px;
+        text-align: center;
+        margin-left: 50%;
+        transform: translateX(-50%);
+        line-height: 20px;
+        padding-top: 5px;
+        padding-bottom: 5px;
+        font-size: 1.2rem;
+      }
+    }
+
+    .bg_image {
+      width: 100%;
+      z-index: -10000;
+      position: absolute;
+      min-height: 100%;
+    }
+  }
+}
+
+#home_solar {
+  padding: 25px 0;
+
+  .solar_button {
+    width: 190px;
+  }
+}
+
+#home_plumbers {
+  position: relative;
+  padding: 25px 0;
+
+  > div {
+    z-index: 10;
+  }
+
+  .background {
+    background-color: #F7F7F7;
+    width: 100%;
+    height: 230px;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    z-index: 5;
+  }
+}
+
+/* animate.css custom configuration */
+
+#hot_water.animated {
+  &.fadeIn {
+    animation-duration: 3s;
+  }
+
+  &.fadeOut {
+    animation-duration: 3s;
+  }
+}
+
+#hot_water.collapsed {
+  max-height: 50px;
+  padding: 0px 0;
+
+  transition-timing-function: ease-in;
+  -moz-transition-timing-function: ease-in;
+  -webkit-transition-timing-function: ease-in;
+  -o-transition-transition-timing-function: ease-in;
+
+  -moz-transition-duration: .5s;
+  -webkit-transition-duration: .5s;
+  -o-transition-duration: .5s;
+  transition-duration: .5s;
+}
+
+.products_title {
+  color: $rheem_red;
+  height: auto;
+  overflow: hidden;
+  font-size: 2.25em;
+}
+
+.commercial_title {
+  color: $rheem_red;
+  font-size: 30px;
+}
+
+.commercial_products_image {
+  margin-bottom: 25px;
+  max-width: 85%;
+}
+
+.commercial_section p {
+  padding-right: 10%;
+  padding-left: 10%;
+  font-size: 20px;
+}
+
+.btn-offer-link, .btn-video-link {
+  margin-top: 10px;
+  color: white;
+  border-color: white;
+}
+
+.btn-offer-link:hover, .btn-video-link:hover {
+  margin-top: 10px;
+  color: $rheem_red;
+  border-color: white;
+  background-color: white;
+}
+
+.bg-light-blue .btn-primary {
+  color: #333 !important;
+  border-color: #333 !important;
+}
+
+.bg-light-blue .btn-primary:hover {
+  color: $rheem_red !important;
+  border-color: $rheem_red !important;
+}
+
+/* min-width media queries ************************************************** */
+
+@media (min-width: 576px) {
+
+  #hot_water {
+    height: 440px;
+    max-height: 440px;
+
+    h2 {
+      font-size: 2.25em;
+    }
+
+    h3 {
+      max-width: 100%;
+      margin: 0 auto;
+      line-height: 50px;
+    }
+
+    .btn {
+      margin-top: 4px;
+    }
+  }
+
+  #home_products .products_title {
+    width: 450px;
+    height: auto;
+    margin-left: 50%;
+    transform: translateX(-50%);
+  }
+
+  #home_offers, #video_carousel {
+    height: 310px;
+
+    .carousel-inner {
+      .offer {
+        .offer_save_image {
+          margin-top: 45px;
+
+          > div {
+            max-width: 338px;
+            position: relative;
+          }
+
+          img {
+            max-height: 220px;
+          }
+        }
+
+        .offer_text {
+          margin-top: 90px;
+          margin-left: 4%;
+          max-width: 30%;
+        }
+      }
+    }
+
+    .non_style {
+      color: white;
+      text-decoration: none;
+    }
+
+    .non_style:hover {
+      color: white;
+      text-decoration: none;
+    }
+  }
+
+  #home_solar {
+    .solar_image {
+      margin-right: 16.666667%;
+    }
+    .solar_button {
+      width: 270px;
+    }
+  }
+
+  #home_plumbers {
+    margin-bottom: 95px;
+    margin-top: 25px;
+
+    .plumbers_text {
+      margin-top: 12px;
+    }
+
+    .background {
+      width: 61.5%;
+      bottom: -25px;
+    }
+  }
+
+  .commercial_title {
+    font-size: 2.5rem;
+  }
+
+  #home_plumbers .plumbers_image {
+    width: 325px;
+    margin-bottom: -30px;
+  }
+}
+
+@media (min-width: 767px) {
+
+  #hot_water {
+    height: 400px;
+    max-height: 400px;
+    h3 {
+      max-width: 75%;
+    }
+  }
+
+  #home_products img {
+    width: 260px;
+  }
+
+  #home_offers, #video_carousel {
+    .carousel-inner {
+      .offer {
+        .offer_text {
+          margin-left: 4%;
+          max-width: 38%;
+        }
+      }
+    }
+  }
+
+  #home_plumbers .plumbers_image {
+    width: 255px;
+    margin-bottom: -30px;
+  }
+
+  #home_plumbers .background {
+    bottom: 0px;
+  }
+}
+
+@media (min-width: 991px) {
+  #hot_water {
+    h3 {
+      max-width: 100%;
+    }
+  }
+
+  #home_offers, #video_carousel {
+    .carousel-inner {
+      .offer {
+        .offer_text {
+          max-width: 325px;
+        }
+      }
+    }
+  }
+
+  #home_plumbers .plumbers_image {
+    width: 325px;
+    margin-bottom: -30px;
+  }
+
+  #home_plumbers .background {
+    bottom: 0;
+    height: 100%;
+  }
+}
+
+/* max-width media queries ************************************************** */
+
+@media (max-width: 767px) {
+
+  #home_offers .carousel-inner .offer .offer_text {
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 25px;
+    position: absolute;
+    margin-left: 0;
+  }
+}
+
+@media (min-width: 575px) and (max-width: 767px) {
+
+  #home_offers .carousel-inner .offer .offer_text {
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: unset;
+    position: absolute;
+    margin-left: 0;
+    min-width: 90%;
+  }
+
+  #home_offers .carousel-inner .offer .offer_save_image img {
+      margin-top: 30px;
+  }
+}
+
+@media (max-width: 575px) {
+  #home_products img {
+    max-width: 250px;
+  }
+
+  .btn-offer-link {
+    display: none;
+  }
+
+  #video_carousel {
+    .offer_text {
+      margin-top: 50px !important;
+    }
+  }
+
+  #video_carousel .carousel-inner .pv_description {
+    display:none;
+  }
+
+  #video_carousel .offer_text {
+    margin-top: 100px !important;
+  }
+
+}

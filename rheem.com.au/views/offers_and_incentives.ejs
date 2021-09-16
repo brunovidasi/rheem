@@ -1,0 +1,138 @@
+<% if(typeof title !== 'undefined') { %>
+
+  <% if(typeof offer_bg_image !== 'undefined') { %>
+
+  <div id="for_plumbers_main_section" class="home_section">
+    <div class="row for_plumbers_image no-gutters header_container">
+      <%- include('snippets/responsive_image', {
+        css_class: 'offer_bg_image',
+        mobile_src: offer_bg_image_mobile.url,
+        desktop_src: offer_bg_image.url
+      }); %>
+
+      <h2 class="col text-center text_image"><%=_('title')%></h2>
+    </div>
+  </div>
+
+  <% } else { %>
+
+  <div class="row offers_main_title ">
+    <div class="col">
+      <h2 class="text-center"><%=_('title')%></h2>
+    </div>
+  </div>
+  <% } %>
+
+<% } %>
+
+<% if(typeof offers_title !== 'undefined') { %>
+<div class="offers_text text-center">
+  <h4><%-offers_title%></h4>
+</div>
+<% } %>
+
+<div class="select_dropdown_box select_offers_state">
+  <%- include('snippets/dropdown_select', { options: states, class_name: 'state', placeholder: 'Please select' }) %>
+  <input type="hidden" placeholder="* State" name="state" value="" data-validation="">
+</div>
+
+<div class="offer_states row">
+
+  <% if(typeof no_offers_text !== 'undefined') { %>
+  <div class="offer_state no_state col-12">
+    <h5><%=_('no_offers_text')%></h5>
+  </div>
+  <% } %>
+
+  <% offers.forEach((offer, index, array) => { %>
+
+
+  <div class="offer_state col-md-6 col-12 <% if(offer.offer_states instanceof Array) {
+  offer.offer_states.forEach((state, index, array) => { %>
+    state_<%=state%>
+  <% }) } else { %>
+    state_<%=offer.offer_states%>
+  <% }%>">
+    <div class="offer_details bg-black">
+
+      <% if(typeof offer.offer_banner_image_mob !== 'undefined') { %>
+        <img class="offer_image_background" src="<%=offer.offer_banner_image_mob.url%>" />
+      <% } %>
+
+      <a href="/help/offers-and-incentives/<%=offer.slug%>" class="bottom bottom_white">
+        <% if(typeof offer.offer_save !== 'undefined') { %>
+          <span class="badge badge-primary offer_save ">save<br>$<%=offer.offer_save%></span>
+        <% } %>
+        <div class="bottom bottom_white">
+          <% if(typeof offer.offer_type !== 'undefined') { %>
+            <h5 class="text-center offer_section_title"><%=offer.offer_type%></h5>
+          <% } %>
+          <% if(typeof offer.offer_title !== 'undefined') { %>
+            <h2 class="text-center offer_title"><%=offer.offer_title%></h2>
+          <% } %>
+          <% if(typeof offer.offer_asterisk !== 'undefined') { %>
+            <p class="text-center offer_terms"><%=offer.offer_asterisk%></p>
+          <% } %>
+        </div>
+
+      </a>
+
+    </div>
+  </div>
+  <% }) %>
+
+  <% veecs.forEach((veec, index, array) => { %>
+  <div class="offer_state col-md-6 col-12 <% if(veec.veecs_states instanceof Array) {
+  veec.veecs_states.forEach((state, index, array) => { %>
+    state_<%=state%>
+  <% }) } else { %>
+    state_<%=veec.veecs_states%>
+  <% }%>">
+    <div class="offer_details bg-black">
+
+      <% if(typeof veec.veecs_image_background !== 'undefined') { %>
+        <img class="offer_image_background" src="<%=veec.veecs_image_background.url%>" />
+      <% } %>
+
+      <a href="/help/offers-and-incentives/veecs" class="bottom bottom_white">
+
+        <% if(typeof veec.veecs_title !== 'undefined') { %>
+          <h5 class="text-center offer_section_title"><%=veec.veecs_title%></h5>
+        <% } %>
+        <% if(typeof veec.title !== 'undefined') { %>
+          <h2 class="text-center offer_title"><%=veec.title%></h2>
+        <% } %>
+        <% if(typeof veec.veecs_description !== 'undefined') { %>
+          <p class="text-center offer_description"><%=veec.veecs_description%></p>
+        <% } %>
+        <% if(typeof veec.veecs_subtitle !== 'undefined') { %>
+          <p class="text-center offer_terms"><%=veec.veecs_subtitle%></p>
+        <% } %>
+      </a>
+
+    </div>
+  </div>
+  <% }) %>
+
+</div>
+
+<hr />
+
+<div class="row blocks b5_section">
+  <div class="col">
+    <% if(typeof stcs_title !== 'undefined') { %>
+      <h5 class="text-center"><%=_('stcs_title')%></h5>
+    <% } %>
+    <% if(typeof stcs_subtitle !== 'undefined') { %>
+      <h3 class="text-center"><%=_('stcs_subtitle')%></h3>
+    <% } %>
+    <% if(typeof stcs_description !== 'undefined') { %>
+      <p class="text-center"><%=_('stcs_description')%></p>
+    <% } %>
+    <% if(typeof stcs_button_url !== 'undefined') { %>
+    <div class="text-center">
+      <h6><a class="blocks-link blocks_link_red" href="<%=_('stcs_button_url')%>"><% if(typeof stcs_button_text !== 'undefined') { %> <%=_('stcs_button_text')%> <% } %> <i class="ri ri-arrow-next"></i></a></h6>
+    </div>
+    <% } %>
+  </div>
+</div>

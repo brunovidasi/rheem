@@ -1,0 +1,123 @@
+{% set imgbgUrl %}
+     {{ content.field_promotion_image }}
+{% endset %}
+{% set promotionPrice %}
+     {{ content.field_promotion_price }}
+{% endset %}
+{% set promotionColor %}
+     {{ content.field_promotion_colour }}
+{% endset %}
+
+{% set empty_promotion_price = content.field_promotion_price|render %}
+
+{% set replaces = {
+    '/' : '',
+    '.' : '',
+    '#' : '',
+    '$' : '',
+    '%' : '',
+    '(' : '',
+    ')' : '',
+    '{' : '',
+    '}' : '',
+    '[' : '',
+    ']' : '',
+    '&' : '',
+    '!' : '',
+    '?' : '',
+    ',' : '',
+    '+' : '',
+    '=' : '',
+    '@' : '',
+    '^' : '',
+    ':' : '',
+    ';' : '',
+    '"' : '',
+    "'" : '',
+    '`' : '',
+    '~' : '',
+} %}
+
+{% set id %}{{ imgbgUrl|striptags|trim|replace(replaces) }}{% endset %}
+
+<div class="solar-promotion">
+
+   <div class="solar-promo-header text-center">
+        {{ content.field_promotion_header }}
+  </div>
+
+  <!--
+  <div class="offer_state col-md-12 col-12">
+    <div class="offer_details" style="background-color: {{ promotionColor|striptags|trim }}">
+
+      <img class="offer_image" src="{{imgbgUrl|striptags|trim}}" />
+
+      {% if empty_promotion_price is not empty %}
+      <span class="badge badge-primary offer_save ">save<br>${{ promotionPrice|striptags|trim }}</span>
+      {% endif %}
+
+      <div class="bottom bottom_black">
+        {{ content.field_promotion_details }}
+      </div>
+
+    </div>
+  </div> -->
+
+  <div id="home_offers" class="carousel slide row home_section" data-ride="carousel" data-interval="false">
+    <div class="carousel-inner">
+
+      <div class="carousel-item active offer" style="background-color: {{ promotionColor|striptags|trim }}">
+        <div class="row offer_item">
+          <div class="col-12 offset-sm-2 col-md-4 offer_save_image">
+            <div class="mx-auto">
+            {% if empty_promotion_price is not empty %}
+                <span class="badge badge-primary offer_save" rel="promotions">save<br />${{ promotionPrice|striptags|trim }}</span>
+            {% endif %}
+                <img class="d-block offer_image" src="{{imgbgUrl|striptags|trim}}" alt="">
+            </div>
+          </div>
+          <div class="col-11 offset-md-1 col-md-5 offer_text">
+              {{ content.field_promotion_details }}
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="solar-promo-overview text-center">
+      {{ content.field_promotion_overview }}
+  </div>
+
+  <div class="solar-promo-related-pdf text-center">
+      <i class="ri-mini ri-pdf"></i> {{ content.field_promotion_related_pdf }}
+  </div>
+
+  <div class="collapse_section">
+
+    <div id="accordion-{{ id }}" class="accordion_rheem" role="tablist">
+
+      <div class="card">
+        <div class="card-header" role="tab" id="heading-{{ id }}">
+          <h5 class="mb-0">
+            <a data-toggle="collapse" href="#collapse-{{ id }}" aria-expanded="false" aria-controls="collapse-{{ id }}">
+              Terms and Conditions <span class="float-right"><i class="ri ri-plus-red"></i></span>
+            </a>
+          </h5>
+        </div>
+
+        <div id="collapse-{{ id }}" class="collapse" role="tabpanel" aria-labelledby="heading-{{ id }}" data-parent="#accordion-{{ id }}">
+          <div class="card-body features">
+
+            {{ content.field_promotion_accordion }}
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <hr />
+
+</div>

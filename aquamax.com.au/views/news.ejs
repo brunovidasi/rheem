@@ -1,0 +1,40 @@
+<div id="about_main_section" class="home_section">
+  <div class="row for_plumbers_image no-gutters header_container">
+    <%- include('snippets/responsive_image', {
+      css_class: 'about_image',
+      mobile_src: rs_news_background_mobile.url,
+      desktop_src: rs_news_background_image.url
+    }); %>
+
+    <h2 class="col text-center text_image"><%=title%></h2>
+  </div>
+</div>
+
+<div class="offers_section">
+
+    <% news.forEach((item, index) => { %>
+
+      <div class="load-item outside item-outside-<%=index%>">
+        <div class="home_section product_t1_section item item-<%=index%>">
+          <div class="row">
+
+            <div class="col-12 col-md-6 image">
+              <img class="img-fluid d-block mx-auto" src="<%=item.rs_news_image.url%>">
+            </div>
+
+            <div class="col-12 col-md-6 description">
+              <h2 class="text-left text-sm-left title"><%=item.title%></h2>
+              <p class="text-left text-sm-left date date-timestamp"><%=item.created%></p>
+              <p class="text-left text-sm-left text"><%-item.summary%></p>
+              <div class=" text-sm-left">
+                <a class="btn btn-primary" href="/news/<%=item.slug%>">Find out more</a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    <% }) %>
+
+</div>

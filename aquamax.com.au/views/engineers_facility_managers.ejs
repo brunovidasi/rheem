@@ -1,0 +1,82 @@
+<div id="for_plumbers_main_section" class="engineers_section">
+  <div class="row for_plumbers_image no-gutters header_container">
+    <%- include('snippets/responsive_image', {
+      css_class: 'engineers_background_image',
+      mobile_src: engineers_mobile_image.url,
+      desktop_src: engineers_desktop_image.url
+    }); %>
+
+    <h2 class="col text-center text_image"><%=_('title')%></h2>
+  </div>
+</div>
+
+<hr />
+
+<%- include('blocks/b18'); %>
+
+<hr />
+
+<div id="technical_advise_section" class="row home_section height_fix">
+  <div class="col">
+    <div class="col-12 col-md-3 float-left technical_advise_image_box">
+      <img class="img-fluid d-block mx-auto technical_advise_image" src="<%=technical_advice_image.url%>" alt="" width="160">
+    </div>
+    <div class="col-12 col-md-4 float-right technical_advise_description text_height">
+      <h2 class="text-center text-sm-left"><%=_('technical_advise_title')%></h2>
+      <p class="text-center text-sm-left"><%=_('technical_advise_text')%></p>
+      <h5 class="text-center text-sm-left">Call <%=_('technical_advice_phone')%></h5>
+    </div>
+  </div>
+</div>
+
+<div id="autodesk_section" class="row home_section">
+  <div class="col">
+    <h2 class="text-center"><%=_('autodesk_title')%></h2>
+    <p class="text-center"><%=_('autodesk_description')%></p>
+    <div class="text-center">
+      <a class="btn btn-rewards" target="_blank" href="<%=_('autodesk_button_url')%>"><%=_('autodesk_button_title')%></a>
+    </div>
+  </div>
+</div>
+
+<div id="case_studies_section" class="row home_section">
+  <div class="col">
+    <div class="col-12 col-md-3 float-right case_studies_image_box">
+      <img class="img-fluid d-block mx-auto case_studies_image" src="<%=case_studies_image.url%>" alt="" width="160">
+    </div>
+    <div class="col-12 col-md-4 float-left case_studies_description">
+      <h2 class="text-center text-sm-left"><%=_('case_studies_title')%></h2>
+      <p class="text-center text-sm-left"><%=_('case_studies_description')%></p>
+      <div class="text-center text-sm-left">
+        <a class="btn btn-primary" href="<%=_('case_studies_button_url')%>"><%=_('case_studies_button_text')%></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="pool_heating_section" class="row home_section">
+  <div class="col">
+    <h2 class="text-center"><%=_('pool_heating_title')%></h2>
+    <p class="text-center"><%=_('pool_heating_description')%></p>
+    <div class="text-center">
+      <a class="btn btn-primary" href="<%=_('pool_heating_button_url')%>"><%=_('pool_heating_button_text')%></a>
+    </div>
+  </div>
+</div>
+
+<div id="innovation_section" class="row home_section">
+  <div class="col">
+    <div class="col-12 col-md-3 float-left innovation_image_box">
+      <img class="img-fluid d-block mx-auto handbook_image" src="<%=innovation_image.url%>" alt="" width="">
+    </div>
+    <div class="col-12 col-md-7 float-right innovation_description">
+      <div class="innovation_description_text">
+        <h2 class="text-center text-sm-left"><%=_('innovation_title')%></h2>
+        <p class="text-center text-sm-left"><%=_('innovation_description')%></p>
+        <div class="text-center text-sm-left">
+          <a class="btn btn-primary" href="<%=_('innovation_button_url')%>" target="_blank"><%=_('innovation_button_text')%></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,301 @@
+<div class="row brochure_title_section service_agents_section">
+  <div class="col">
+    <h1 class="text-center">{{ node.label }}</h1>
+  </div>
+</div>
+
+<div id="" class="row home_section">
+  <div class="col">
+    {{ content.body }}
+  </div>
+</div>
+
+<div class="service_agents_box">
+
+  <!--<ul class="nav nav-tabs">
+
+    <li class="active">
+      <a data-toggle="tab" href="#search_docs" class="active">SEARCH DOCS</a>
+    </li>
+    <li>
+      <a data-toggle="tab" href="#view_by_section">VIEW BY SECTION</a>
+    </li>
+
+  </ul>-->
+
+  <div class="tab-content">
+
+    <div id="search_docs" class="tab-pane fade in active show">
+
+      <div class="col-sm-12 col-md-12 search_by_name">
+
+        <i class="ri ri-search search_icon"></i>
+
+        <div id="adminHallway">
+          <div id="searchApp" class='search-container'>
+             <div class="inbenta-search-loader">
+                <svg class="inbenta-search-loader__load" viewbox="0 0 150 150" x="0px" y="0px">
+                <circle class="inbenta-search-loader__load__inner" cx="75" cy="75" r="60"></circle>
+                </svg>
+            </div>
+            <div id="searchBox"></div>
+            <div id="results"></div>
+            <div class="popcat-container"></div>
+	       </div>
+
+
+          </div>
+
+
+        <!-- <div class="search-box">
+        		<div id="hallway"></div>
+            <i class="ri ri-search search_icon"></i>
+
+        	  <div id="km_results"></div>
+              <div id="stats"></div>
+              <div id="noResults"></div>
+              <div id="fsearch_results"></div>
+              <div id="pagination"></div>
+              <div id="loader"></div>
+        </div> -->
+      </div>
+
+    </div>
+
+    <div id="view_by_section" class="tab-pane fade">
+
+      <div class="col-sm-12 col-md-12 search_by_name">
+        <p>Product Category</p>
+        <input class="form-control" placeholder="Search service agent documents" type="text">
+        <i class="ri ri-search"></i>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+{{ content.field_service_agent_block }}
+
+<div class="enquiry_form">
+
+  <div class="enquiry_form_header">
+    <h2>Request Assistance</h2>
+  </div>
+
+  {{ content.field_service_agent_form }}
+</div>
+
+
+
+<!-- Element where the SDK will be displayed -->
+
+<!-- SDK script
+<script src='https://sdk.inbenta.io/km/1/inbenta-km-sdk.js'></script>-->
+
+<script type="text/javascript">
+		/* using the mock data to retrieve the Areas of Service now (pls check jsonStr) - since
+			I was getting CORS error since rheem service is hosted on
+			HTTP while other codes are served from HTTPS:
+			Mixed Content: The page at 'https://.../rheem-search.html' was
+			loaded over HTTPS, but requested an insecure XMLHttpRequest endpoint
+			'{{ admin_url }}/userinfo?_format=json'. This request
+			has been blocked; the content must be served over HTTPS.
+			*/
+
+
+		/*new Vue({
+			el: "#searchApp",
+			data: {
+				clientInbentaKey: '',
+				clientAuthToken: '',
+				inbentaClient: '',
+				domainKey: "eyJ0eXBlIjoiSldUIiwiYWxnIjoiUlMyNTYifQ.eyJwcm9qZWN0IjoicmhlZW1fa21fZW4iLCJkb21haW5fa2V5X2lkIjoiQldoYmpnTTZLaXlhOU1NUzNsU2pVdzo6In0.J5uBwEK4adS5lbgTIul_t8uXAHGygrTgoi_YNss1cdKCS8cNek0Q4yiHQ2mUyI0t0bZZ0Nym_vflSqNWogeFPw",
+				inbentaOrAPIKey: "56U0bt/vOUHvaPkg7gNAdjDQY+lxAmpegreQX8D4kWg=",
+				areasOfSvcsIDsArr: [],
+				areasOfSvcsArr: []
+			},
+			methods: {
+				getAreasOfService: function (jsonStr) {
+					//TODO: below should be replace with an Ajax call to
+					//{{ admin_url }}/userinfo?_format=json
+					//to retrieve the Areas of Service. I was getting a CORS error as
+					//I specified above so I create this file in the mean time.
+
+					var dfd = new $.Deferred();
+
+					try {
+						$.ajax({
+							type: 'POST',
+							url: 'get-areas-of-svc.php'
+						}).then(function (jsonStr) {
+
+							var retval = [];
+							if (jsonStr) {
+								if (jsonStr.field_areas_of_services.length > 0) {
+
+									jsonStr.field_areas_of_services.split(",").forEach(function (val, index) {
+										console.log(val.trim());
+										retval.push(val.trim());
+									});
+								}
+							}
+
+							dfd.resolve(retval);
+						});
+
+					} catch (err) {
+						dfd.resolve('Error encountered: ' + err);
+					}
+
+					return dfd.promise();
+
+				}, //End of getAreasOfService
+				getAuthToken: function () {
+					var dfd = new $.Deferred();
+
+					try {
+						$.ajax({
+							type: 'POST',
+							url: 'inb-services.php',
+							data: {
+								'get-auth': '1',
+							},
+						}).then(function (data) {
+							dfd.resolve(data);
+						});
+
+					} catch (err) {
+						dfd.resolve('Error encountered: ' + err);
+					}
+
+					return dfd.promise();
+				}, //end of getAuthToken
+				init: function () {
+					var dfd = new $.Deferred();
+
+					//this.areasOfSvcsArr = this.getAreasOfService(this.jsonStr);
+					var vueThis = this;
+
+					this.getAreasOfService(this.jsonStr).then(function (areasOfSvcsArr) {
+						$.ajax({
+							type: 'POST',
+							url: 'inb-services.php',
+							data: {
+								'get-categories': 1,
+								'categoryDescs': areasOfSvcsArr,
+								'inbenta-key': vueThis.clientInbentaKey,
+								'header-auth': vueThis.clientAuthToken,
+							},
+						}).then(function (data) {
+							var Ids = [];
+							data.map(function (el) {
+								Ids.push(el.Id);
+							});
+
+							vueThis.areasOfSvcsArr = data;
+							vueThis.areasOfSvcsIDsArr = Ids;
+
+							dfd.resolve();
+
+						}).fail(function (err) {
+							console.log('error encountered: ' + err);
+						});
+					});
+
+					return dfd.promise();
+				}, //enf of init
+
+
+			}, //end of methods
+			//LC Hooks
+			mounted() {
+
+				this.inbentaClient = InbentaKmClient.createFromDomainKey(this.domainKey, this.inbentaOrAPIKey);
+				var vueThis = this;
+
+				this.getAuthToken().then(function (data) {
+					var token = JSON.parse(data);
+
+					vueThis.clientInbentaKey = vueThis.inbentaClient.inbentaKey;
+					vueThis.clientAuthToken = "Bearer " + token.accessToken;
+
+					var initApp = vueThis.init();
+
+					initApp.then(function () {
+						var searchOptions = {
+							categoryId: vueThis.areasOfSvcsIDsArr.join(","),
+							showBackButton: true,
+							length: 5
+						};
+
+						var sdk = InbentaKmSDK.createFromDomainKey(vueThis.domainKey, vueThis.inbentaOrAPIKey);
+
+						var searchBox = sdk.component('searchBox', '#searchBox');
+						var results = sdk.component('results', '#results', searchOptions);
+
+						results.linkToSearchBox(searchBox);
+
+						var popular = null;
+
+						//Generate the Populars
+						vueThis.areasOfSvcsIDsArr.forEach(function (val, i) {
+							var searchOptions = {
+								categoryId: val,
+								length: 5
+							};
+
+							//Add div containers
+							$('.popcat-container').append('<div id="popular' + val + '"></div>');
+
+							var popular = sdk.component('popular', '#popular' + val, searchOptions);
+						});
+						//End Generate the Populars
+
+
+						//Generate the Categories
+						vueThis.areasOfSvcsIDsArr.forEach(function (val, i) {
+							var searchOptions = {
+								categoryId: val,
+								length: 5
+							};
+
+							//Add div containers
+							$('.popcat-container').append('<div id="category' + val + '"></div>');
+
+							var category = sdk.component('categories', '#category' + val, searchOptions);
+
+							category.untilReady.then(function (res) {
+								$('.inbenta-km__categories').find('.container__category-name__button-wrapper').hide();
+								$('.inbenta-km__popular:gt(0)').find('.inbenta-km-title').hide();
+							});
+						});
+						//End Generate the Categories
+
+
+						//when user clicks the search button or hits enter, hide the populars and categories
+						results.$on('changed', function (res) {
+							$('.popcat-container').hide();
+						});
+
+						results.$on('back', function (res) {
+							location.reload();
+						});
+					});
+
+				});
+
+
+			}, //end of mounted
+
+		}); *///end of Vue
+	</script>
+
+<!-- SDK initialization
+<script type="text/javascript">
+var kmConfig = {"userType":0,"environment":"production","labels":{"SEARCH_BOX_PLACEHOLDER":"Type your search terms here","RESULTS_TEXT":"FAQ search results for","RESULTS_BACK_BUTTON":"Back","RESULTS_NOT_FOUND_TITLE":"No results found","RESULTS_NOT_FOUND_TEXT":"We're sorry, but we couldn't find any answer for your query","RESULTS_TITLE":"Results"}};
+var options = {"searchBox":{"autofocus":true},"results":{"showBackButton":false}};
+
+var sdk = InbentaKmSDK.createFromDomainKey('eyJ0eXBlIjoiSldUIiwiYWxnIjoiUlMyNTYifQ.eyJwcm9qZWN0IjoicmhlZW1fa21fZW4iLCJkb21haW5fa2V5X2lkIjoiQldoYmpnTTZLaXlhOU1NUzNsU2pVdzo6In0.J5uBwEK4adS5lbgTIul_t8uXAHGygrTgoi_YNss1cdKCS8cNek0Q4yiHQ2mUyI0t0bZZ0Nym_vflSqNWogeFPw','56U0bt/vOUHvaPkg7gNAdjDQY+lxAmpegreQX8D4kWg=',kmConfig);
+sdk.build("#adminHallway", "default", options);
+</script>-->

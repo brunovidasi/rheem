@@ -1,0 +1,23 @@
+<div class="troubleshooting_page">
+
+  <div class="help_page_title text-center">
+    <h1><%=title%></h1>
+  </div>
+
+  <div class="troubleshooting_search">
+    <input type="text" class="form-control" placeholder="Search Troubleshooting" />
+    <i class="ri ri-search"></i>
+  </div>
+
+  <hr />
+
+  <div id="accordion" class="accordion_rheem troubleshooting_accordion" role="tablist">
+  <%- include('snippets/qa_list', {
+    list_name: 'troubleshooting',
+    list: qas
+  }); %>
+  </div>
+
+</div>
+
+<%- include('blocks/b3'); %>

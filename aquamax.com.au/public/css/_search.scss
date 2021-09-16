@@ -1,0 +1,162 @@
+.search_page {
+
+  .search_bar {
+    position: relative;
+
+    form {
+      margin-bottom: 0;
+    }
+
+    input {
+      border: 1px solid #D1D2D4;
+      border-radius: 50px;
+      padding: 25px 25px 25px 50px;
+    }
+
+    img {
+      position: absolute;
+      top: 18px;
+      left: 23px;
+    }
+
+  }
+
+  .search_results {
+    padding-top: 60px;
+
+    h3 {
+      font-size: 24px;
+    }
+
+    nav {
+      padding-top: 15px;
+
+      .nav-tabs {
+        width: 100%;
+        border-bottom: solid 2px #D1D2D4;
+
+        .nav-item {
+          width: 50%;
+          text-transform: none;
+          font-size: 16px;
+        }
+        .nav-item.active {
+          border-bottom: solid 4px $rheem_red;
+        }
+      }
+
+    }
+  }
+
+  .search_item {
+    position: relative;
+    padding-top: 35px;
+    padding-bottom: 35px;
+    border-top: 2px solid #D1D2D4;
+
+    .search_image {
+      position: relative;
+      width: 170px;
+      height: 170px;
+      display: inline-block;
+      vertical-align: top;
+      border: 2px solid #d1d2d4;
+      margin-right: 25px;
+      margin-bottom: 30px;
+
+      img {
+        max-width: 130px;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+      }
+    }
+
+    .search_text {
+      position: relative;
+      width: 100%;
+      display: block;
+
+      h4 {
+        font-size: 20px;
+        margin-bottom: 20px;
+
+        a {
+          color: #333;
+          font-size: 20px;
+        }
+        a:hover {
+          text-decoration: none;
+        }
+
+      }
+
+      p {
+        color: #666666;
+      }
+
+      a {
+
+      }
+    }
+
+  }
+
+  #nav-pages {
+    .search_item {
+      .search_text {
+        width: 100%;
+      }
+    }
+
+  }
+
+  .search_item:first-child {
+    border-top: 0;
+  }
+
+
+  .no_results {
+    margin-top: 35px;
+
+    h4 {
+      font-size: 20px;
+      margin-bottom: 20px;
+    }
+
+    p {
+      color: #333;
+      margin-bottom: 20px;
+    }
+  }
+
+}
+
+@media (min-width: 767px) {
+
+  .search_page {
+
+    .search_bar {
+    }
+
+    .search_results {
+      padding-top: 80px;
+    }
+
+    .search_item {
+
+      .search_image {
+        margin-bottom: 0;
+      }
+
+      .search_text {
+        width: calc(100% - 200px);
+        display: inline-block;
+      }
+
+    }
+
+  }
+
+}

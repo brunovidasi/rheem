@@ -1,0 +1,140 @@
+<div id="about_main_section" class="home_section">
+  <div class="row for_plumbers_image no-gutters header_container">
+    <%- include('snippets/responsive_image', {
+      css_class: 'about_image',
+      mobile_src: rs_hmd_image_mobile.url,
+      desktop_src: rs_hmd_image.url
+    }); %>
+    <div class="text_image title_with_subtitle">
+      <h1 class="col text-center"><%=_('title')%></h1>
+      <p class="col text-center"><%=_('rs_hmd_subtitle')%></p>
+    </div>
+  </div>
+</div>
+
+<!-- /////////////////////////////////////////////////////////////////////// -->
+
+<div class="hmd_container">
+
+  <div class="postcode">
+
+    <p>I live in:</p>
+    <input type="text" class="form-control address" name="address" />
+    <input type="hidden" class="postcode" name="postcode" />
+
+  </div>
+
+  <div class="calculator_container">
+
+    <div class="box_container">
+
+      <div class="title">My solar product</div>
+
+    </div>
+
+    <div class="swiper_container">
+
+      <div class="swiper_item swiper_household" rel="1">
+        <div class="swiper-container">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide">1</div>
+            <div class="swiper-slide">2</div>
+            <div class="swiper-slide">3</div>
+            <div class="swiper-slide">4</div>
+            <div class="swiper-slide">5+</div>
+          </div>
+
+          <div class="hmd-swiper-button-next"><img src="/images/hmd_arrow_right.svg" /></div>
+          <div class="hmd-swiper-button-prev"><img src="/images/hmd_arrow_left.svg" /></div>
+
+          <div class="swiper_data">
+            <p>People live here</p>
+            <input type="hidden" name="people" value="1" />
+          </div>
+        </div>
+      </div>
+
+      <div class="swiper_item swiper_bathroom" rel="2">
+        <div class="swiper-container">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide">1</div>
+            <div class="swiper-slide">2</div>
+            <div class="swiper-slide">3</div>
+            <div class="swiper-slide">4+</div>
+          </div>
+
+          <div class="hmd-swiper-button-next"><img src="/images/hmd_arrow_right.svg" /></div>
+          <div class="hmd-swiper-button-prev"><img src="/images/hmd_arrow_left.svg" /></div>
+
+          <div class="swiper_data">
+            <p>Bathrooms</p>
+            <input type="hidden" name="bathroom" value="1" />
+          </div>
+        </div>
+      </div>
+
+      <div class="swiper_item swiper_laundry" rel="3">
+        <div class="swiper-container">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide">0</div>
+            <div class="swiper-slide">1-2</div>
+            <div class="swiper-slide">3-5</div>
+            <div class="swiper-slide">6+</div>
+          </div>
+
+          <div class="hmd-swiper-button-next"><img src="/images/hmd_arrow_right.svg" /></div>
+          <div class="hmd-swiper-button-prev"><img src="/images/hmd_arrow_left.svg" /></div>
+
+          <div class="swiper_data">
+            <p>Hot laundry loads (per week)</p>
+            <input type="hidden" name="laundry" value="0" />
+          </div>
+        </div>
+      </div>
+
+      <div class="swiper_item swiper_type_product" rel="4">
+        <div class="swiper-container">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide">All products</div>
+            <div class="swiper-slide">Roof mounted solar</div>
+            <div class="swiper-slide">Ground mounted solar</div>
+            <div class="swiper-slide">Heat Pumps</div>
+            <div class="swiper-slide">Solar ready tanks</div>
+          </div>
+
+          <div class="hmd-swiper-button-next"><img src="/images/hmd_arrow_right.svg" /></div>
+          <div class="hmd-swiper-button-prev"><img src="/images/hmd_arrow_left.svg" /></div>
+
+          <div class="swiper_data">
+            <p>Show me</p>
+            <input type="hidden" name="type_product" value="All products" />
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="page_products_list products_container">
+
+      <div id="products" class="products">
+        <div class="product_boxes d-inline-block">
+
+        </div>
+
+        <div class="all_products_boxes d-none">
+          <% products.forEach(product => { %>
+            <%- include('snippets/product_box_hmd', product); %>
+            <%- include('snippets/product_box_hmd', product); %>
+            <%- include('snippets/product_box_hmd', product); %>
+            <%- include('snippets/product_box_hmd', product); %>
+            <%- include('snippets/product_box_hmd', product); %>
+          <% }) %>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+
+</div>

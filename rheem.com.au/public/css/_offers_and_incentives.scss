@@ -1,0 +1,141 @@
+.offers_main_title {
+  background-color: #f7f7f7;
+  padding: 10px 0;
+}
+
+.offers_main_title h2 {
+  margin-bottom: 0rem;
+}
+
+.offers_text {
+  padding: 25px 0;
+}
+
+.offer_states {
+  width: 100%;
+  max-width: 850px;
+  margin-left: 50%;
+  transform: translateX(-50%);
+}
+
+.offer_state {
+  display: block;
+}
+
+.no_state {
+  display: none;
+  text-align: center;
+  padding: 35px 0;
+}
+
+.bg-lightblue {
+  background-color: #B1E5E6;
+}
+
+.bg-black {
+  background-color: #333;
+}
+
+.select_offers_state {
+  position: relative;
+  z-index: 1;
+}
+
+.offer_details {
+  position: relative;
+  width: 105%;
+  height: 423px;
+  text-align: center;
+  margin-left: 50%;
+  transform: translateX(-50%);
+  margin-bottom: 35px;
+
+  .offer_image {
+    margin-top: 25px;
+    margin-bottom: 25px;
+    width: 80%;
+  }
+
+  .offer_image_background {
+    width: 100%;
+    height: 100%;
+    opacity: 0.5;
+  }
+
+  .badge-primary {
+    color: #fff;
+    background: $rheem_red;
+    border-radius: 29px;
+    width: 58px;
+    height: 58px;
+    margin-bottom: 0;
+    padding: 0;
+    position: absolute;
+    font-size: 1em;
+    padding-top: 10px;
+    text-align: center;
+    font-weight: normal;
+    line-height: 18px;
+    top: 25px;
+    right: 35px;
+  }
+
+  h2, h5, p {
+    width: 85%;
+    margin-left: 50%;
+    transform: translateX(-50%);
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  .bottom {
+    position: absolute;
+    width: 100%;
+    bottom: 5px;
+    left: 0px;
+  }
+
+  .bottom_black {
+    color: #333;
+  }
+
+  .bottom_white {
+    color: #fff;
+  }
+
+}
+
+@media (min-width: 576px) {
+
+  .offer_details {
+    position: relative;
+    width: 387px;
+    height: 423px;
+    text-align: center;
+    margin-left: 50%;
+    transform: translateX(-50%);
+    margin-bottom: 35px;
+
+  }
+
+  .offers_main_title {
+    background-color: transparent;
+    padding: 10px 0;
+    padding-top: 25px;
+    padding-bottom: 0px;
+  }
+
+  .offers_main_title h2 {
+    font-size: 2.75rem;
+    margin-bottom: 0rem;
+  }
+
+  .select_offers_state {
+    max-width: 500px;
+    margin-left: 50%;
+    transform: translateX(-50%);
+  }
+
+}

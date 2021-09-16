@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="60px" height="60px" viewBox="0 0 60 60" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>Designs/Icons/Products/Cold climates</title>
+    <g id="X.X---ICONS-+-STYLEGUIDE" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="X.X-MISC-SITE-ASSETS" transform="translate(-737.000000, -3073.000000)">
+            <g id="PRODUCT-ICONS" transform="translate(80.000000, 2603.000000)">
+                <g id="Group" transform="translate(657.000000, 470.000000)">
+                    <g id="Oval" stroke="#D8D8D8" stroke-width="2">
+                        <g>
+                            <circle cx="30" cy="30" r="29"></circle>
+                        </g>
+                    </g>
+                    <g id="NEW-Climate-cold" transform="translate(13.000000, 17.000000)" stroke="#169CF7" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M15.2275,20.8789 L6.0285,20.8789 L5.7985,20.8789 C2.5215,20.8029 -0.0745,18.0849 0.0015,14.8079 C0.0775,11.5479 2.7675,8.9589 6.0285,9.0089 C6.2945,9.0079 6.5625,9.0249 6.8275,9.0619 C7.6325,5.8759 10.8685,3.9469 14.0535,4.7539 C14.0655,4.7559 14.0765,4.7589 14.0875,4.7619 C16.0985,0.7679 20.9675,-0.8411 24.9625,1.1699 C27.6905,2.5439 29.4145,5.3349 29.4185,8.3889 C29.4185,8.6459 29.4055,8.9009 29.3825,9.1529 C32.5845,9.8899 34.5835,13.0829 33.8475,16.2849 C33.5275,17.6769 32.7175,18.9059 31.5655,19.7509" id="Stroke-3" stroke-width="2"></path>
+                        <g id="Snowflake" transform="translate(17.897400, 14.263500)" stroke-width="1.5">
+                            <line x1="7.5821" y1="5.6965" x2="11.6331" y2="3.3585" id="Stroke-5"></line>
+                            <polyline id="Stroke-7" points="11.4786 5.4426 9.7246 4.4606 9.7506 2.4506"></polyline>
+                            <line x1="7.5831" y1="7.7365" x2="11.6331" y2="10.0745" id="Stroke-9"></line>
+                            <polyline id="Stroke-11" points="9.751 10.9826 9.725 8.9736 11.479 7.9916"></polyline>
+                            <line x1="5.8165" y1="8.7609" x2="5.8165" y2="13.4329" id="Stroke-13"></line>
+                            <polyline id="Stroke-15" points="4.0889 12.257 5.8169 11.231 7.5439 12.257"></polyline>
+                            <line x1="4.045" y1="7.7394" x2="-8.73967565e-13" y2="10.0744" id="Stroke-17"></line>
+                            <polyline id="Stroke-19" points="0.1544 7.9914 1.9074 8.9734 1.8814 10.9824"></polyline>
+                            <line x1="4.046" y1="5.6945" x2="1.04805054e-12" y2="3.3585" id="Stroke-21"></line>
+                            <polyline id="Stroke-23" points="1.8809 2.4504 1.9069 4.4604 0.1539 5.4424"></polyline>
+                            <line x1="5.8165" y1="4.673" x2="5.8165" y2="-1.11910481e-13" id="Stroke-25"></line>
+                            <polyline id="Stroke-27" points="7.544 1.176 5.816 2.203 4.089 1.176"></polyline>
+                            <polygon id="Stroke-29" points="7.586 7.7385 7.586 5.6945 5.816 4.6735 4.046 5.6945 4.046 7.7385 5.816 8.7605"></polygon>
+                        </g>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

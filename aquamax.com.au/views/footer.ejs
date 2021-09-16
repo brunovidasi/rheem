@@ -1,0 +1,71 @@
+<div class="get_in_touch">
+
+  <div class="title">
+    <h1>Get in touch</h1>
+  </div>
+
+  <div class="items row">
+
+    <div class="item item1 col-md-4 col-12">
+
+      <p class="image"><img src="/images/quote-footer.svg" /></p>
+      <p class="title"><a href="/request-a-quote">Online quote</a></p>
+      <p class="info">Request an online quote</p>
+
+    </div>
+
+    <div class="item item2 col-md-4 col-12">
+
+      <p class="image"><img src="/images/phone-footer.svg" /></p>
+      <p class="title"><a class="phone_link number dynamic-rheem.number" href="#"></a></p>
+      <p class="info">For a free in-home consultation</p>
+
+    </div>
+
+    <div class="item item3 col-md-4 col-12">
+
+      <p class="image"><img src="/images/buy-footer.svg" /></p>
+      <p class="title"><a href="/where-to-buy">Where to buy</a></p>
+      <p class="info">Find your local Rheem stockist</p>
+
+    </div>
+
+  </div>
+
+</div>
+
+<div id="footer" class="clearfix">
+
+  <div class="banner_brand">
+
+    <div class="row1 row">
+      <div class="menu_links_copyright">
+        <div class="copyright">
+          <div class="col"> <img src="/images/rheem-small.svg" /> Proudly owned and manufactured by <a href="https://rheem.com.au/">Rheem</a>.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row2 row">
+
+      <div class="float-md-left menu_links_copyright">
+
+        <div class="menu_links">
+          <nav class="nav flex-row flex-md-row">
+            <span class="nav-link nav_copy">&copy; Rheem Australia Pty Ltd</span>
+            <% _common.menus.solarfooter.forEach(link => { %>
+             <span class="vertical_bar">|</span> <a class="nav-link" href="<%=link.path.replace('/index.php', '')%>"><%=link.label%></a>
+            <% }); %>
+          </nav>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+  <!-- sitemap (desktop only) -->
+  <!-- <%- include('navigation/sitemap'); %> -->
