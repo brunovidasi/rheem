@@ -21,7 +21,7 @@ class BuyAndInstall {
 
         res.locals.js.push('jquery.easy-autocomplete.min')
         res.locals.js.push('buy_and_install')
-        res.locals.js.push('https://maps.googleapis.com/maps/api/js?key=AIzaSyDazTkuh-4ZZ0LwCBMXLjoTP0ASxkfL9zY&callback=init_map')
+        res.locals.js.push('https://maps.googleapis.com/maps/api/js?key=REPLACE_WITH_GOOGLE_MAPS_KEY&callback=init_map')
 
         res.locals.specific_data = data.buy_and_install.pop()
         res.locals.specific_data.product_types_json = product_types_json

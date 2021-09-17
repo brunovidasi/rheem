@@ -1,0 +1,11 @@
+# Local environment secrets
+.env
+.env.*
+**/.env
+**/.env.*
+
+# Node dependencies
+node_modules/
+
+# OS files
+.DS_Store
